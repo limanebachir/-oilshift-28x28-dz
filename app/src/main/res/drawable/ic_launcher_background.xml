@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="108"
+                android:endY="108"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item
+                    android:color="#FF091E32"
+                    android:offset="0.0" />
+                <item
+                    android:color="#FF123654"
+                    android:offset="0.6" />
+                <item
+                    android:color="#FF1B4B72"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Subtle horizon arc glow -->
+    <path
+        android:fillAlpha="0.16"
+        android:fillColor="#FFF5A623"
+        android:pathData="M0,88 Q54,70 108,88 L108,108 L0,108 Z" />
+</vector>
