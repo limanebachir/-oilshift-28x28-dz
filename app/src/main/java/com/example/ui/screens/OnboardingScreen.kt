@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.displayCutoutPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -25,7 +26,6 @@ import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.DateRange
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
@@ -37,7 +37,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -54,6 +53,7 @@ import com.example.model.ShiftDate
 import com.example.model.ShiftEngine
 import com.example.model.UserProfile
 import com.example.ui.components.CreditsFooterCard
+import com.example.ui.components.EditableRotationCard
 import com.example.ui.components.OilShiftLogo
 import com.example.ui.components.SaharaRigBanner
 import com.example.ui.components.ShiftDatePickerModal
@@ -68,29 +68,26 @@ fun OnboardingScreen(
         lastName: String,
         startDate: ShiftDate,
         endDate: ShiftDate,
+        workDays: Int,
         leaveDays: Int,
         language: AppLanguage
     ) -> Unit
 ) {
     var selectedLanguage by remember(initialProfile.language) { mutableStateOf(initialProfile.language) }
     val strings = OilShiftStrings.forLanguage(selectedLanguage)
-    val shiftColors = LocalShiftColors.current
 
     var firstName by remember { mutableStateOf(initialProfile.firstName) }
     var lastName by remember { mutableStateOf(initialProfile.lastName) }
     var startDate by remember { mutableStateOf(initialProfile.startDate) }
-    var endDate by remember { mutableStateOf(initialProfile.endDate) }
-    var leaveDays by remember { mutableIntStateOf(initialProfile.leaveDays) }
-    var leaveDaysCustom by remember { mutableStateOf(false) }
+    var workDaysText by remember { mutableStateOf(initialProfile.workDays.coerceIn(1, 180).toString()) }
+    var leaveDaysText by remember { mutableStateOf(initialProfile.leaveDays.coerceIn(1, 180).toString()) }
+    var endDate by remember {
+        mutableStateOf(ShiftEngine.calculateEndDate(initialProfile.startDate, initialProfile.workDays))
+    }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
     var showStartPicker by remember { mutableStateOf(false) }
     var showEndPicker by remember { mutableStateOf(false) }
-
-    val calculatedWorkDays = remember(startDate, endDate) {
-        if (endDate >= startDate) ShiftEngine.calculateCycleLength(startDate, endDate) else 0
-    }
-    val effectiveLeaveDays = if (leaveDaysCustom) leaveDays else calculatedWorkDays.coerceAtLeast(1)
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -107,18 +104,19 @@ fun OnboardingScreen(
                     .verticalScroll(rememberScrollState())
                     .navigationBarsPadding()
             ) {
-                // Hero Banner with Sahara Desert Rig & OilShift Logo
+                // Hero Banner with generous status-bar & display-cutout safe-area padding
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(210.dp)
+                        .height(236.dp)
                 ) {
                     SaharaRigBanner(modifier = Modifier.fillMaxSize())
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
                             .statusBarsPadding()
-                            .padding(horizontal = 20.dp, vertical = 16.dp),
+                            .displayCutoutPadding()
+                            .padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 18.dp),
                         verticalArrangement = Arrangement.SpaceBetween
                     ) {
                         Row(
@@ -143,13 +141,13 @@ fun OnboardingScreen(
 
                         Surface(
                             shape = RoundedCornerShape(999.dp),
-                            color = Color.Black.copy(alpha = 0.35f),
+                            color = Color.Black.copy(alpha = 0.40f),
                             border = BorderStroke(1.dp, Color.White.copy(alpha = 0.18f))
                         ) {
                             Text(
                                 text = strings.offlineReadyBadge,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = Color(0xFFFFD580),
+                                color = Color(0xFFFDE68A),
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
                             )
                         }
@@ -259,7 +257,7 @@ fun OnboardingScreen(
                         )
                     }
 
-                    // 3. Work Shift Start & End Date Pickers
+                    // 3. Work Shift Start & End Date Pickers (Two-way synced with Rotation Card)
                     DateSelectorField(
                         label = strings.workStartLabel,
                         valueText = "${startDate.toDisplayString()}  (${strings.formatDateLong(startDate)})",
@@ -276,35 +274,30 @@ fun OnboardingScreen(
                         modifier = Modifier.testTag("onboarding_end_date")
                     )
 
-                    // Live Auto-Calculated Cycle Pill
-                    Surface(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(16.dp),
-                        color = shiftColors.workFill,
-                        border = BorderStroke(1.dp, shiftColors.workBorder)
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.Sync,
-                                contentDescription = null,
-                                tint = shiftColors.workAccent
-                            )
-                            Text(
-                                text = String.format(
-                                    strings.calculatedCycleFormat,
-                                    calculatedWorkDays.coerceAtLeast(1),
-                                    effectiveLeaveDays
-                                ),
-                                style = MaterialTheme.typography.titleSmall,
-                                color = shiftColors.workContent,
-                                fontWeight = FontWeight.Bold
-                            )
+                    // 4. Directly Editable Amber Rotation Card ("نظام الدورة") + Quick Presets
+                    EditableRotationCard(
+                        workDaysText = workDaysText,
+                        leaveDaysText = leaveDaysText,
+                        strings = strings,
+                        onWorkDaysTextChange = { digits ->
+                            workDaysText = digits
+                            errorMessage = null
+                            val parsed = digits.toIntOrNull()
+                            if (parsed != null && parsed in 1..180) {
+                                endDate = ShiftEngine.calculateEndDate(startDate, parsed)
+                            }
+                        },
+                        onLeaveDaysTextChange = { digits ->
+                            leaveDaysText = digits
+                            errorMessage = null
+                        },
+                        onPresetSelected = { preset ->
+                            workDaysText = preset.workDays.toString()
+                            leaveDaysText = preset.leaveDays.toString()
+                            endDate = ShiftEngine.calculateEndDate(startDate, preset.workDays)
+                            errorMessage = null
                         }
-                    }
+                    )
 
                     if (errorMessage != null) {
                         Text(
@@ -314,14 +307,16 @@ fun OnboardingScreen(
                         )
                     }
 
-                    // Submit Button
+                    // Submit Button — Warm Solar Amber CTA with High-Contrast Dark Ink
                     Button(
                         onClick = {
+                            val parsedWork = workDaysText.toIntOrNull()?.coerceIn(1, 180)
+                            val parsedLeave = leaveDaysText.toIntOrNull()?.coerceIn(1, 180)
                             when {
                                 firstName.isBlank() || lastName.isBlank() -> {
                                     errorMessage = strings.validationNameRequired
                                 }
-                                endDate < startDate -> {
+                                endDate <= startDate || parsedWork == null || parsedLeave == null -> {
                                     errorMessage = strings.validationDateOrder
                                 }
                                 else -> {
@@ -330,7 +325,8 @@ fun OnboardingScreen(
                                         lastName.trim(),
                                         startDate,
                                         endDate,
-                                        effectiveLeaveDays,
+                                        parsedWork,
+                                        parsedLeave,
                                         selectedLanguage
                                     )
                                 }
@@ -370,10 +366,9 @@ fun OnboardingScreen(
             onDismiss = { showStartPicker = false },
             onDateSelected = { picked ->
                 startDate = picked
-                // Automatically shift default end date to maintain 28-day cycle if user hasn't picked a later date
-                if (endDate < picked || ShiftEngine.calculateCycleLength(startDate, endDate) == 28) {
-                    endDate = picked.plusDays(27)
-                }
+                val workLen = workDaysText.toIntOrNull()?.coerceIn(1, 180) ?: 28
+                endDate = ShiftEngine.calculateEndDate(picked, workLen)
+                errorMessage = null
                 showStartPicker = false
             }
         )
@@ -386,8 +381,12 @@ fun OnboardingScreen(
             onDismiss = { showEndPicker = false },
             onDateSelected = { picked ->
                 endDate = picked
-                if (!leaveDaysCustom && picked >= startDate) {
-                    leaveDays = ShiftEngine.calculateCycleLength(startDate, picked)
+                if (picked > startDate) {
+                    val computed = ShiftEngine.calculateCycleLength(startDate, picked)
+                    workDaysText = computed.toString()
+                    errorMessage = null
+                } else {
+                    errorMessage = strings.validationDateOrder
                 }
                 showEndPicker = false
             }

@@ -124,7 +124,7 @@ data class UserProfile(
     val firstName: String = "",
     val lastName: String = "",
     val workStartDateIso: String = ShiftDate.today().toIsoString(),
-    val workEndDateIso: String = ShiftDate.today().plusDays(27).toIsoString(),
+    val workEndDateIso: String = ShiftDate.today().plusDays(28).toIsoString(),
     val workDays: Int = 28,
     val leaveDays: Int = 28,
     val language: AppLanguage = AppLanguage.AR,
@@ -137,7 +137,7 @@ data class UserProfile(
         get() = ShiftDate.parseIso(workStartDateIso) ?: ShiftDate.today()
 
     val endDate: ShiftDate
-        get() = ShiftDate.parseIso(workEndDateIso) ?: startDate.plusDays((workDays - 1).coerceAtLeast(0))
+        get() = ShiftDate.parseIso(workEndDateIso) ?: startDate.plusDays(workDays.coerceAtLeast(1))
 }
 
 data class ShiftDayInfo(
@@ -161,10 +161,19 @@ data class RotationPeriod(
 
 object ShiftEngine {
 
+    /**
+     * Exact day span between start and changeover/end date (End - Start, no +1 extra overlapping day).
+     */
     fun calculateCycleLength(start: ShiftDate, end: ShiftDate): Int {
-        val diff = start.daysUntil(end).toInt() + 1
+        val diff = start.daysUntil(end).toInt()
         return diff.coerceIn(1, 180)
     }
+
+    /**
+     * Computes exact changeover/end date from startDate + workDays (no +1 extra day).
+     */
+    fun calculateEndDate(start: ShiftDate, workDays: Int): ShiftDate =
+        start.plusDays(workDays.coerceIn(1, 180))
 
     fun getShiftStatus(profile: UserProfile, targetDate: ShiftDate): ShiftDayInfo {
         val workLen = profile.workDays.coerceAtLeast(1)

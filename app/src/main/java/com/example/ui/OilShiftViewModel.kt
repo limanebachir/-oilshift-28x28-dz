@@ -286,26 +286,29 @@ class OilShiftViewModel(application: Application) : AndroidViewModel(application
         lastName: String,
         startDate: ShiftDate,
         endDate: ShiftDate,
+        workDays: Int,
         leaveDays: Int,
         language: AppLanguage
     ) {
-        val workDays = ShiftEngine.calculateCycleLength(startDate, endDate)
+        val safeWorkDays = workDays.coerceIn(1, 180)
+        val safeLeaveDays = leaveDays.coerceIn(1, 180)
+        val syncedEnd = if (endDate > startDate) endDate else ShiftEngine.calculateEndDate(startDate, safeWorkDays)
         viewModelScope.launch {
             repository.saveProfile(
                 firstName = firstName,
                 lastName = lastName,
                 workStartIso = startDate.toIsoString(),
-                workEndIso = endDate.toIsoString(),
-                workDays = workDays,
-                leaveDays = leaveDays.coerceIn(1, 180),
+                workEndIso = syncedEnd.toIsoString(),
+                workDays = safeWorkDays,
+                leaveDays = safeLeaveDays,
                 language = language
             )
             // Reschedule enabled alarms for updated shift pattern
             val updatedProfile = uiState.value.profile.copy(
                 workStartDateIso = startDate.toIsoString(),
-                workEndDateIso = endDate.toIsoString(),
-                workDays = workDays,
-                leaveDays = leaveDays.coerceIn(1, 180)
+                workEndDateIso = syncedEnd.toIsoString(),
+                workDays = safeWorkDays,
+                leaveDays = safeLeaveDays
             )
             uiState.value.alarms.forEach { alarm ->
                 AlarmScheduler.scheduleNextWorkAlarm(getApplication(), alarm, updatedProfile)

@@ -34,7 +34,7 @@ class UserPreferencesRepository(private val context: Context) {
 
     val userProfileFlow: Flow<UserProfile> = context.oilShiftDataStore.data.map { prefs ->
         val defaultStart = ShiftDate.today()
-        val defaultEnd = defaultStart.plusDays(27)
+        val defaultEnd = defaultStart.plusDays(28)
         UserProfile(
             isOnboarded = prefs[Keys.IS_ONBOARDED] ?: false,
             firstName = prefs[Keys.FIRST_NAME] ?: "",

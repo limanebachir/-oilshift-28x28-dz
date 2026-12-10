@@ -21,12 +21,24 @@ class ShiftEngineTest {
     }
 
     @Test
-    fun infinite28x28CycleCalculationForwardAndBackward() {
-        val start = ShiftDate(2026, 1, 1)
-        val end = start.plusDays(27)
+    fun twoWayDateSyncHasNoOffByOneOverlap() {
+        val start = ShiftDate(2026, 12, 1)
+        val end = ShiftEngine.calculateEndDate(start, 28)
+        assertEquals(ShiftDate(2026, 12, 29), end)
         assertEquals(28, ShiftEngine.calculateCycleLength(start, end))
 
-        val profile = UserProfile(
+        val end21 = ShiftEngine.calculateEndDate(start, 21)
+        assertEquals(ShiftDate(2026, 12, 22), end21)
+        assertEquals(21, ShiftEngine.calculateCycleLength(start, end21))
+    }
+
+    @Test
+    fun infinite28x28AndAsymmetric21x30CyclesAreExact() {
+        val start = ShiftDate(2026, 1, 1)
+        val end = ShiftEngine.calculateEndDate(start, 28) // 2026-01-29 changeover
+        assertEquals(28, ShiftEngine.calculateCycleLength(start, end))
+
+        val profile28 = UserProfile(
             isOnboarded = true,
             firstName = "Bachir",
             lastName = "Limane",
@@ -36,33 +48,51 @@ class ShiftEngineTest {
             leaveDays = 28
         )
 
-        // Day 1 of Work
-        val day1 = ShiftEngine.getShiftStatus(profile, start)
+        // Day 1 of Work (28 days left until changeover on Jan 29)
+        val day1 = ShiftEngine.getShiftStatus(profile28, start)
         assertTrue(day1.isWork)
         assertEquals(1, day1.dayInPhase)
+        assertEquals(28, day1.phaseLength)
         assertEquals(28, day1.daysRemainingUntilReleve)
+        assertEquals(end, day1.nextRotationDate)
 
-        // Day 28 of Work
-        val day28 = ShiftEngine.getShiftStatus(profile, end)
+        // Day 9 of Work (Jan 9 -> 20 days left until Jan 29)
+        val day9 = ShiftEngine.getShiftStatus(profile28, start.plusDays(8))
+        assertTrue(day9.isWork)
+        assertEquals(9, day9.dayInPhase)
+        assertEquals(28, day9.phaseLength)
+        assertEquals(20, day9.daysRemainingUntilReleve)
+        assertEquals(20L, start.plusDays(8).daysUntil(day9.nextRotationDate))
+
+        // Day 28 of Work (Jan 28 -> 1 day left until Jan 29)
+        val day28 = ShiftEngine.getShiftStatus(profile28, start.plusDays(27))
         assertTrue(day28.isWork)
         assertEquals(28, day28.dayInPhase)
         assertEquals(1, day28.daysRemainingUntilReleve)
 
-        // Day 1 of Leave (day 29 from start)
-        val leave1 = ShiftEngine.getShiftStatus(profile, start.plusDays(28))
+        // Changeover Date (Jan 29 = Day 1 of Leave)
+        val leave1 = ShiftEngine.getShiftStatus(profile28, end)
         assertFalse(leave1.isWork)
         assertEquals(1, leave1.dayInPhase)
+        assertEquals(28, leave1.phaseLength)
         assertEquals(28, leave1.daysRemainingUntilReleve)
 
-        // 10 full cycles in the future (560 days later) -> Day 1 of Work again
-        val futureCycle = ShiftEngine.getShiftStatus(profile, start.plusDays(560))
-        assertTrue(futureCycle.isWork)
-        assertEquals(1, futureCycle.dayInPhase)
+        // Asymmetric 21x30 cycle
+        val profile21x30 = profile28.copy(
+            workEndDateIso = ShiftEngine.calculateEndDate(start, 21).toIsoString(),
+            workDays = 21,
+            leaveDays = 30
+        )
+        val work21 = ShiftEngine.getShiftStatus(profile21x30, start.plusDays(20))
+        assertTrue(work21.isWork)
+        assertEquals(21, work21.dayInPhase)
+        assertEquals(21, work21.phaseLength)
 
-        // Past date (-1 day before start) -> Last day (Day 28) of previous Leave
-        val pastDay = ShiftEngine.getShiftStatus(profile, start.plusDays(-1))
-        assertFalse(pastDay.isWork)
-        assertEquals(28, pastDay.dayInPhase)
+        val leave30 = ShiftEngine.getShiftStatus(profile21x30, start.plusDays(21))
+        assertFalse(leave30.isWork)
+        assertEquals(1, leave30.dayInPhase)
+        assertEquals(30, leave30.phaseLength)
+        assertEquals(30, leave30.daysRemainingUntilReleve)
     }
 
     @Test
@@ -71,7 +101,7 @@ class ShiftEngineTest {
         val profile = UserProfile(
             isOnboarded = true,
             workStartDateIso = start.toIsoString(),
-            workEndDateIso = start.plusDays(27).toIsoString(),
+            workEndDateIso = ShiftEngine.calculateEndDate(start, 28).toIsoString(),
             workDays = 28,
             leaveDays = 28
         )

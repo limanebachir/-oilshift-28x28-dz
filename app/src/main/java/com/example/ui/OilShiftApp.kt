@@ -94,8 +94,8 @@ fun OilShiftApp(
             OnboardingScreen(
                 initialProfile = state.profile,
                 onLanguageChanged = viewModel::setLanguage,
-                onComplete = { first, last, start, end, leave, lang ->
-                    viewModel.saveProfile(first, last, start, end, leave, lang)
+                onComplete = { first, last, start, end, work, leave, lang ->
+                    viewModel.saveProfile(first, last, start, end, work, leave, lang)
                 }
             )
             return@OilShiftTheme
@@ -218,6 +218,7 @@ fun OilShiftApp(
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(innerPadding)
+                            .padding(top = 4.dp)
                     ) {
                         TabContent(
                             state = state,

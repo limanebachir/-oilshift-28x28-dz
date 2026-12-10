@@ -14,10 +14,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -61,6 +61,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -73,10 +74,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.local.DayNoteEntity
@@ -353,13 +356,13 @@ private fun LiveReleveDashboardCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                // Circular Progress Ring
+                // Circular Progress Ring with explicit LTR fraction (e.g. "9 / 28")
                 Box(
-                    modifier = Modifier.size(96.dp),
+                    modifier = Modifier.size(104.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Canvas(modifier = Modifier.fillMaxSize()) {
-                        val strokeW = 9.dp.toPx()
+                        val strokeW = 9.5.dp.toPx()
                         drawArc(
                             color = Color.White.copy(alpha = 0.14f),
                             startAngle = -90f,
@@ -375,18 +378,27 @@ private fun LiveReleveDashboardCard(
                             style = Stroke(width = strokeW, cap = StrokeCap.Round)
                         )
                     }
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(
-                            text = "${status.dayInPhase}",
-                            style = MaterialTheme.typography.headlineMedium,
-                            color = Color.White,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = "/ ${status.phaseLength}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = Color(0xFFCBD5E1)
-                        )
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        Row(
+                            verticalAlignment = Alignment.Bottom,
+                            horizontalArrangement = Arrangement.Center,
+                            modifier = Modifier.testTag("releve_ring_fraction")
+                        ) {
+                            Text(
+                                text = "${status.dayInPhase}",
+                                fontSize = 24.sp,
+                                lineHeight = 26.sp,
+                                color = Color(0xFFF8FAFC),
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                            Text(
+                                text = " / ${status.phaseLength}",
+                                fontSize = 14.sp,
+                                lineHeight = 22.sp,
+                                color = Color(0xFF94A3B8),
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
                     }
                 }
 
@@ -680,7 +692,7 @@ private fun InteractiveCalendarCard(
                                 Spacer(
                                     modifier = Modifier
                                         .weight(1f)
-                                        .aspectRatio(0.92f)
+                                        .heightIn(min = 68.dp)
                                 )
                             }
                         }
@@ -722,7 +734,9 @@ private fun CalendarDayCell(
     val hasCustom = holidays.any { it.type == HolidayType.CUSTOM }
 
     val bgColor = if (isWork) shiftColors.workFill else shiftColors.leaveFill
-    val textColor = if (isWork) shiftColors.workContent else shiftColors.leaveContent
+    val badgeBg = if (isWork) shiftColors.workBadgeFill else shiftColors.leaveBadgeFill
+    val badgeTextColor = if (isWork) shiftColors.workContent else shiftColors.leaveContent
+    val numberColor = if (isToday) shiftColors.todayRing else MaterialTheme.colorScheme.onSurface
     val borderColor = when {
         isToday -> shiftColors.todayRing
         hasReligious -> shiftColors.religiousBadge
@@ -732,39 +746,58 @@ private fun CalendarDayCell(
     val borderWidth = when {
         isToday -> 2.2.dp
         hasReligious || hasNational -> 1.6.dp
-        else -> 0.8.dp
+        else -> 0.85.dp
     }
 
     Box(
         modifier = modifier
-            .aspectRatio(0.90f)
+            .heightIn(min = 68.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(bgColor)
             .border(borderWidth, borderColor, RoundedCornerShape(12.dp))
             .clickable(onClick = onClick)
-            .padding(vertical = 4.dp, horizontal = 2.dp),
-        contentAlignment = Alignment.Center
+            .padding(vertical = 6.dp, horizontal = 2.dp),
+        contentAlignment = Alignment.TopCenter
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween,
-            modifier = Modifier.fillMaxSize()
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Text(
-                text = shortCode,
-                fontSize = 9.sp,
-                lineHeight = 10.sp,
-                color = textColor.copy(alpha = 0.72f),
-                fontWeight = FontWeight.SemiBold
-            )
+            // Prominent bold day number (1-31) at top-center
             Text(
                 text = dayNum.toString(),
-                style = MaterialTheme.typography.titleSmall,
-                color = textColor,
-                fontWeight = if (isToday) FontWeight.ExtraBold else FontWeight.Bold
+                fontSize = 15.5.sp,
+                lineHeight = 18.sp,
+                color = numberColor,
+                fontWeight = FontWeight.ExtraBold,
+                maxLines = 1,
+                softWrap = false
             )
+
+            // Clean, compact shift badge ("عمل" / "راحة") underneath
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(badgeBg)
+                    .padding(horizontal = 4.dp, vertical = 2.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = shortCode,
+                    fontSize = 9.5.sp,
+                    lineHeight = 11.sp,
+                    color = badgeTextColor,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Clip
+                )
+            }
+
+            // Holiday & note indicator dots cleanly spaced at bottom
             Row(
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.5.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.height(6.dp)
             ) {

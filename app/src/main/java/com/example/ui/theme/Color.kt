@@ -3,29 +3,41 @@ package com.example.ui.theme
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
-// Core Brand Palette — Deep Petroleum Blue & Warm Amber Gold
-val PetroleumDeep = Color(0xFF081624)
-val PetroleumSurface = Color(0xFF0F2235)
-val PetroleumCard = Color(0xFF152E47)
-val PetroleumElevated = Color(0xFF1C3B5A)
-val PetroleumOutline = Color(0xFF274A6B)
+// World-Class Dark Palette — Inspired by Whoop, Garmin & Linear
+val ObsidianNavy = Color(0xFF0B1120)      // App Background
+val MidnightSlate = Color(0xFF162033)     // Elevated Cards & Calendar Container
+val MidnightElevated = Color(0xFF1E2B44)  // Subtle elevated surfaces / chips
+val SlateBorderDark = Color(0xFF26334D)   // Subtle card borders
 
-val PetroleumNavyLight = Color(0xFF0E3252)
-val PetroleumNavyContainer = Color(0xFFD6E6F5)
+val SolarAmber = Color(0xFFF59E0B)        // Work Shift & Primary CTA
+val SolarAmberLight = Color(0xFFFBBF24)   // Soft highlight
+val SolarAmberDeep = Color(0xFFD97706)    // Daylight work accent
 
-val AmberGold = Color(0xFFF5A623)
-val AmberGoldDeep = Color(0xFFC97A0A)
-val AmberGlow = Color(0xFFFFCA6B)
+val EmeraldMint = Color(0xFF10B981)       // Leave / Rest Shift
+val EmeraldMintDeep = Color(0xFF059669)   // Daylight rest accent
 
-val LightCanvas = Color(0xFFF4F7FA)
-val LightSurface = Color(0xFFFFFFFF)
-val LightCardVariant = Color(0xFFEDF2F7)
-val LightOutline = Color(0xFFD2DCE6)
-val LightInk = Color(0xFF0E2235)
-val LightInkSecondary = Color(0xFF4F6478)
+val ElectricSkyCyan = Color(0xFF38BDF8)   // Today's Date Highlight Ring
+val ElectricCyanDeep = Color(0xFF0284C7)  // Daylight Today's Ring
 
-val DarkInk = Color(0xFFF3F7FB)
-val DarkInkSecondary = Color(0xFF9EB5CA)
+val RoseCoral = Color(0xFFF43F5E)         // National Holidays
+val RoyalViolet = Color(0xFFA855F7)       // Religious Holidays
+
+val CrispOffWhite = Color(0xFFF8FAFC)     // Dark Mode Primary Typography / Light Mode Canvas
+val CoolSlate = Color(0xFF94A3B8)         // Dark Mode Subtitles
+
+// High-Contrast Daylight Palette (Readable under bright outdoor sunlight)
+val DaylightCanvas = Color(0xFFF8FAFC)
+val DaylightSurface = Color(0xFFFFFFFF)
+val DaylightSurfaceVariant = Color(0xFFF1F5F9)
+val DaylightBorder = Color(0xFFCBD5E1)
+val DaylightInk = Color(0xFF0F172A)
+val DaylightInkSecondary = Color(0xFF475569)
+
+// Legacy aliases kept for brand art compatibility
+val PetroleumDeep = ObsidianNavy
+val PetroleumElevated = MidnightSlate
+val AmberGold = SolarAmber
+val AmberGlow = SolarAmberLight
 
 @Immutable
 data class OilShiftSemanticColors(
@@ -33,10 +45,12 @@ data class OilShiftSemanticColors(
     val workBorder: Color,
     val workContent: Color,
     val workAccent: Color,
+    val workBadgeFill: Color,
     val leaveFill: Color,
     val leaveBorder: Color,
     val leaveContent: Color,
     val leaveAccent: Color,
+    val leaveBadgeFill: Color,
     val religiousBadge: Color,
     val religiousFill: Color,
     val nationalBadge: Color,
@@ -51,45 +65,49 @@ data class OilShiftSemanticColors(
 )
 
 val DarkShiftColors = OilShiftSemanticColors(
-    workFill = Color(0xFF3A2815),
-    workBorder = Color(0xFF8C5B23),
-    workContent = Color(0xFFF7C988),
-    workAccent = Color(0xFFF5A623),
-    leaveFill = Color(0xFF10342C),
-    leaveBorder = Color(0xFF216E5D),
-    leaveContent = Color(0xFF7BE2C4),
-    leaveAccent = Color(0xFF34C79B),
-    religiousBadge = Color(0xFFC8A4FF),
-    religiousFill = Color(0xFF2B1F42),
-    nationalBadge = Color(0xFFFF8692),
-    nationalFill = Color(0xFF3E1C26),
-    customBadge = Color(0xFF6EC8FF),
-    customFill = Color(0xFF153047),
-    todayRing = Color(0xFFF5A623),
-    cardElevated = Color(0xFF152E47),
-    subtleDivider = Color(0xFF21405E),
-    heroGradientStart = Color(0xFF0B2239),
-    heroGradientEnd = Color(0xFF183D5E)
+    workFill = SolarAmber.copy(alpha = 0.16f),
+    workBorder = SolarAmber.copy(alpha = 0.42f),
+    workContent = Color(0xFFFDE68A),
+    workAccent = SolarAmber,
+    workBadgeFill = SolarAmber.copy(alpha = 0.24f),
+    leaveFill = EmeraldMint.copy(alpha = 0.16f),
+    leaveBorder = EmeraldMint.copy(alpha = 0.42f),
+    leaveContent = Color(0xFFA7F3D0),
+    leaveAccent = EmeraldMint,
+    leaveBadgeFill = EmeraldMint.copy(alpha = 0.24f),
+    religiousBadge = RoyalViolet,
+    religiousFill = RoyalViolet.copy(alpha = 0.18f),
+    nationalBadge = RoseCoral,
+    nationalFill = RoseCoral.copy(alpha = 0.18f),
+    customBadge = ElectricSkyCyan,
+    customFill = ElectricSkyCyan.copy(alpha = 0.18f),
+    todayRing = ElectricSkyCyan,
+    cardElevated = MidnightSlate,
+    subtleDivider = SlateBorderDark,
+    heroGradientStart = Color(0xFF111B2E),
+    heroGradientEnd = Color(0xFF1B2B46)
 )
 
 val LightShiftColors = OilShiftSemanticColors(
-    workFill = Color(0xFFFEF1DF),
-    workBorder = Color(0xFFE9BA7A),
-    workContent = Color(0xFF854906),
-    workAccent = Color(0xFFD67E12),
-    leaveFill = Color(0xFFE4F6EF),
-    leaveBorder = Color(0xFF8FD4BC),
-    leaveContent = Color(0xFF0E5E46),
-    leaveAccent = Color(0xFF168F6B),
-    religiousBadge = Color(0xFF7649C9),
-    religiousFill = Color(0xFFF1E9FF),
-    nationalBadge = Color(0xFFC73848),
-    nationalFill = Color(0xFFFFEBEE),
-    customBadge = Color(0xFF146DA8),
-    customFill = Color(0xFFE3F2FD),
-    todayRing = Color(0xFF0E3252),
-    cardElevated = Color(0xFFFFFFFF),
-    subtleDivider = Color(0xFFDCE4EC),
-    heroGradientStart = Color(0xFF0C2B47),
-    heroGradientEnd = Color(0xFF1A4971)
+    workFill = Color(0xFFFEF3C7),
+    workBorder = Color(0xFFF59E0B).copy(alpha = 0.55f),
+    workContent = Color(0xFF92400E),
+    workAccent = SolarAmberDeep,
+    workBadgeFill = Color(0xFFFDE68A),
+    leaveFill = Color(0xFFD1FAE5),
+    leaveBorder = Color(0xFF10B981).copy(alpha = 0.55f),
+    leaveContent = Color(0xFF065F46),
+    leaveAccent = EmeraldMintDeep,
+    leaveBadgeFill = Color(0xFFA7F3D0),
+    religiousBadge = Color(0xFF9333EA),
+    religiousFill = Color(0xFFF3E8FF),
+    nationalBadge = Color(0xFFE11D48),
+    nationalFill = Color(0xFFFFE4E6),
+    customBadge = ElectricCyanDeep,
+    customFill = Color(0xFFE0F2FE),
+    todayRing = ElectricCyanDeep,
+    cardElevated = DaylightSurface,
+    subtleDivider = DaylightBorder,
+    heroGradientStart = Color(0xFF0F172A),
+    heroGradientEnd = Color(0xFF1E293B)
 )

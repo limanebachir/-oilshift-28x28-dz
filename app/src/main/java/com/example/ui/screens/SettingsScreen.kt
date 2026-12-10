@@ -67,6 +67,7 @@ import com.example.model.ShiftEngine
 import com.example.model.UserProfile
 import com.example.ui.OilShiftUiState
 import com.example.ui.components.CreditsFooterCard
+import com.example.ui.components.EditableRotationCard
 import com.example.ui.components.ShiftDatePickerModal
 import com.example.ui.theme.LocalShiftColors
 
@@ -74,7 +75,7 @@ import com.example.ui.theme.LocalShiftColors
 fun SettingsScreen(
     state: OilShiftUiState,
     strings: AppStrings,
-    onSaveProfile: (String, String, ShiftDate, ShiftDate, Int, AppLanguage) -> Unit,
+    onSaveProfile: (String, String, ShiftDate, ShiftDate, Int, Int, AppLanguage) -> Unit,
     onSetLanguage: (AppLanguage) -> Unit,
     onSetDarkTheme: (Boolean) -> Unit,
     modifier: Modifier = Modifier
@@ -320,8 +321,8 @@ fun SettingsScreen(
             profile = state.profile,
             strings = strings,
             onDismiss = { showEditProfileDialog = false },
-            onSave = { fn, ln, start, end, leave, lang ->
-                onSaveProfile(fn, ln, start, end, leave, lang)
+            onSave = { fn, ln, start, end, work, leave, lang ->
+                onSaveProfile(fn, ln, start, end, work, leave, lang)
                 showEditProfileDialog = false
             }
         )
@@ -389,33 +390,37 @@ private fun EditProfileDialog(
     profile: UserProfile,
     strings: AppStrings,
     onDismiss: () -> Unit,
-    onSave: (String, String, ShiftDate, ShiftDate, Int, AppLanguage) -> Unit
+    onSave: (String, String, ShiftDate, ShiftDate, Int, Int, AppLanguage) -> Unit
 ) {
     var firstName by remember(profile) { mutableStateOf(profile.firstName) }
     var lastName by remember(profile) { mutableStateOf(profile.lastName) }
     var startDate by remember(profile) { mutableStateOf(profile.startDate) }
-    var endDate by remember(profile) { mutableStateOf(profile.endDate) }
-    var leaveDaysText by remember(profile) { mutableStateOf(profile.leaveDays.toString()) }
+    var workDaysText by remember(profile) { mutableStateOf(profile.workDays.coerceIn(1, 180).toString()) }
+    var leaveDaysText by remember(profile) { mutableStateOf(profile.leaveDays.coerceIn(1, 180).toString()) }
+    var endDate by remember(profile) {
+        mutableStateOf(ShiftEngine.calculateEndDate(profile.startDate, profile.workDays))
+    }
     var showStartPicker by remember { mutableStateOf(false) }
     var showEndPicker by remember { mutableStateOf(false) }
 
-    val workDays = remember(startDate, endDate) {
-        if (endDate >= startDate) ShiftEngine.calculateCycleLength(startDate, endDate) else profile.workDays
-    }
+    val parsedWork = workDaysText.toIntOrNull()?.coerceIn(1, 180)
+    val parsedLeave = leaveDaysText.toIntOrNull()?.coerceIn(1, 180)
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
         title = { Text(strings.editProfileButton) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 OutlinedTextField(
                     value = firstName,
                     onValueChange = { firstName = it },
                     label = { Text(strings.firstNameLabel) },
                     singleLine = true,
+                    shape = RoundedCornerShape(14.dp),
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
@@ -423,6 +428,7 @@ private fun EditProfileDialog(
                     onValueChange = { lastName = it },
                     label = { Text(strings.lastNameLabel) },
                     singleLine = true,
+                    shape = RoundedCornerShape(14.dp),
                     modifier = Modifier.fillMaxWidth()
                 )
                 DateSelectorField(
@@ -437,42 +443,44 @@ private fun EditProfileDialog(
                     icon = Icons.Outlined.DateRange,
                     onClick = { showEndPicker = true }
                 )
-                OutlinedTextField(
-                    value = leaveDaysText,
-                    onValueChange = { input ->
-                        if (input.all { it.isDigit() } && input.length <= 3) {
-                            leaveDaysText = input
+                EditableRotationCard(
+                    workDaysText = workDaysText,
+                    leaveDaysText = leaveDaysText,
+                    strings = strings,
+                    onWorkDaysTextChange = { digits ->
+                        workDaysText = digits
+                        val parsed = digits.toIntOrNull()
+                        if (parsed != null && parsed in 1..180) {
+                            endDate = ShiftEngine.calculateEndDate(startDate, parsed)
                         }
                     },
-                    label = { Text(strings.leaveDaysLabel) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Text(
-                    text = String.format(
-                        strings.calculatedCycleFormat,
-                        workDays,
-                        leaveDaysText.toIntOrNull()?.coerceIn(1, 180) ?: workDays
-                    ),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary
+                    onLeaveDaysTextChange = { digits ->
+                        leaveDaysText = digits
+                    },
+                    onPresetSelected = { preset ->
+                        workDaysText = preset.workDays.toString()
+                        leaveDaysText = preset.leaveDays.toString()
+                        endDate = ShiftEngine.calculateEndDate(startDate, preset.workDays)
+                    }
                 )
             }
         },
         confirmButton = {
             Button(
                 onClick = {
-                    val leaveLen = leaveDaysText.toIntOrNull()?.coerceIn(1, 180) ?: workDays
+                    val workLen = parsedWork ?: profile.workDays
+                    val leaveLen = parsedLeave ?: profile.leaveDays
                     onSave(
                         firstName.trim().ifBlank { profile.firstName },
                         lastName.trim().ifBlank { profile.lastName },
                         startDate,
-                        if (endDate >= startDate) endDate else startDate.plusDays(workDays - 1),
+                        if (endDate > startDate) endDate else ShiftEngine.calculateEndDate(startDate, workLen),
+                        workLen,
                         leaveLen,
                         profile.language
                     )
                 },
-                enabled = firstName.isNotBlank() && lastName.isNotBlank() && endDate >= startDate
+                enabled = firstName.isNotBlank() && lastName.isNotBlank() && endDate > startDate && parsedWork != null && parsedLeave != null
             ) {
                 Text(strings.saveAction)
             }
@@ -491,7 +499,8 @@ private fun EditProfileDialog(
             onDismiss = { showStartPicker = false },
             onDateSelected = { picked ->
                 startDate = picked
-                if (endDate < picked) endDate = picked.plusDays(27)
+                val workLen = workDaysText.toIntOrNull()?.coerceIn(1, 180) ?: profile.workDays
+                endDate = ShiftEngine.calculateEndDate(picked, workLen)
                 showStartPicker = false
             }
         )
@@ -504,8 +513,8 @@ private fun EditProfileDialog(
             onDismiss = { showEndPicker = false },
             onDateSelected = { picked ->
                 endDate = picked
-                if (picked >= startDate) {
-                    leaveDaysText = ShiftEngine.calculateCycleLength(startDate, picked).toString()
+                if (picked > startDate) {
+                    workDaysText = ShiftEngine.calculateCycleLength(startDate, picked).toString()
                 }
                 showEndPicker = false
             }

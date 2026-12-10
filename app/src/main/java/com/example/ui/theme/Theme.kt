@@ -1,5 +1,6 @@
 package com.example.ui.theme
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
@@ -11,62 +12,61 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.shape.RoundedCornerShape
 import com.example.model.AppLanguage
 
 val LocalShiftColors = staticCompositionLocalOf { DarkShiftColors }
 
 private val OilShiftDarkColorScheme = darkColorScheme(
-    primary = AmberGold,
-    onPrimary = Color(0xFF1F1200),
-    primaryContainer = Color(0xFF47300C),
-    onPrimaryContainer = AmberGlow,
-    secondary = Color(0xFF34C79B),
-    onSecondary = Color(0xFF00241A),
-    secondaryContainer = Color(0xFF103A30),
-    onSecondaryContainer = Color(0xFF8FF2D4),
-    tertiary = Color(0xFF79B8F3),
-    onTertiary = Color(0xFF06213A),
-    background = PetroleumDeep,
-    onBackground = DarkInk,
-    surface = PetroleumSurface,
-    onSurface = DarkInk,
-    surfaceVariant = PetroleumCard,
-    onSurfaceVariant = DarkInkSecondary,
-    surfaceContainerLowest = PetroleumDeep,
-    surfaceContainerLow = PetroleumSurface,
-    surfaceContainer = PetroleumCard,
-    surfaceContainerHigh = PetroleumElevated,
-    outline = PetroleumOutline,
-    outlineVariant = Color(0xFF1D3A55),
-    error = Color(0xFFFF7A85),
-    onError = Color(0xFF3D060D)
+    primary = SolarAmber,
+    onPrimary = ObsidianNavy,
+    primaryContainer = Color(0xFF3F2B08),
+    onPrimaryContainer = Color(0xFFFDE68A),
+    secondary = EmeraldMint,
+    onSecondary = ObsidianNavy,
+    secondaryContainer = Color(0xFF0B3529),
+    onSecondaryContainer = Color(0xFFA7F3D0),
+    tertiary = ElectricSkyCyan,
+    onTertiary = ObsidianNavy,
+    background = ObsidianNavy,
+    onBackground = CrispOffWhite,
+    surface = MidnightSlate,
+    onSurface = CrispOffWhite,
+    surfaceVariant = MidnightElevated,
+    onSurfaceVariant = CoolSlate,
+    surfaceContainerLowest = ObsidianNavy,
+    surfaceContainerLow = Color(0xFF10192A),
+    surfaceContainer = MidnightSlate,
+    surfaceContainerHigh = MidnightElevated,
+    outline = SlateBorderDark,
+    outlineVariant = Color(0xFF1F2D45),
+    error = RoseCoral,
+    onError = Color.White
 )
 
 private val OilShiftLightColorScheme = lightColorScheme(
-    primary = PetroleumNavyLight,
-    onPrimary = Color.White,
-    primaryContainer = PetroleumNavyContainer,
-    onPrimaryContainer = PetroleumNavyLight,
-    secondary = Color(0xFF168F6B),
+    primary = SolarAmber,
+    onPrimary = ObsidianNavy,
+    primaryContainer = Color(0xFFFEF3C7),
+    onPrimaryContainer = Color(0xFF78350F),
+    secondary = EmeraldMintDeep,
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFD6F4E9),
-    onSecondaryContainer = Color(0xFF0A4734),
-    tertiary = AmberGoldDeep,
+    secondaryContainer = Color(0xFFD1FAE5),
+    onSecondaryContainer = Color(0xFF065F46),
+    tertiary = ElectricCyanDeep,
     onTertiary = Color.White,
-    background = LightCanvas,
-    onBackground = LightInk,
-    surface = LightSurface,
-    onSurface = LightInk,
-    surfaceVariant = LightCardVariant,
-    onSurfaceVariant = LightInkSecondary,
-    surfaceContainerLowest = LightSurface,
-    surfaceContainerLow = Color(0xFFF9FBFD),
-    surfaceContainer = LightSurface,
-    surfaceContainerHigh = LightCardVariant,
-    outline = LightOutline,
-    outlineVariant = Color(0xFFE3EAF1),
-    error = Color(0xFFC73848),
+    background = DaylightCanvas,
+    onBackground = DaylightInk,
+    surface = DaylightSurface,
+    onSurface = DaylightInk,
+    surfaceVariant = DaylightSurfaceVariant,
+    onSurfaceVariant = DaylightInkSecondary,
+    surfaceContainerLowest = DaylightSurface,
+    surfaceContainerLow = Color(0xFFF8FAFC),
+    surfaceContainer = DaylightSurface,
+    surfaceContainerHigh = DaylightSurfaceVariant,
+    outline = DaylightBorder,
+    outlineVariant = Color(0xFFE2E8F0),
+    error = Color(0xFFE11D48),
     onError = Color.White
 )
 
