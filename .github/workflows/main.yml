@@ -20,6 +20,13 @@ jobs:
           distribution: 'temurin'
           cache: 'gradle'
 
+      - name: Generate debug keystore
+        run: |
+          mkdir -p ~/.android
+          keytool -genkey -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          cp ~/.android/debug.keystore ./debug.keystore
+          cp ~/.android/debug.keystore ./app/debug.keystore
+
       - name: Make gradlew executable
         run: chmod +x gradlew
 
@@ -30,4 +37,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: OilShift-28x28-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/*.apk
