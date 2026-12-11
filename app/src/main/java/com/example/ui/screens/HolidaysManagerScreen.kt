@@ -255,7 +255,7 @@ fun HolidaysManagerScreen(
                                     fontWeight = FontWeight.Bold
                                 )
                                 Text(
-                                    text = "${strings.formatDateLong(parsedDate)} • ${strings.formatCountdown(daysUntil)}",
+                                    text = "${strings.formatDateLong(parsedDate, state.profile.calendarType)} • ${strings.formatCountdown(daysUntil)}",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -345,6 +345,7 @@ fun HolidaysManagerScreen(
         HolidayEditorDialog(
             existing = editingHoliday,
             language = state.profile.language,
+            calendarType = state.profile.calendarType,
             strings = strings,
             onDismiss = { showEditorDialog = false },
             onSave = { entity ->
@@ -359,6 +360,7 @@ fun HolidaysManagerScreen(
 private fun HolidayEditorDialog(
     existing: HolidayEntity?,
     language: AppLanguage,
+    calendarType: com.example.model.CalendarType,
     strings: AppStrings,
     onDismiss: () -> Unit,
     onSave: (HolidayEntity) -> Unit
@@ -393,7 +395,7 @@ private fun HolidayEditorDialog(
 
                 DateSelectorField(
                     label = strings.holidayDateLabel,
-                    valueText = "${selectedDate.toDisplayString()} (${strings.formatDateLong(selectedDate)})",
+                    valueText = strings.formatDateField(selectedDate, calendarType),
                     icon = Icons.Outlined.CalendarMonth,
                     onClick = { showDatePicker = true }
                 )

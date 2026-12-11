@@ -112,4 +112,29 @@ class ShiftEngineTest {
             assertEquals(periods[i - 1].endDate.plusDays(1), periods[i].startDate)
         }
     }
+
+    @Test
+    fun hijriRoundTripDoesNotAlterShiftSchedule() {
+        val sample = ShiftDate(2026, 12, 10)
+        val hijri = com.example.model.HijriCalendarHelper.toHijri(sample)
+        assertTrue(hijri.year in 1447..1449)
+        assertTrue(hijri.month in 1..12)
+        assertTrue(hijri.day in 1..30)
+        val roundTripped = com.example.model.HijriCalendarHelper.toGregorian(hijri)
+        assertEquals(sample, roundTripped)
+
+        val gregProfile = UserProfile(
+            isOnboarded = true,
+            workStartDateIso = "2026-12-01",
+            workEndDateIso = "2026-12-29",
+            workDays = 28,
+            leaveDays = 28,
+            calendarType = com.example.model.CalendarType.GREGORIAN
+        )
+        val hijriProfile = gregProfile.copy(calendarType = com.example.model.CalendarType.HIJRI)
+        assertEquals(
+            ShiftEngine.getShiftStatus(gregProfile, sample),
+            ShiftEngine.getShiftStatus(hijriProfile, sample)
+        )
+    }
 }

@@ -260,7 +260,7 @@ fun OnboardingScreen(
                     // 3. Work Shift Start & End Date Pickers (Two-way synced with Rotation Card)
                     DateSelectorField(
                         label = strings.workStartLabel,
-                        valueText = "${startDate.toDisplayString()}  (${strings.formatDateLong(startDate)})",
+                        valueText = strings.formatDateField(startDate, initialProfile.calendarType),
                         icon = Icons.Outlined.CalendarMonth,
                         onClick = { showStartPicker = true },
                         modifier = Modifier.testTag("onboarding_start_date")
@@ -268,7 +268,7 @@ fun OnboardingScreen(
 
                     DateSelectorField(
                         label = strings.workEndLabel,
-                        valueText = "${endDate.toDisplayString()}  (${strings.formatDateLong(endDate)})",
+                        valueText = strings.formatDateField(endDate, initialProfile.calendarType),
                         icon = Icons.Outlined.DateRange,
                         onClick = { showEndPicker = true },
                         modifier = Modifier.testTag("onboarding_end_date")

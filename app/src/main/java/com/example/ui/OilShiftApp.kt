@@ -276,6 +276,7 @@ private fun TabContent(
                 onPreviousMonth = viewModel::previousMonth,
                 onNextMonth = viewModel::nextMonth,
                 onJumpToMonthYear = viewModel::jumpToMonthYear,
+                onJumpToDate = viewModel::jumpToDate,
                 onJumpToToday = viewModel::jumpToToday,
                 onToggleDarkTheme = { viewModel.setDarkTheme(!state.profile.isDarkTheme) },
                 onDayClick = viewModel::openDayDetail,
@@ -309,7 +310,8 @@ private fun TabContent(
                 strings = strings,
                 onSaveProfile = viewModel::saveProfile,
                 onSetLanguage = viewModel::setLanguage,
-                onSetDarkTheme = viewModel::setDarkTheme
+                onSetDarkTheme = viewModel::setDarkTheme,
+                onSetCalendarType = viewModel::setCalendarType
             )
         }
     }

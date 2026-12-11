@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.model.AppLanguage
+import com.example.model.CalendarType
 import com.example.model.ShiftDate
 import com.example.model.UserProfile
 import kotlinx.coroutines.flow.Flow
@@ -30,11 +31,18 @@ class UserPreferencesRepository(private val context: Context) {
         val LEAVE_DAYS = intPreferencesKey("leave_days")
         val LANGUAGE = stringPreferencesKey("language")
         val IS_DARK_THEME = booleanPreferencesKey("is_dark_theme")
+        val CALENDAR_TYPE = stringPreferencesKey("calendar_type")
+    }
+
+    private val sharedPrefs by lazy {
+        context.getSharedPreferences("oilshift_prefs", Context.MODE_PRIVATE)
     }
 
     val userProfileFlow: Flow<UserProfile> = context.oilShiftDataStore.data.map { prefs ->
         val defaultStart = ShiftDate.today()
         val defaultEnd = defaultStart.plusDays(28)
+        val calCode = prefs[Keys.CALENDAR_TYPE]
+            ?: sharedPrefs.getString("calendar_type", CalendarType.GREGORIAN.code)
         UserProfile(
             isOnboarded = prefs[Keys.IS_ONBOARDED] ?: false,
             firstName = prefs[Keys.FIRST_NAME] ?: "",
@@ -44,7 +52,8 @@ class UserPreferencesRepository(private val context: Context) {
             workDays = prefs[Keys.WORK_DAYS] ?: 28,
             leaveDays = prefs[Keys.LEAVE_DAYS] ?: 28,
             language = AppLanguage.fromCode(prefs[Keys.LANGUAGE]),
-            isDarkTheme = prefs[Keys.IS_DARK_THEME] ?: true
+            isDarkTheme = prefs[Keys.IS_DARK_THEME] ?: true,
+            calendarType = CalendarType.fromCode(calCode)
         )
     }
 
@@ -79,6 +88,13 @@ class UserPreferencesRepository(private val context: Context) {
     suspend fun setDarkTheme(isDark: Boolean) {
         context.oilShiftDataStore.edit { prefs ->
             prefs[Keys.IS_DARK_THEME] = isDark
+        }
+    }
+
+    suspend fun setCalendarType(calendarType: CalendarType) {
+        sharedPrefs.edit().putString("calendar_type", calendarType.code).apply()
+        context.oilShiftDataStore.edit { prefs ->
+            prefs[Keys.CALENDAR_TYPE] = calendarType.code
         }
     }
 }

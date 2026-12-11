@@ -87,6 +87,9 @@ import com.example.data.local.HolidayEntity
 import com.example.data.local.HolidayType
 import com.example.i18n.AppStrings
 import com.example.model.AppLanguage
+import com.example.model.CalendarType
+import com.example.model.HijriCalendarHelper
+import com.example.model.HijriDate
 import com.example.model.ShiftDate
 import com.example.model.ShiftDayInfo
 import com.example.model.ShiftEngine
@@ -106,6 +109,7 @@ fun CalendarDashboardScreen(
     onPreviousMonth: () -> Unit,
     onNextMonth: () -> Unit,
     onJumpToMonthYear: (Int, Int) -> Unit,
+    onJumpToDate: (ShiftDate) -> Unit,
     onJumpToToday: () -> Unit,
     onToggleDarkTheme: () -> Unit,
     onDayClick: (ShiftDate) -> Unit,
@@ -160,6 +164,7 @@ fun CalendarDashboardScreen(
             item {
                 LiveReleveDashboardCard(
                     status = todayStatus,
+                    calendarType = state.profile.calendarType,
                     strings = strings
                 )
             }
@@ -169,6 +174,7 @@ fun CalendarDashboardScreen(
                 item {
                     ActiveAlertsCard(
                         alerts = state.activeAlerts,
+                        calendarType = state.profile.calendarType,
                         strings = strings,
                         onOpenDate = onDayClick,
                         onTestBell = onTestAlertBell,
@@ -197,7 +203,7 @@ fun CalendarDashboardScreen(
                     state = state,
                     strings = strings,
                     onHolidayClick = { date ->
-                        onJumpToMonthYear(date.year, date.month)
+                        onJumpToDate(date)
                         onDayClick(date)
                     }
                 )
@@ -213,9 +219,11 @@ fun CalendarDashboardScreen(
 
     // Month / Year Jump Picker Dialog
     if (showMonthYearPicker) {
+        val isHijri = state.profile.calendarType == CalendarType.HIJRI
         MonthYearJumpDialog(
-            currentYear = state.displayedYear,
-            currentMonth = state.displayedMonth,
+            currentYear = if (isHijri) state.displayedHijriYear else state.displayedYear,
+            currentMonth = if (isHijri) state.displayedHijriMonth else state.displayedMonth,
+            calendarType = state.profile.calendarType,
             strings = strings,
             onDismiss = { showMonthYearPicker = false },
             onSelect = { y, m ->
@@ -248,6 +256,7 @@ fun CalendarDashboardScreen(
                 holidays = dayHolidays,
                 notes = dayNotes,
                 language = state.profile.language,
+                calendarType = state.profile.calendarType,
                 strings = strings,
                 onSaveNote = onSaveNote,
                 onDeleteNote = onDeleteNote
@@ -315,6 +324,7 @@ private fun DashboardHeader(
 @Composable
 private fun LiveReleveDashboardCard(
     status: ShiftDayInfo,
+    calendarType: CalendarType,
     strings: AppStrings
 ) {
     val shiftColors = LocalShiftColors.current
@@ -446,7 +456,7 @@ private fun LiveReleveDashboardCard(
                     )
 
                     Text(
-                        text = "${strings.nextReleveDateLabel}: ${strings.formatDateLong(status.nextRotationDate)}",
+                        text = "${strings.nextReleveDateLabel}: ${strings.formatDateLong(status.nextRotationDate, calendarType)}",
                         style = MaterialTheme.typography.bodySmall,
                         color = Color(0xFFBFD2E4)
                     )
@@ -459,6 +469,7 @@ private fun LiveReleveDashboardCard(
 @Composable
 private fun ActiveAlertsCard(
     alerts: List<ActiveAppointmentAlert>,
+    calendarType: CalendarType,
     strings: AppStrings,
     onOpenDate: (ShiftDate) -> Unit,
     onTestBell: (ActiveAppointmentAlert) -> Unit,
@@ -524,7 +535,7 @@ private fun ActiveAlertsCard(
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = alert.targetDate.toDisplayString(),
+                                text = strings.formatDateLong(alert.targetDate, calendarType),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -562,11 +573,34 @@ private fun InteractiveCalendarCard(
     onDayClick: (ShiftDate) -> Unit
 ) {
     val shiftColors = LocalShiftColors.current
-    val year = state.displayedYear
-    val month = state.displayedMonth
-    val firstDayOfMonth = remember(year, month) { ShiftDate(year, month, 1) }
-    val leadingBlanks = remember(firstDayOfMonth) { firstDayOfMonth.dayOfWeekIso() - 1 } // Mon=0..Sun=6
-    val daysInMonth = remember(year, month) { ShiftDate.daysInMonth(year, month) }
+    val calendarType = state.profile.calendarType
+    val isHijri = calendarType == CalendarType.HIJRI
+
+    val displayYear = if (isHijri) state.displayedHijriYear else state.displayedYear
+    val displayMonth = if (isHijri) state.displayedHijriMonth else state.displayedMonth
+
+    val todayHijri = remember(state.today) { HijriCalendarHelper.toHijri(state.today) }
+    val isCurrentMonth = if (isHijri) {
+        displayYear == todayHijri.year && displayMonth == todayHijri.month
+    } else {
+        displayYear == state.today.year && displayMonth == state.today.month
+    }
+
+    val firstGregorianDay = remember(isHijri, displayYear, displayMonth) {
+        if (isHijri) {
+            HijriCalendarHelper.toGregorian(HijriDate(displayYear, displayMonth, 1))
+        } else {
+            ShiftDate(displayYear, displayMonth, 1)
+        }
+    }
+    val leadingBlanks = remember(firstGregorianDay) { firstGregorianDay.dayOfWeekIso() - 1 } // Mon=0..Sun=6
+    val daysInMonth = remember(isHijri, displayYear, displayMonth) {
+        if (isHijri) {
+            HijriCalendarHelper.lengthOfMonth(displayYear, displayMonth)
+        } else {
+            ShiftDate.daysInMonth(displayYear, displayMonth)
+        }
+    }
     val totalCells = leadingBlanks + daysInMonth
     val rows = (totalCells + 6) / 7
 
@@ -609,7 +643,7 @@ private fun InteractiveCalendarCard(
                         .testTag("calendar_month_year_button")
                 ) {
                     Text(
-                        text = strings.formatMonthYear(year, month),
+                        text = strings.formatMonthYear(displayYear, displayMonth, calendarType),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurface,
                         fontWeight = FontWeight.Bold
@@ -617,7 +651,7 @@ private fun InteractiveCalendarCard(
                 }
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (year != state.today.year || month != state.today.month) {
+                    if (!isCurrentMonth) {
                         TextButton(
                             onClick = onJumpToToday,
                             contentPadding = PaddingValues(horizontal = 8.dp),
@@ -671,7 +705,11 @@ private fun InteractiveCalendarCard(
                             val cellIndex = r * 7 + c
                             val dayNum = cellIndex - leadingBlanks + 1
                             if (dayNum in 1..daysInMonth) {
-                                val cellDate = ShiftDate(year, month, dayNum)
+                                val cellDate = if (isHijri) {
+                                    firstGregorianDay.plusDays(dayNum - 1)
+                                } else {
+                                    ShiftDate(displayYear, displayMonth, dayNum)
+                                }
                                 val iso = cellDate.toIsoString()
                                 val shiftInfo = ShiftEngine.getShiftStatus(state.profile, cellDate)
                                 val cellHolidays = state.holidaysByDate[iso].orEmpty()
@@ -924,7 +962,7 @@ private fun HolidayConflictCheckerCard(
                                     fontWeight = FontWeight.SemiBold
                                 )
                                 Text(
-                                    text = "${strings.formatDateLong(date)} • ${strings.formatCountdown(daysUntil)}",
+                                    text = "${strings.formatDateLong(date, state.profile.calendarType)} • ${strings.formatCountdown(daysUntil)}",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -955,11 +993,16 @@ private fun HolidayConflictCheckerCard(
 private fun MonthYearJumpDialog(
     currentYear: Int,
     currentMonth: Int,
+    calendarType: CalendarType,
     strings: AppStrings,
     onDismiss: () -> Unit,
     onSelect: (Int, Int) -> Unit
 ) {
-    var selectedYear by remember { mutableIntStateOf(currentYear) }
+    val isHijri = calendarType == CalendarType.HIJRI
+    val minYear = if (isHijri) 1350 else 1970
+    val maxYear = if (isHijri) 1550 else 2150
+    val monthList = if (isHijri) strings.hijriMonthNames else strings.monthNames
+    var selectedYear by remember(currentYear) { mutableIntStateOf(currentYear) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -969,15 +1012,15 @@ private fun MonthYearJumpDialog(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                IconButton(onClick = { selectedYear = (selectedYear - 1).coerceAtLeast(1970) }) {
+                IconButton(onClick = { selectedYear = (selectedYear - 1).coerceAtLeast(minYear) }) {
                     Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "Previous year")
                 }
                 Text(
-                    text = selectedYear.toString(),
+                    text = if (isHijri) "$selectedYear ${strings.hijriEraSuffix}" else selectedYear.toString(),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold
                 )
-                IconButton(onClick = { selectedYear = (selectedYear + 1).coerceAtMost(2150) }) {
+                IconButton(onClick = { selectedYear = (selectedYear + 1).coerceAtMost(maxYear) }) {
                     Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Next year")
                 }
             }
@@ -1002,7 +1045,7 @@ private fun MonthYearJumpDialog(
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Text(
-                                text = strings.monthNames.getOrElse(m - 1) { m.toString() },
+                                text = monthList.getOrElse(m - 1) { m.toString() },
                                 style = MaterialTheme.typography.labelMedium,
                                 color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
                                 maxLines = 1,
@@ -1029,6 +1072,7 @@ private fun DayDetailBottomSheetContent(
     holidays: List<HolidayEntity>,
     notes: List<DayNoteEntity>,
     language: AppLanguage,
+    calendarType: CalendarType,
     strings: AppStrings,
     onSaveNote: (DayNoteEntity) -> Unit,
     onDeleteNote: (DayNoteEntity) -> Unit
@@ -1057,7 +1101,7 @@ private fun DayDetailBottomSheetContent(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = strings.formatDateLong(date),
+                    text = strings.formatDateLong(date, calendarType),
                     style = MaterialTheme.typography.headlineSmall,
                     color = MaterialTheme.colorScheme.onSurface,
                     fontWeight = FontWeight.Bold

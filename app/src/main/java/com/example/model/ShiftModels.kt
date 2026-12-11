@@ -119,6 +119,16 @@ enum class AppLanguage(val code: String, val isRtl: Boolean, val nativeLabel: St
     }
 }
 
+enum class CalendarType(val code: String) {
+    GREGORIAN("gregorian"),
+    HIJRI("hijri");
+
+    companion object {
+        fun fromCode(code: String?): CalendarType =
+            entries.firstOrNull { it.code == code } ?: GREGORIAN
+    }
+}
+
 data class UserProfile(
     val isOnboarded: Boolean = false,
     val firstName: String = "",
@@ -128,7 +138,8 @@ data class UserProfile(
     val workDays: Int = 28,
     val leaveDays: Int = 28,
     val language: AppLanguage = AppLanguage.AR,
-    val isDarkTheme: Boolean = true
+    val isDarkTheme: Boolean = true,
+    val calendarType: CalendarType = CalendarType.GREGORIAN
 ) {
     val fullName: String
         get() = listOf(firstName.trim(), lastName.trim()).filter { it.isNotEmpty() }.joinToString(" ")

@@ -14,6 +14,9 @@ import com.example.data.local.OilShiftDatabase
 import com.example.data.local.WorkAlarmEntity
 import com.example.i18n.OilShiftStrings
 import com.example.model.AppLanguage
+import com.example.model.CalendarType
+import com.example.model.HijriCalendarHelper
+import com.example.model.HijriDate
 import com.example.model.ShiftDate
 import com.example.model.ShiftEngine
 import com.example.model.UserProfile
@@ -54,6 +57,8 @@ data class OilShiftUiState(
     val today: ShiftDate = ShiftDate.today(),
     val displayedYear: Int = ShiftDate.today().year,
     val displayedMonth: Int = ShiftDate.today().month,
+    val displayedHijriYear: Int = HijriCalendarHelper.toHijri(ShiftDate.today()).year,
+    val displayedHijriMonth: Int = HijriCalendarHelper.toHijri(ShiftDate.today()).month,
     val holidays: List<HolidayEntity> = emptyList(),
     val holidaysByDate: Map<String, List<HolidayEntity>> = emptyMap(),
     val notes: List<DayNoteEntity> = emptyList(),
@@ -70,6 +75,8 @@ private data class TransientUiState(
     val isLoaded: Boolean = false,
     val displayedYear: Int = ShiftDate.today().year,
     val displayedMonth: Int = ShiftDate.today().month,
+    val displayedHijriYear: Int = HijriCalendarHelper.toHijri(ShiftDate.today()).year,
+    val displayedHijriMonth: Int = HijriCalendarHelper.toHijri(ShiftDate.today()).month,
     val selectedDate: ShiftDate? = null,
     val currentTab: NavTab = NavTab.CALENDAR,
     val ringingPayload: RingingPayload? = null,
@@ -118,6 +125,8 @@ class OilShiftViewModel(application: Application) : AndroidViewModel(application
             today = today,
             displayedYear = transient.displayedYear,
             displayedMonth = transient.displayedMonth,
+            displayedHijriYear = transient.displayedHijriYear,
+            displayedHijriMonth = transient.displayedHijriMonth,
             holidays = holidays,
             holidaysByDate = holidays.groupBy { it.dateIso },
             notes = notes,
@@ -248,29 +257,86 @@ class OilShiftViewModel(application: Application) : AndroidViewModel(application
 
     fun previousMonth() {
         val cur = transientState.value
-        val (y, m) = if (cur.displayedMonth == 1) cur.displayedYear - 1 to 12 else cur.displayedYear to cur.displayedMonth - 1
-        transientState.value = cur.copy(displayedYear = y, displayedMonth = m)
+        if (uiState.value.profile.calendarType == CalendarType.HIJRI) {
+            val (hy, hm) = if (cur.displayedHijriMonth == 1) cur.displayedHijriYear - 1 to 12 else cur.displayedHijriYear to cur.displayedHijriMonth - 1
+            val greg = HijriCalendarHelper.toGregorian(HijriDate(hy, hm, 1))
+            transientState.value = cur.copy(
+                displayedHijriYear = hy,
+                displayedHijriMonth = hm,
+                displayedYear = greg.year,
+                displayedMonth = greg.month
+            )
+        } else {
+            val (y, m) = if (cur.displayedMonth == 1) cur.displayedYear - 1 to 12 else cur.displayedYear to cur.displayedMonth - 1
+            val h = HijriCalendarHelper.toHijri(ShiftDate(y, m, 1))
+            transientState.value = cur.copy(
+                displayedYear = y,
+                displayedMonth = m,
+                displayedHijriYear = h.year,
+                displayedHijriMonth = h.month
+            )
+        }
     }
 
     fun nextMonth() {
         val cur = transientState.value
-        val (y, m) = if (cur.displayedMonth == 12) cur.displayedYear + 1 to 1 else cur.displayedYear to cur.displayedMonth + 1
-        transientState.value = cur.copy(displayedYear = y, displayedMonth = m)
+        if (uiState.value.profile.calendarType == CalendarType.HIJRI) {
+            val (hy, hm) = if (cur.displayedHijriMonth == 12) cur.displayedHijriYear + 1 to 1 else cur.displayedHijriYear to cur.displayedHijriMonth + 1
+            val greg = HijriCalendarHelper.toGregorian(HijriDate(hy, hm, 1))
+            transientState.value = cur.copy(
+                displayedHijriYear = hy,
+                displayedHijriMonth = hm,
+                displayedYear = greg.year,
+                displayedMonth = greg.month
+            )
+        } else {
+            val (y, m) = if (cur.displayedMonth == 12) cur.displayedYear + 1 to 1 else cur.displayedYear to cur.displayedMonth + 1
+            val h = HijriCalendarHelper.toHijri(ShiftDate(y, m, 1))
+            transientState.value = cur.copy(
+                displayedYear = y,
+                displayedMonth = m,
+                displayedHijriYear = h.year,
+                displayedHijriMonth = h.month
+            )
+        }
     }
 
     fun jumpToMonthYear(year: Int, month: Int) {
+        if (uiState.value.profile.calendarType == CalendarType.HIJRI) {
+            val hy = year.coerceIn(1350, 1550)
+            val hm = month.coerceIn(1, 12)
+            val greg = HijriCalendarHelper.toGregorian(HijriDate(hy, hm, 1))
+            transientState.value = transientState.value.copy(
+                displayedHijriYear = hy,
+                displayedHijriMonth = hm,
+                displayedYear = greg.year,
+                displayedMonth = greg.month
+            )
+        } else {
+            val gy = year.coerceIn(1970, 2150)
+            val gm = month.coerceIn(1, 12)
+            val h = HijriCalendarHelper.toHijri(ShiftDate(gy, gm, 1))
+            transientState.value = transientState.value.copy(
+                displayedYear = gy,
+                displayedMonth = gm,
+                displayedHijriYear = h.year,
+                displayedHijriMonth = h.month
+            )
+        }
+    }
+
+    fun jumpToDate(date: ShiftDate) {
+        val h = HijriCalendarHelper.toHijri(date)
         transientState.value = transientState.value.copy(
-            displayedYear = year.coerceIn(1970, 2150),
-            displayedMonth = month.coerceIn(1, 12)
+            displayedYear = date.year,
+            displayedMonth = date.month,
+            displayedHijriYear = h.year,
+            displayedHijriMonth = h.month
         )
     }
 
     fun jumpToToday() {
-        val today = ShiftDate.today()
-        transientState.value = transientState.value.copy(
-            displayedYear = today.year,
-            displayedMonth = today.month
-        )
+        jumpToDate(ShiftDate.today())
     }
 
     fun openDayDetail(date: ShiftDate) {
@@ -322,6 +388,18 @@ class OilShiftViewModel(application: Application) : AndroidViewModel(application
 
     fun setDarkTheme(isDark: Boolean) {
         viewModelScope.launch { repository.setDarkTheme(isDark) }
+    }
+
+    fun setCalendarType(calendarType: CalendarType) {
+        val cur = transientState.value
+        if (calendarType == CalendarType.HIJRI) {
+            val h = HijriCalendarHelper.toHijri(ShiftDate(cur.displayedYear, cur.displayedMonth, 15))
+            transientState.value = cur.copy(displayedHijriYear = h.year, displayedHijriMonth = h.month)
+        } else {
+            val g = HijriCalendarHelper.toGregorian(HijriDate(cur.displayedHijriYear, cur.displayedHijriMonth, 15))
+            transientState.value = cur.copy(displayedYear = g.year, displayedMonth = g.month)
+        }
+        viewModelScope.launch { repository.setCalendarType(calendarType) }
     }
 
     fun saveNote(note: DayNoteEntity) {

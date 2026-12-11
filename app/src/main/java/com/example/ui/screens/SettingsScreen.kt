@@ -61,6 +61,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.example.i18n.AppStrings
 import com.example.model.AppLanguage
+import com.example.model.CalendarType
 import com.example.model.RotationPeriod
 import com.example.model.ShiftDate
 import com.example.model.ShiftEngine
@@ -78,6 +79,7 @@ fun SettingsScreen(
     onSaveProfile: (String, String, ShiftDate, ShiftDate, Int, Int, AppLanguage) -> Unit,
     onSetLanguage: (AppLanguage) -> Unit,
     onSetDarkTheme: (Boolean) -> Unit,
+    onSetCalendarType: (CalendarType) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -150,7 +152,7 @@ fun SettingsScreen(
                             fontWeight = FontWeight.SemiBold
                         )
                         Text(
-                            text = "${strings.workStartLabel}: ${state.profile.startDate.toDisplayString()}",
+                            text = "${strings.workStartLabel}: ${strings.formatDateLong(state.profile.startDate, state.profile.calendarType)}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -231,6 +233,45 @@ fun SettingsScreen(
                                     .weight(1f)
                                     .height(48.dp)
                                     .testTag("settings_lang_${lang.code}")
+                            )
+                        }
+                    }
+                }
+            }
+
+            // 3b. Calendar Type Selector (Gregorian / Hijri)
+            item {
+                SettingsSectionCard(
+                    title = strings.calendarTypeSection,
+                    icon = Icons.Outlined.CalendarMonth
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        val options = listOf(
+                            CalendarType.GREGORIAN to strings.calendarGregorian,
+                            CalendarType.HIJRI to strings.calendarHijri
+                        )
+                        options.forEach { (type, label) ->
+                            val selected = state.profile.calendarType == type
+                            FilterChip(
+                                selected = selected,
+                                onClick = { onSetCalendarType(type) },
+                                label = {
+                                    Text(
+                                        text = label,
+                                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                                    )
+                                },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = MaterialTheme.colorScheme.primary,
+                                    selectedLabelColor = MaterialTheme.colorScheme.onPrimary
+                                ),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("settings_calendar_${type.code}")
                             )
                         }
                     }
@@ -433,13 +474,13 @@ private fun EditProfileDialog(
                 )
                 DateSelectorField(
                     label = strings.workStartLabel,
-                    valueText = startDate.toDisplayString(),
+                    valueText = strings.formatDateLong(startDate, profile.calendarType),
                     icon = Icons.Outlined.CalendarMonth,
                     onClick = { showStartPicker = true }
                 )
                 DateSelectorField(
                     label = strings.workEndLabel,
-                    valueText = endDate.toDisplayString(),
+                    valueText = strings.formatDateLong(endDate, profile.calendarType),
                     icon = Icons.Outlined.DateRange,
                     onClick = { showEndPicker = true }
                 )
@@ -538,7 +579,9 @@ private fun ScheduleExportDialog(
             appendLine("────────────────────")
             periods.forEach { p ->
                 val tag = if (p.isWork) strings.onDutyBadge else strings.onLeaveBadge
-                appendLine("• $tag: ${p.startDate.toDisplayString()} → ${p.endDate.toDisplayString()} (${p.lengthDays}d)")
+                val startStr = strings.formatDateLong(p.startDate, profile.calendarType)
+                val endStr = strings.formatDateLong(p.endDate, profile.calendarType)
+                appendLine("• $tag: $startStr → $endStr (${p.lengthDays}d)")
             }
             appendLine("────────────────────")
             appendLine(strings.creditsBanner)
@@ -571,7 +614,7 @@ private fun ScheduleExportDialog(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Column {
+                            Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = if (period.isWork) strings.statusInWork else strings.statusInLeave,
                                     style = MaterialTheme.typography.labelLarge,
@@ -579,7 +622,7 @@ private fun ScheduleExportDialog(
                                     fontWeight = FontWeight.Bold
                                 )
                                 Text(
-                                    text = "${period.startDate.toDisplayString()}  →  ${period.endDate.toDisplayString()}",
+                                    text = "${strings.formatDateLong(period.startDate, profile.calendarType)}  →  ${strings.formatDateLong(period.endDate, profile.calendarType)}",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = fg
                                 )

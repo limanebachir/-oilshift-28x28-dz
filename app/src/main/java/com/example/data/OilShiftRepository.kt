@@ -60,6 +60,9 @@ class OilShiftRepository(
 
     suspend fun setDarkTheme(isDark: Boolean) = prefsRepo.setDarkTheme(isDark)
 
+    suspend fun setCalendarType(calendarType: com.example.model.CalendarType) =
+        prefsRepo.setCalendarType(calendarType)
+
     suspend fun saveHoliday(holiday: HolidayEntity): Long = holidayDao.upsert(holiday)
 
     suspend fun deleteHoliday(holiday: HolidayEntity) = holidayDao.delete(holiday)

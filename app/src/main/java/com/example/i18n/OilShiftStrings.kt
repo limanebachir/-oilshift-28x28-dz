@@ -3,6 +3,8 @@ package com.example.i18n
 import com.example.data.local.HolidayEntity
 import com.example.data.local.HolidayType
 import com.example.model.AppLanguage
+import com.example.model.CalendarType
+import com.example.model.HijriCalendarHelper
 import com.example.model.ShiftDate
 
 /**
@@ -137,6 +139,10 @@ data class AppStrings(
     val darkModeLabel: String,
     val darkModeDesc: String,
     val languageSection: String,
+    val calendarTypeSection: String,
+    val calendarGregorian: String,
+    val calendarHijri: String,
+    val hijriEraSuffix: String,
     val scheduleExportSection: String,
     val export6MonthButton: String,
     val export6MonthDesc: String,
@@ -149,6 +155,7 @@ data class AppStrings(
     val offlineReadyBadge: String,
     // Calendar arrays
     val monthNames: List<String>,
+    val hijriMonthNames: List<String>,
     val weekdayShort: List<String>, // Mon..Sun (index 0 = Mon, 6 = Sun)
     val weekdayLetter: List<String> // Mon..Sun single letter
 ) {
@@ -164,14 +171,43 @@ data class AppStrings(
         else -> filterCustom
     }
 
-    fun formatDateLong(date: ShiftDate): String {
-        val monthName = monthNames.getOrElse(date.month - 1) { date.month.toString() }
-        return "${date.day} $monthName ${date.year}"
+    fun formatDateLong(
+        date: ShiftDate,
+        calendarType: CalendarType = CalendarType.GREGORIAN
+    ): String {
+        return if (calendarType == CalendarType.HIJRI) {
+            val h = HijriCalendarHelper.toHijri(date)
+            val monthName = hijriMonthNames.getOrElse(h.month - 1) { h.month.toString() }
+            "${h.day} $monthName ${h.year} $hijriEraSuffix"
+        } else {
+            val monthName = monthNames.getOrElse(date.month - 1) { date.month.toString() }
+            "${date.day} $monthName ${date.year}"
+        }
     }
 
-    fun formatMonthYear(year: Int, month: Int): String {
-        val monthName = monthNames.getOrElse(month - 1) { month.toString() }
-        return "$monthName $year"
+    fun formatDateField(
+        date: ShiftDate,
+        calendarType: CalendarType = CalendarType.GREGORIAN
+    ): String {
+        return if (calendarType == CalendarType.HIJRI) {
+            formatDateLong(date, CalendarType.HIJRI)
+        } else {
+            "${date.toDisplayString()}  (${formatDateLong(date, CalendarType.GREGORIAN)})"
+        }
+    }
+
+    fun formatMonthYear(
+        year: Int,
+        month: Int,
+        calendarType: CalendarType = CalendarType.GREGORIAN
+    ): String {
+        return if (calendarType == CalendarType.HIJRI) {
+            val monthName = hijriMonthNames.getOrElse(month - 1) { month.toString() }
+            "$monthName $year $hijriEraSuffix"
+        } else {
+            val monthName = monthNames.getOrElse(month - 1) { month.toString() }
+            "$monthName $year"
+        }
     }
 
     fun formatCountdown(daysUntil: Long): String = when {
@@ -310,6 +346,10 @@ object OilShiftStrings {
         darkModeLabel = "الوضع الليلي (مثالي للورديات الليلية)",
         darkModeDesc = "ألوان داكنة مريحة للعين في مواقع العمل",
         languageSection = "اللغة واتجاه التطبيق",
+        calendarTypeSection = "نوع التقويم",
+        calendarGregorian = "ميلادي",
+        calendarHijri = "هجري",
+        hijriEraSuffix = "هـ",
         scheduleExportSection = "مشاركة وتصدير جدول 6 أشهر",
         export6MonthButton = "عرض ومشاركة جدول 6 أشهر القادمة",
         export6MonthDesc = "ملخص واضح لجميع فترات العمل والعطلة القادمة للطباعة أو الإرسال",
@@ -323,6 +363,10 @@ object OilShiftStrings {
         monthNames = listOf(
             "جانفي", "فيفري", "مارس", "أفريل", "ماي", "جوان",
             "جويلية", "أوت", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+        ),
+        hijriMonthNames = listOf(
+            "محرم", "صفر", "ربيع الأول", "ربيع الثاني", "جمادى الأولى", "جمادى الآخرة",
+            "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"
         ),
         weekdayShort = listOf("إث", "ثل", "أر", "خم", "جم", "سب", "أح"),
         weekdayLetter = listOf("ن", "ث", "ر", "خ", "ج", "س", "ح")
@@ -448,6 +492,10 @@ object OilShiftStrings {
         darkModeLabel = "Mode Sombre (idéal quart de nuit)",
         darkModeDesc = "Palette douce anti-fatigue pour les équipes de nuit",
         languageSection = "Langue de l'application",
+        calendarTypeSection = "Type de calendrier",
+        calendarGregorian = "Grégorien",
+        calendarHijri = "Hégirien",
+        hijriEraSuffix = "H",
         scheduleExportSection = "Exporter / Partager le planning (6 mois)",
         export6MonthButton = "Voir et partager les 6 prochains mois",
         export6MonthDesc = "Résumé clair de vos prochaines rotations Travail / Congé",
@@ -461,6 +509,11 @@ object OilShiftStrings {
         monthNames = listOf(
             "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
             "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"
+        ),
+        hijriMonthNames = listOf(
+            "Mouharram", "Safar", "Rabia al-Awwal", "Rabia al-Thani",
+            "Joumada al-Oula", "Joumada al-Thania", "Rajab", "Chaabane",
+            "Ramadan", "Chawwal", "Dhou al-Qi'da", "Dhou al-Hijja"
         ),
         weekdayShort = listOf("Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"),
         weekdayLetter = listOf("L", "M", "M", "J", "V", "S", "D")
@@ -586,6 +639,10 @@ object OilShiftStrings {
         darkModeLabel = "Dark Mode (ideal for night shifts)",
         darkModeDesc = "Low-glare deep petroleum palette for rig environments",
         languageSection = "Language",
+        calendarTypeSection = "Calendar Type",
+        calendarGregorian = "Gregorian",
+        calendarHijri = "Hijri",
+        hijriEraSuffix = "AH",
         scheduleExportSection = "Export / Share 6-Month Schedule",
         export6MonthButton = "View & Share 6-Month Rotation",
         export6MonthDesc = "Clean summary of upcoming Work and Leave periods",
@@ -599,6 +656,11 @@ object OilShiftStrings {
         monthNames = listOf(
             "January", "February", "March", "April", "May", "June",
             "July", "August", "September", "October", "November", "December"
+        ),
+        hijriMonthNames = listOf(
+            "Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani",
+            "Jumada al-Ula", "Jumada al-Akhirah", "Rajab", "Sha'ban",
+            "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"
         ),
         weekdayShort = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"),
         weekdayLetter = listOf("M", "T", "W", "T", "F", "S", "S")
