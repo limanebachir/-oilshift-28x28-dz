@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """
-Fetches real Oil & Gas, drilling, electrical, mechanical, HSE, and industrial
-maintenance jobs from free public APIs and RSS feeds, maps them to the exact
-schema expected by OilShift's CareerModels.kt (JobMatch), and writes valid JSON
-to data/jobs.json.
+Fetches genuine Oil & Gas, Drilling, Offshore, Onshore, Petrochemical, and
+Field/Rig Electrical & Maintenance jobs from real Oil & Gas public feeds and
+job search RSS sources.
 
-If external feeds fail temporarily, existing valid jobs in data/jobs.json are
-preserved instead of overwriting with an empty or corrupted file.
+Strictly rejects software, IT, robotics, marketing, sales, internship, and
+non-field roles. Computes tags and match_score honestly strictly from the
+actual job title and description — never inventing Offshore, HSE, or PLC/SCADA
+tags unless those exact terms appear in the job text.
+
+Output schema matches app/src/main/java/com/example/model/CareerModels.kt.
 """
 
 from __future__ import annotations
@@ -22,107 +25,119 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote_plus
 
 import requests
 
 OUTPUT_PATH = Path(__file__).resolve().parent.parent / "data" / "jobs.json"
 REQUEST_TIMEOUT = 15
-USER_AGENT = "OilShift28x28-JobFetcher/1.0 (+https://github.com/limanebachir/-oilshift-28x28-dz)"
+USER_AGENT = "OilShift28x28-JobFetcher/2.0 (+https://github.com/limanebachir/-oilshift-28x28-dz)"
 MAX_JOBS = 60
 
-STRONG_OIL_GAS_TERMS = (
-    "oil", "gas", "oilfield", "oil & gas", "oil and gas", "drilling", "rig", "rigs",
-    "offshore", "onshore", "petroleum", "petrochemical", "petrochemicals",
-    "wellhead", "subsea", "pipeline", "pipelines", "refinery", "refining", "lng",
-    "upstream", "midstream", "downstream", "wireline", "slickline", "workover",
-    "completions", "reservoir", "hydrocarbon", "hydrocarbons", "fpso",
-    "jack-up", "jackup", "semi-submersible", "bop", "mud logging",
-    "directional drilling", "mud engineer", "well control",
-    "atex", "iecex", "h2s", "iwcf", "bosiet", "foet", "huet",
-    "scr", "vfd", "ross hill", "top drive", "drawworks", "mud pump", "mud pumps",
-    "toolpusher", "driller", "assistant driller", "roustabout", "roughneck",
-    "derrickman", "rig electrician", "chief electrician", "rig mechanic",
-    "chief mechanic", "camp boss", "rig medic",
+# Every accepted job MUST match at least one of these terms inside the JOB TITLE itself.
+REQUIRED_TITLE_TERMS = (
+    "electrician", "electrical", "driller", "drilling", "rig", "rigs",
+    "oil", "gas", "oilfield", "offshore", "onshore", "petrol", "petroleum",
+    "petrochemical", "turbine", "compressor", "instrumentation", "scada",
+    "plc", "hse", "ehs", "mechanic", "mechanical", "technician",
+    "toolpusher", "roustabout", "roughneck", "derrickman", "mud engineer",
+    "subsea", "pipeline", "refinery", "wellhead", "wireline", "slickline",
+    "workover", "atex", "iecex", "iwcf", "h2s", "bosiet", "lng", "fpso",
+    "jack-up", "jackup", "crane operator", "welder", "pipefitter", "ndt",
+    "top drive", "scr", "vfd", "camp boss", "rig medic", "maintenance",
+    "production operator", "process engineer", "reservoir engineer",
+)
+
+# Core Oil & Gas / Drilling domain keywords (used for honest scoring & context checks).
+CORE_OIL_GAS_TERMS = (
+    "oil", "gas", "oilfield", "oil & gas", "oil and gas", "drilling", "driller",
+    "rig", "rigs", "offshore", "onshore", "petrol", "petroleum", "petrochemical",
+    "wellhead", "subsea", "pipeline", "refinery", "lng", "fpso", "jack-up",
+    "jackup", "wireline", "slickline", "workover", "completions", "reservoir",
+    "hydrocarbon", "toolpusher", "roustabout", "roughneck", "derrickman",
+    "mud engineer", "well control", "top drive", "drawworks", "mud pump",
+    "atex", "iecex", "h2s", "iwcf", "bosiet", "foet", "huet", "scr", "vfd",
+    "ross hill", "upstream", "midstream", "downstream",
+)
+
+MAJOR_OPERATORS = (
     "enafor", "entp", "ensp", "engcb", "sonatrach", "adnoc", "aramco",
     "saudi aramco", "arabian drilling", "ades", "slb", "schlumberger",
     "halliburton", "nabors", "kca deutag", "baker hughes", "weatherford",
     "transocean", "valaris", "saipem", "technip", "totalenergies",
-    "chevron", "exxonmobil", "shell", "eni",
+    "chevron", "exxonmobil", "shell", "eni", "bp", "petrofac", "wood group",
+    "aker solutions", "subsea 7", "mcdermott", "noble drilling", "seadrill",
 )
 
-FIELD_OPS_OVERRIDE_TERMS = (
-    "oilfield", "drilling", "rig", "offshore", "onshore", "wellhead",
-    "subsea", "pipeline", "refinery", "petrochemical", "lng", "workover",
-    "wireline", "slickline", "mud engineer", "well control", "toolpusher",
-    "driller", "roustabout", "roughneck", "derrickman",
+SPECIALIZED_ROLE_TERMS = (
+    "electrician", "electrical", "mechanic", "mechanical", "turbine",
+    "compressor", "instrumentation", "scada", "plc", "hse", "ehs",
+    "atex", "technician", "maintenance", "welder", "pipefitter", "ndt",
+    "crane operator", "production operator", "process engineer",
 )
 
-KEYWORDS_TECHNICAL_TERMS = (
-    "electrician", "chief electrician", "electrical", "plc", "scada", "dcs",
-    "instrumentation", "maintenance", "mechanic", "hydraulic", "hydraulics",
-    "diesel", "turbine", "generator", "high voltage", "switchgear",
-    "commissioning", "hse", "ehs", "safety officer", "welder", "pipefitter",
-    "ndt", "crane operator", "control engineer", "process engineer",
-    "reliability", "loto", "ptw", "permit to work", "nebosh", "iosh",
-)
-
+# Strictly rejected if ANY of these appear in the JOB TITLE.
 EXCLUDED_TITLE_TERMS = (
-    "robotics", "robotic", "frontend", "front-end", "front end",
+    "software", "developer", "frontend", "front-end", "front end",
     "backend", "back-end", "back end", "full stack", "fullstack", "full-stack",
-    "web developer", "software developer", "software engineer",
-    "mobile developer", "android developer", "ios developer",
-    "react", "vue", "angular", "node.js", "python developer", "java developer",
-    "devops", "sre", "site reliability", "data scientist", "data engineer",
-    "machine learning", "ai engineer", "ux designer", "ui designer",
-    "product designer", "product manager", "scrum master", "qa engineer",
-    "cybersecurity", "cloud architect", "blockchain", "web3",
-    "it support", "helpdesk", "seo",
-    "marketing", "sales manager", "account executive", "business development",
-    "recruiter", "talent acquisition", "copywriter", "content writer",
-    "social media", "graphic designer", "accountant", "bookkeeper",
-    "auditor", "payroll", "tax", "legal counsel", "attorney", "lawyer",
+    "release engineer", "devops", "sre", "site reliability",
+    "developer platform", "platform engineer", "cloud engineer",
+    "intern", "internship", "intrernship", "graduate program", "apprentice",
+    "quantum", "cryogenic", "robotics", "robotic", "perception",
+    "product manager", "product owner", "scrum master", "agile coach",
+    "sales", "marketing", "go-to-market", "gtm", "account executive",
+    "business development", "chief of staff", "copywriter", "content writer",
+    "social media", "graphic designer", "ui designer", "ux designer",
+    "web designer", "data scientist", "data engineer", "machine learning",
+    "ai engineer", "cybersecurity", "blockchain", "web3", "cryptocurrency",
+    "helpdesk", "it support", "customer success", "customer support",
+    "accountant", "bookkeeper", "auditor", "payroll", "tax", "finance manager",
+    "legal", "attorney", "lawyer", "recruiter", "talent acquisition",
     "nurse", "doctor", "physician", "dentist", "pharmacist",
-    "teacher", "tutor", "professor", "chef", "waiter", "cashier",
-    "retail", "customer support", "customer success", "real estate",
+    "teacher", "tutor", "professor", "real estate", "retail", "chef",
+    "waiter", "cashier", "ios", "android", "react", "vue", "angular",
+    "python", "java", "golang", "rust", "typescript", "javascript", "qa engineer",
 )
 
 
 def _compile_terms(terms: tuple[str, ...]) -> list[re.Pattern[str]]:
     patterns: list[re.Pattern[str]] = []
     for term in terms:
-        escaped = re.escape(term)
-        # Allow flexible hyphen/space separators inside multi-word terms
-        escaped = escaped.replace(r"\ ", r"[\s-]+")
+        escaped = re.escape(term).replace(r"\ ", r"[\s-]+")
         patterns.append(re.compile(rf"(?<![a-z0-9]){escaped}(?![a-z0-9])", re.I))
     return patterns
 
 
-STRONG_OIL_GAS_PATTERNS = _compile_terms(STRONG_OIL_GAS_TERMS)
-FIELD_OPS_OVERRIDE_PATTERNS = _compile_terms(FIELD_OPS_OVERRIDE_TERMS)
-TECHNICAL_PATTERNS = _compile_terms(KEYWORDS_TECHNICAL_TERMS)
+REQUIRED_TITLE_PATTERNS = _compile_terms(REQUIRED_TITLE_TERMS)
+CORE_OIL_GAS_PATTERNS = _compile_terms(CORE_OIL_GAS_TERMS)
+OPERATOR_PATTERNS = _compile_terms(MAJOR_OPERATORS)
+SPECIALIZED_ROLE_PATTERNS = _compile_terms(SPECIALIZED_ROLE_TERMS)
 EXCLUDED_TITLE_PATTERNS = _compile_terms(EXCLUDED_TITLE_TERMS)
 
-TAG_PATTERNS: list[tuple[str, str]] = [
-    ("SCR / VFD", r"\b(scr|vfd|variable frequency|ross hill|drive system)\b"),
-    ("ATEX", r"\b(atex|hazardous area|iecex|zone [012])\b"),
-    ("H2S", r"\b(h2s|hydrogen sulfide)\b"),
-    ("IWCF", r"\b(iwcf|well control)\b"),
-    ("BOSIET", r"\b(bosiet|huet|foet)\b"),
-    ("NEBOSH", r"\b(nebosh|iosh)\b"),
-    ("PLC / SCADA", r"\b(plc|scada|dcs|siemens|allen[- ]bradley|automation)\b"),
-    ("Electrical", r"\b(electrician|electrical|switchgear|high voltage|hv/lv|power plant)\b"),
-    ("Mechanical", r"\b(mechanic|mechanical|diesel|turbine|hydraulic|rotating equipment)\b"),
-    ("Drilling", r"\b(drilling|driller|rig|toolpusher|workover|wellhead)\b"),
-    ("Offshore", r"\b(offshore|jack[- ]up|semi[- ]sub|fpso|platform|subsea)\b"),
-    ("Onshore", r"\b(onshore|land rig|desert|field)\b"),
-    ("HSE", r"\b(hse|ehs|safety|ptw|permit to work|loto)\b"),
-    ("Maintenance", r"\b(maintenance|commissioning|troubleshooting|reliability)\b"),
-    ("Wireline", r"\b(wireline|slickline|logging)\b"),
+# Honest tag extraction: STRICTLY exact domain terms — NO generic "platform",
+# "automation", "safety", or "field" words that falsely trigger on software jobs!
+TAG_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("SCR / VFD", re.compile(r"(?<![a-z0-9])(scr|vfd|variable[\s-]+frequency[\s-]+drive|ross[\s-]+hill)(?![a-z0-9])", re.I)),
+    ("ATEX", re.compile(r"(?<![a-z0-9])(atex|iecex)(?![a-z0-9])", re.I)),
+    ("H2S", re.compile(r"(?<![a-z0-9])(h2s|hydrogen[\s-]+sulfide)(?![a-z0-9])", re.I)),
+    ("IWCF", re.compile(r"(?<![a-z0-9])(iwcf|well[\s-]+control)(?![a-z0-9])", re.I)),
+    ("BOSIET", re.compile(r"(?<![a-z0-9])(bosiet|huet|foet)(?![a-z0-9])", re.I)),
+    ("NEBOSH", re.compile(r"(?<![a-z0-9])nebosh(?![a-z0-9])", re.I)),
+    ("PLC / SCADA", re.compile(r"(?<![a-z0-9])(plc|scada|dcs)(?![a-z0-9])", re.I)),
+    ("Offshore", re.compile(r"(?<![a-z0-9])(offshore|jack[\s-]*up|semi[\s-]*submersible|fpso|subsea)(?![a-z0-9])", re.I)),
+    ("Onshore", re.compile(r"(?<![a-z0-9])(onshore|land[\s-]+rig)(?![a-z0-9])", re.I)),
+    ("HSE", re.compile(r"(?<![a-z0-9])(hse|ehs)(?![a-z0-9])", re.I)),
+    ("Drilling", re.compile(r"(?<![a-z0-9])(drilling|driller|toolpusher|roughneck|roustabout|derrickman|workover|wellhead)(?![a-z0-9])", re.I)),
+    ("Wireline", re.compile(r"(?<![a-z0-9])(wireline|slickline)(?![a-z0-9])", re.I)),
+    ("Electrical", re.compile(r"(?<![a-z0-9])(electrician|electrical|switchgear|high[\s-]+voltage)(?![a-z0-9])", re.I)),
+    ("Mechanical", re.compile(r"(?<![a-z0-9])(mechanic|mechanical|diesel|hydraulic|hydraulics|compressor|turbine)(?![a-z0-9])", re.I)),
+    ("Maintenance", re.compile(r"(?<![a-z0-9])(maintenance|commissioning)(?![a-z0-9])", re.I)),
+    ("Oil & Gas", re.compile(r"(?<![a-z0-9])(oil[\s-]*(?:&|and)[\s-]*gas|oilfield|petroleum|petrochemical|refinery|pipeline|lng)(?![a-z0-9])", re.I)),
 ]
 
 HEADERS = {
     "User-Agent": USER_AGENT,
-    "Accept": "application/json, application/xml, text/xml;q=0.9, */*;q=0.8",
+    "Accept": "application/json, application/xml, text/xml, application/rss+xml;q=0.9, */*;q=0.8",
 }
 
 
@@ -133,16 +148,17 @@ def utc_now_iso() -> str:
 def strip_html(raw: str | None) -> str:
     if not raw:
         return ""
-    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", raw, flags=re.S | re.I)
-    text = re.sub(r"<br\s*/?>", "\n", text, flags=re.I)
-    text = re.sub(r"</?(p|div|li|ul|ol|h[1-6])[^>]*>", " ", text, flags=re.I)
+    # Unescape first so double-encoded HTML tags (&lt;div&gt;) are stripped cleanly.
+    text = html.unescape(raw)
+    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", text, flags=re.S | re.I)
+    text = re.sub(r"<br\s*/?>", " ", text, flags=re.I)
     text = re.sub(r"<[^>]+>", " ", text)
     text = html.unescape(text)
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
 
-def shorten(text: str, limit: int = 240) -> str:
+def shorten(text: str, limit: int = 230) -> str:
     if len(text) <= limit:
         return text
     cut = text[:limit].rsplit(" ", 1)[0]
@@ -155,94 +171,116 @@ def make_job_id(source: str, company: str, title: str, url: str) -> str:
     return f"live_{digest}"
 
 
-def _count_matches(patterns: list[re.Pattern[str]], text: str) -> int:
-    return sum(1 for pattern in patterns if pattern.search(text))
-
-
-def compute_relevance(title: str, company: str, description: str) -> tuple[bool, int]:
-    header = f"{title} {company}".strip()
-    full_text = f"{header} {description}".strip()
-
-    has_excluded_title = any(p.search(title) for p in EXCLUDED_TITLE_PATTERNS)
-    has_field_ops_in_title = any(p.search(title) for p in FIELD_OPS_OVERRIDE_PATTERNS)
-    if has_excluded_title and not has_field_ops_in_title:
-        return False, 0
-
-    strong_header_hits = _count_matches(STRONG_OIL_GAS_PATTERNS, header)
-    strong_total_hits = _count_matches(STRONG_OIL_GAS_PATTERNS, full_text)
-
-    # Require at least one strong Oil & Gas / Drilling keyword.
-    # If it only appears in the body (not title/company), require >= 2 strong hits
-    # so generic companies casually mentioning "gas" or "oil" once are filtered out.
-    if strong_header_hits == 0 and strong_total_hits < 2:
-        return False, 0
-
-    tech_hits = _count_matches(TECHNICAL_PATTERNS, full_text)
-    score = (
-        70
-        + min(strong_header_hits * 8, 16)
-        + min(strong_total_hits * 3, 9)
-        + min(tech_hits * 2, 6)
-    )
-    return True, max(72, min(score, 97))
-
-
-def extract_tags(text: str) -> list[str]:
-    lower = text.lower()
+def extract_honest_tags(text: str) -> list[str]:
     tags: list[str] = []
     for label, pattern in TAG_PATTERNS:
-        if re.search(pattern, lower, flags=re.I):
+        if pattern.search(text):
             tags.append(label)
         if len(tags) >= 5:
             break
-    if not tags:
-        tags.append("Oil & Gas")
     return tags
 
 
 def detect_rotation(text: str) -> str:
-    match = re.search(r"\b(\d{2}\s*[/x×]\s*\d{2})\b", text, flags=re.I)
+    match = re.search(r"(?<![a-z0-9])(\d{2}\s*[/x×]\s*\d{2})(?![a-z0-9])", text, flags=re.I)
     if match:
         return re.sub(r"\s+", "", match.group(1)).replace("x", "/").replace("×", "/")
-    lower = text.lower()
-    if "rotation" in lower or "rotational" in lower or "hitch" in lower:
+    if re.search(r"\b(rotational|rotation|hitch)\b", text, re.I):
         return "Rotational"
-    if "offshore" in lower:
+    if re.search(r"\boffshore\b", text, re.I):
         return "Offshore Shift"
-    if "remote" in lower:
-        return "Remote / Flexible"
     return "Full-Time"
 
 
 def detect_region(location: str, description: str) -> str:
     blob = f"{location} {description}".lower()
-    if any(k in blob for k in ("algeria", "algérie", "hassi messaoud", "hassi r'mel", "ouargla", "in amenas", "sonatrach", "enafor", "entp")):
+    if any(k in blob for k in ("algeria", "algérie", "hassi messaoud", "hassi r'mel", "ouargla", "in amenas", "adrar", "sonatrach", "enafor", "entp", "ensp", "engcb")):
         return "Algeria"
-    if any(k in blob for k in ("uae", "abu dhabi", "dubai", "saudi", "ksa", "dammam", "riyadh", "qatar", "doha", "oman", "muscat", "kuwait", "bahrain", "middle east", "gulf")):
+    if any(k in blob for k in ("uae", "abu dhabi", "dubai", "saudi", "ksa", "dammam", "dhahran", "riyadh", "qatar", "doha", "oman", "muscat", "kuwait", "bahrain", "middle east", "gulf")):
         return "Gulf"
     return "Worldwide"
 
 
+def evaluate_job(
+    title: str,
+    company: str,
+    description: str,
+    trusted_oil_gas_source: bool = False,
+) -> tuple[bool, int, list[str]]:
+    """
+    Strictly validates that:
+      1. The job title does NOT contain any excluded software/IT/non-field terms.
+      2. The job title ITSELF contains a real Oil & Gas / Drilling / Electrical /
+         Maintenance role keyword.
+      3. For general/web RSS results (not dedicated O&G job feeds), the job must
+         also show Oil & Gas domain context in title, company, or description.
+    Computes tags and match_score honestly from actual matches only.
+    """
+    # 1. Hard title-level exclusion check
+    if any(p.search(title) for p in EXCLUDED_TITLE_PATTERNS):
+        return False, 0, []
+
+    # 2. Hard title-level inclusion check
+    if not any(p.search(title) for p in REQUIRED_TITLE_PATTERNS):
+        return False, 0, []
+
+    header = f"{title} {company}".strip()
+    full_text = f"{header} {description}".strip()
+
+    has_core_in_title = any(p.search(title) for p in CORE_OIL_GAS_PATTERNS)
+    has_core_anywhere = any(p.search(full_text) for p in CORE_OIL_GAS_PATTERNS)
+    has_operator = any(p.search(header) for p in OPERATOR_PATTERNS)
+    has_specialized_role = any(p.search(title) for p in SPECIALIZED_ROLE_PATTERNS)
+
+    # 3. Require genuine Oil & Gas context for non-dedicated feeds
+    if not trusted_oil_gas_source and not (has_core_anywhere or has_operator):
+        return False, 0, []
+
+    tags = extract_honest_tags(full_text)
+
+    # Honest match score (55..94) based strictly on real keyword matches
+    score = 55
+    if has_core_in_title:
+        score += 12
+    elif has_core_anywhere:
+        score += 6
+    if has_operator:
+        score += 8
+    if has_specialized_role:
+        score += 8
+    score += min(len(tags) * 3, 12)
+    score = max(55, min(score, 94))
+
+    return True, score, tags
+
+
 def build_tailored_bullets(title: str, company: str, tags: list[str], rotation: str) -> list[str]:
-    tags_str = ", ".join(tags[:4]) if tags else "Oil & Gas operations & safety"
+    focus_phrase = (
+        f"covering {', '.join(tags[:4])}"
+        if tags
+        else "supporting safe field operations and technical execution"
+    )
     return [
-        f"Aligned hands-on experience for {title} at {company} covering {tags_str}.",
-        "Strong track record maintaining safe Permit-to-Work (PTW), LOTO, and zero-LTI compliance.",
-        f"Disciplined shift execution, troubleshooting, and clear handover reporting ({rotation}).",
-        "Effective collaboration across multinational field operations, maintenance, and HSE crews.",
+        f"Direct experience aligned with the {title} role at {company} {focus_phrase}.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        f"Dependable shift execution, diagnostics, and clear handover reporting ({rotation}).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews.",
     ]
 
 
 def build_cover_letter(title: str, company: str, location: str, rotation: str, tags: list[str]) -> str:
-    tags_str = ", ".join(tags[:4]) if tags else "oilfield operations, maintenance, and safety"
+    skills_line = (
+        f"My hands-on experience aligns with your requirements in {', '.join(tags[:4])}."
+        if tags
+        else "My hands-on field background aligns well with the operational demands of this role."
+    )
     return (
         f"Dear Hiring Team at {company},\n\n"
-        f"I am applying for the {title} opportunity ({location} | {rotation}). "
-        f"My hands-on field background aligns closely with your requirements in {tags_str}.\n\n"
-        "Throughout my career in Oil & Gas and industrial operations, I have focused on safe "
-        "Permit-to-Work execution, dependable troubleshooting, and disciplined shift handovers "
-        "to minimize downtime and protect crew safety.\n\n"
-        f"I would welcome the opportunity to discuss how my experience can contribute to {company}. "
+        f"I am applying for the {title} position ({location} | {rotation}). "
+        f"{skills_line}\n\n"
+        "Throughout my career, I have prioritized safe execution, reliable troubleshooting, "
+        "and clear shift handovers to support operational continuity and crew safety.\n\n"
+        f"I would welcome the opportunity to discuss how my background can contribute to {company}. "
         "Thank you for your consideration.\n\n"
         "Best regards,\nOilShift Candidate"
     )
@@ -258,7 +296,7 @@ def normalize_job(
     apply_url: str,
     salary_range: str = "",
     published_at: str = "",
-    force_include: bool = False,
+    trusted_oil_gas_source: bool = False,
 ) -> dict[str, Any] | None:
     clean_title = strip_html(title)
     clean_company = strip_html(company) or "Oil & Gas Operator"
@@ -269,20 +307,23 @@ def normalize_job(
     if not clean_title or not clean_url.startswith(("http://", "https://")):
         return None
 
-    combined = f"{clean_title} {clean_company} {clean_location} {clean_desc}"
-    is_relevant, score = compute_relevance(clean_title, clean_company, clean_desc)
-    if not is_relevant and not force_include:
+    accepted, score, tags = evaluate_job(
+        title=clean_title,
+        company=clean_company,
+        description=clean_desc,
+        trusted_oil_gas_source=trusted_oil_gas_source,
+    )
+    if not accepted:
         return None
-    if force_include and any(p.search(clean_title) for p in EXCLUDED_TITLE_PATTERNS):
-        if not any(p.search(clean_title) for p in FIELD_OPS_OVERRIDE_PATTERNS):
-            return None
-    if force_include and score == 0:
-        score = 82
 
-    tags = extract_tags(combined)
+    combined = f"{clean_title} {clean_company} {clean_location} {clean_desc}"
     rotation = detect_rotation(combined)
     region = detect_region(clean_location, clean_desc)
-    summary = shorten(clean_desc, 230) if clean_desc else f"{clean_title} role at {clean_company} ({clean_location})."
+    summary = (
+        shorten(clean_desc, 230)
+        if clean_desc
+        else f"{clean_title} role at {clean_company} ({clean_location})."
+    )
     salary = strip_html(salary_range) or "Competitive"
 
     return {
@@ -305,104 +346,31 @@ def normalize_job(
     }
 
 
-def fetch_remotive_jobs() -> list[dict[str, Any]]:
-    queries = ["oil", "drilling", "offshore", "petroleum", "gas", "electrician"]
-    results: list[dict[str, Any]] = []
-    for query in queries:
-        try:
-            resp = requests.get(
-                "https://remotive.com/api/remote-jobs",
-                params={"search": query, "limit": 25},
-                headers=HEADERS,
-                timeout=REQUEST_TIMEOUT,
-            )
-            resp.raise_for_status()
-            payload = resp.json()
-            for item in payload.get("jobs", []):
-                job = normalize_job(
-                    title=item.get("title", ""),
-                    company=item.get("company_name", ""),
-                    location=item.get("candidate_required_location", "Remote / Worldwide"),
-                    description=item.get("description", ""),
-                    source="Remotive",
-                    apply_url=item.get("url", ""),
-                    salary_range=item.get("salary", ""),
-                    published_at=item.get("publication_date", ""),
-                )
-                if job:
-                    results.append(job)
-        except Exception as exc:
-            print(f"[warn] Remotive query '{query}' failed: {exc}", file=sys.stderr)
-    return results
+def _split_title_company(raw_title: str, fallback_company: str) -> tuple[str, str]:
+    title = raw_title.strip()
+    company = fallback_company
+    if " - " in title:
+        left, right = title.rsplit(" - ", 1)
+        if left.strip() and right.strip():
+            title, company = left.strip(), right.strip()
+    elif " at " in title:
+        left, right = title.rsplit(" at ", 1)
+        if left.strip() and right.strip():
+            title, company = left.strip(), right.strip()
+    elif " | " in title:
+        left, right = title.split(" | ", 1)
+        if left.strip() and right.strip():
+            title, company = left.strip(), right.strip()
+    return title, company
 
 
-def fetch_arbeitnow_jobs() -> list[dict[str, Any]]:
-    results: list[dict[str, Any]] = []
-    for page in (1, 2):
-        try:
-            resp = requests.get(
-                "https://www.arbeitnow.com/api/job-board-api",
-                params={"page": page},
-                headers=HEADERS,
-                timeout=REQUEST_TIMEOUT,
-            )
-            resp.raise_for_status()
-            payload = resp.json()
-            for item in payload.get("data", []):
-                tags_text = " ".join(item.get("tags") or [])
-                job = normalize_job(
-                    title=item.get("title", ""),
-                    company=item.get("company_name", ""),
-                    location=item.get("location", "Europe / International"),
-                    description=f"{item.get('description', '')} {tags_text}",
-                    source="Arbeitnow",
-                    apply_url=item.get("url", ""),
-                    published_at=str(item.get("created_at", "")),
-                )
-                if job:
-                    results.append(job)
-        except Exception as exc:
-            print(f"[warn] Arbeitnow page {page} failed: {exc}", file=sys.stderr)
-    return results
-
-
-def fetch_jobicy_jobs() -> list[dict[str, Any]]:
-    results: list[dict[str, Any]] = []
-    for tag in ("engineering", "energy"):
-        try:
-            resp = requests.get(
-                "https://jobicy.com/api/v2/remote-jobs",
-                params={"count": 30, "tag": tag},
-                headers=HEADERS,
-                timeout=REQUEST_TIMEOUT,
-            )
-            resp.raise_for_status()
-            payload = resp.json()
-            for item in payload.get("jobs", []):
-                salary_min = item.get("annualSalaryMin")
-                salary_max = item.get("annualSalaryMax")
-                currency = item.get("salaryCurrency") or ""
-                salary_str = ""
-                if salary_min and salary_max:
-                    salary_str = f"{salary_min}–{salary_max} {currency}/yr".strip()
-                job = normalize_job(
-                    title=item.get("jobTitle", ""),
-                    company=item.get("companyName", ""),
-                    location=item.get("jobGeo", "Worldwide"),
-                    description=item.get("jobDescription") or item.get("jobExcerpt") or "",
-                    source="Jobicy",
-                    apply_url=item.get("url", ""),
-                    salary_range=salary_str,
-                    published_at=item.get("pubDate", ""),
-                )
-                if job:
-                    results.append(job)
-        except Exception as exc:
-            print(f"[warn] Jobicy tag '{tag}' failed: {exc}", file=sys.stderr)
-    return results
-
-
-def fetch_rss_jobs(feed_name: str, feed_url: str, force_include: bool = False) -> list[dict[str, Any]]:
+def fetch_rss_feed(
+    feed_name: str,
+    feed_url: str,
+    *,
+    default_location: str = "Worldwide",
+    trusted_oil_gas_source: bool = False,
+) -> list[dict[str, Any]]:
     results: list[dict[str, Any]] = []
     try:
         resp = requests.get(feed_url, headers=HEADERS, timeout=REQUEST_TIMEOUT)
@@ -413,32 +381,169 @@ def fetch_rss_jobs(feed_name: str, feed_url: str, force_include: bool = False) -
             link = (item.findtext("link") or "").strip()
             desc = (item.findtext("description") or "").strip()
             pub_date = (item.findtext("pubDate") or "").strip()
+            source_elem = item.find("source")
+            source_text = source_elem.text.strip() if (source_elem is not None and source_elem.text) else ""
 
-            company = feed_name
-            title = raw_title
-            if " - " in raw_title:
-                parts = raw_title.split(" - ", 1)
-                title = parts[0].strip()
-                company = parts[1].strip() or feed_name
-            elif " at " in raw_title:
-                parts = raw_title.rsplit(" at ", 1)
-                title = parts[0].strip()
-                company = parts[1].strip() or feed_name
-
+            title, company = _split_title_company(raw_title, source_text or feed_name)
             job = normalize_job(
                 title=title,
                 company=company,
-                location="Middle East / Global",
+                location=default_location,
                 description=desc,
                 source=feed_name,
                 apply_url=link,
                 published_at=pub_date,
-                force_include=force_include,
+                trusted_oil_gas_source=trusted_oil_gas_source,
             )
             if job:
                 results.append(job)
     except Exception as exc:
         print(f"[warn] RSS feed '{feed_name}' ({feed_url}) failed: {exc}", file=sys.stderr)
+    return results
+
+
+def fetch_careerjet_oil_gas() -> list[dict[str, Any]]:
+    """Careerjet public RSS search endpoints strictly querying Oil & Gas / Drilling roles."""
+    queries: list[tuple[str, str, str]] = [
+        ("rig electrician", "", "Worldwide"),
+        ("chief electrician offshore", "", "Worldwide"),
+        ("oil gas driller", "", "Worldwide"),
+        ("drilling rig mechanic", "", "Worldwide"),
+        ("offshore HSE officer", "", "Worldwide"),
+        ("wellhead technician oil gas", "", "Worldwide"),
+        ("oil gas SCADA PLC", "", "Worldwide"),
+        ("ADNOC drilling", "UAE", "Abu Dhabi, UAE"),
+        ("arabian drilling", "Saudi Arabia", "Saudi Arabia"),
+        ("oil gas drilling", "Qatar", "Qatar"),
+        ("oil gas drilling", "Oman", "Oman"),
+        ("oil gas sonatrach enafor", "Algeria", "Algeria"),
+    ]
+    results: list[dict[str, Any]] = []
+    for query, loc, label in queries:
+        url = f"https://www.careerjet.com/rss?s={quote_plus(query)}&l={quote_plus(loc)}"
+        results.extend(
+            fetch_rss_feed(
+                feed_name="Careerjet",
+                feed_url=url,
+                default_location=label,
+                trusted_oil_gas_source=False,
+            )
+        )
+    return results
+
+
+def fetch_google_oil_gas_jobs_rss() -> list[dict[str, Any]]:
+    """Google RSS search targeting genuine Oil & Gas job boards and operator hiring listings."""
+    queries: list[tuple[str, str]] = [
+        ('site:rigzone.com/oil/jobs (electrician OR driller OR mechanic OR HSE OR offshore OR rig)', "Worldwide"),
+        ('site:energyjobline.com/job (drilling OR rig OR offshore OR electrician OR HSE OR pipeline)', "Worldwide"),
+        ('site:oilandgasjobsearch.com (electrician OR driller OR mechanic OR offshore OR subsea OR HSE)', "Worldwide"),
+        ('("ADNOC Drilling" OR "Arabian Drilling" OR "ENAFOR" OR "Sonatrach" OR "SLB" OR "Halliburton") (hiring OR job) (electrician OR driller OR mechanic OR HSE OR technician)', "MENA / Global"),
+    ]
+    results: list[dict[str, Any]] = []
+    for query, default_loc in queries:
+        url = f"https://news.google.com/rss/search?q={quote_plus(query)}&hl=en&gl=US&ceid=US:en"
+        results.extend(
+            fetch_rss_feed(
+                feed_name="OilGasRSS",
+                feed_url=url,
+                default_location=default_loc,
+                trusted_oil_gas_source=False,
+            )
+        )
+    return results
+
+
+def fetch_adzuna_optional() -> list[dict[str, Any]]:
+    """Optional free Adzuna API — runs only if ADZUNA_APP_ID & ADZUNA_APP_KEY env vars are set."""
+    app_id = os.environ.get("ADZUNA_APP_ID", "").strip()
+    app_key = os.environ.get("ADZUNA_APP_KEY", "").strip()
+    if not app_id or not app_key:
+        return []
+
+    results: list[dict[str, Any]] = []
+    countries = [("gb", "UK / Offshore"), ("us", "USA")]
+    keywords = ["rig electrician", "offshore drilling", "oil and gas maintenance"]
+    for country, default_loc in countries:
+        for kw in keywords:
+            try:
+                resp = requests.get(
+                    f"https://api.adzuna.com/v1/api/jobs/{country}/search/1",
+                    params={
+                        "app_id": app_id,
+                        "app_key": app_key,
+                        "results_per_page": 20,
+                        "what": kw,
+                        "content-type": "application/json",
+                    },
+                    headers=HEADERS,
+                    timeout=REQUEST_TIMEOUT,
+                )
+                resp.raise_for_status()
+                payload = resp.json()
+                for item in payload.get("results", []):
+                    company = (item.get("company") or {}).get("display_name", "Oil & Gas Operator")
+                    location = (item.get("location") or {}).get("display_name", default_loc)
+                    sal_min = item.get("salary_min")
+                    sal_max = item.get("salary_max")
+                    salary_str = f"{int(sal_min)}–{int(sal_max)}" if sal_min and sal_max else ""
+                    job = normalize_job(
+                        title=item.get("title", ""),
+                        company=company,
+                        location=location,
+                        description=item.get("description", ""),
+                        source="Adzuna",
+                        apply_url=item.get("redirect_url", ""),
+                        salary_range=salary_str,
+                        published_at=item.get("created", ""),
+                        trusted_oil_gas_source=False,
+                    )
+                    if job:
+                        results.append(job)
+            except Exception as exc:
+                print(f"[warn] Adzuna ({country}/{kw}) failed: {exc}", file=sys.stderr)
+    return results
+
+
+def fetch_jooble_optional() -> list[dict[str, Any]]:
+    """Optional free Jooble API — runs only if JOOBLE_API_KEY env var is set."""
+    api_key = os.environ.get("JOOBLE_API_KEY", "").strip()
+    if not api_key:
+        return []
+
+    results: list[dict[str, Any]] = []
+    queries = [
+        ("rig electrician", "Middle East"),
+        ("oil gas driller", ""),
+        ("offshore HSE officer", ""),
+        ("drilling mechanic", ""),
+    ]
+    for kw, loc in queries:
+        try:
+            resp = requests.post(
+                f"https://jooble.org/api/{api_key}",
+                json={"keywords": kw, "location": loc},
+                headers=HEADERS,
+                timeout=REQUEST_TIMEOUT,
+            )
+            resp.raise_for_status()
+            payload = resp.json()
+            for item in payload.get("jobs", []):
+                job = normalize_job(
+                    title=item.get("title", ""),
+                    company=item.get("company", "Oil & Gas Operator"),
+                    location=item.get("location", loc or "Worldwide"),
+                    description=item.get("snippet", ""),
+                    source="Jooble",
+                    apply_url=item.get("link", ""),
+                    salary_range=item.get("salary", ""),
+                    published_at=item.get("updated", ""),
+                    trusted_oil_gas_source=False,
+                )
+                if job:
+                    results.append(job)
+        except Exception as exc:
+            print(f"[warn] Jooble ({kw}) failed: {exc}", file=sys.stderr)
     return results
 
 
@@ -457,17 +562,32 @@ def deduplicate_and_rank(jobs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return unique[:MAX_JOBS]
 
 
-def load_previous_jobs() -> list[dict[str, Any]]:
+def load_previous_valid_jobs() -> list[dict[str, Any]]:
+    """Loads previous jobs.json and re-validates every entry under the strict filter."""
     if not OUTPUT_PATH.exists():
         return []
+    valid: list[dict[str, Any]] = []
     try:
         data = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
-        jobs = data.get("jobs", [])
-        if isinstance(jobs, list) and jobs:
-            return jobs
+        for raw in data.get("jobs", []):
+            if not isinstance(raw, dict):
+                continue
+            rechecked = normalize_job(
+                title=str(raw.get("title", "")),
+                company=str(raw.get("company", "")),
+                location=str(raw.get("location", "")),
+                description=str(raw.get("description") or raw.get("summary") or ""),
+                source=str(raw.get("source", "OilGasRSS")),
+                apply_url=str(raw.get("apply_url", "")),
+                salary_range=str(raw.get("salary_range", "")),
+                published_at=str(raw.get("published_at", "")),
+                trusted_oil_gas_source=False,
+            )
+            if rechecked:
+                valid.append(rechecked)
     except Exception as exc:
         print(f"[warn] Could not read previous {OUTPUT_PATH}: {exc}", file=sys.stderr)
-    return []
+    return valid
 
 
 def write_json_atomic(payload: dict[str, Any]) -> None:
@@ -486,34 +606,52 @@ def write_json_atomic(payload: dict[str, Any]) -> None:
 
 def main() -> int:
     collected: list[dict[str, Any]] = []
-    collected.extend(fetch_remotive_jobs())
-    collected.extend(fetch_arbeitnow_jobs())
-    collected.extend(fetch_jobicy_jobs())
+    collected.extend(fetch_careerjet_oil_gas())
     collected.extend(
-        fetch_rss_jobs("Rigzone", "https://www.rigzone.com/jobs/rss/", force_include=True)
+        fetch_rss_feed(
+            feed_name="Rigzone",
+            feed_url="https://www.rigzone.com/jobs/rss/",
+            default_location="Middle East / Global",
+            trusted_oil_gas_source=True,
+        )
     )
     collected.extend(
-        fetch_rss_jobs("EnergyJobline", "https://www.energyjobline.com/jobs/rss/", force_include=False)
+        fetch_rss_feed(
+            feed_name="EnergyJobline",
+            feed_url="https://www.energyjobline.com/jobs/rss/",
+            default_location="Global Energy",
+            trusted_oil_gas_source=True,
+        )
     )
+    collected.extend(fetch_google_oil_gas_jobs_rss())
+    collected.extend(fetch_adzuna_optional())
+    collected.extend(fetch_jooble_optional())
 
     jobs = deduplicate_and_rank(collected)
     if not jobs:
-        previous = load_previous_jobs()
-        if previous:
+        previous_valid = load_previous_valid_jobs()
+        if previous_valid:
             print(
-                f"[info] All external feeds returned 0 jobs; preserving {len(previous)} previous valid jobs."
+                f"[info] Live feeds returned 0 valid jobs; preserving {len(previous_valid)} verified previous jobs."
             )
-            return 0
-        print("[warn] No live jobs retrieved and no previous data/jobs.json exists.")
-        if not OUTPUT_PATH.exists():
             write_json_atomic(
                 {
                     "updated_at": utc_now_iso(),
                     "source": "github-actions",
-                    "count": 0,
-                    "jobs": [],
+                    "count": len(previous_valid),
+                    "jobs": previous_valid,
                 }
             )
+            return 0
+        print("[warn] No valid Oil & Gas jobs retrieved from live feeds.")
+        write_json_atomic(
+            {
+                "updated_at": utc_now_iso(),
+                "source": "github-actions",
+                "count": 0,
+                "jobs": [],
+            }
+        )
         return 0
 
     payload = {
@@ -523,7 +661,7 @@ def main() -> int:
         "jobs": jobs,
     }
     write_json_atomic(payload)
-    print(f"[ok] Saved {len(jobs)} relevant Oil & Gas jobs to {OUTPUT_PATH}")
+    print(f"[ok] Saved {len(jobs)} verified Oil & Gas jobs to {OUTPUT_PATH}")
     return 0
 
 
