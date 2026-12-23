@@ -9,6 +9,7 @@ import com.example.model.CareerInnerTab
 import com.example.model.CareerProfile
 import com.example.model.CareerSampleData
 import com.example.model.CareerStep
+import com.example.model.CareerTextFormatter
 import com.example.model.JobMatch
 import com.example.model.JobStrictMatcher
 import com.example.model.ShiftDate
@@ -303,16 +304,26 @@ class CareerViewModel : ViewModel() {
             profile = profile,
             requireStrictRoleWhenBlank = true
         ).map { job ->
-            val bullets = job.tailoredBullets.ifEmpty {
+            val rawBullets = job.tailoredBullets.ifEmpty {
                 listOf(
                     "$expYears+ years of hands-on experience supporting ${job.title} operations ($skillsText).",
                     "Strong adherence to Permit-to-Work (PTW), LOTO, and zero-incident HSE standards.",
                     "Proven troubleshooting discipline and thorough shift handover documentation (${job.rotation})."
                 )
             }
-            val cover = job.coverLetter.replace("OilShift Candidate", candidateName).ifBlank {
-                "Dear Hiring Team at ${job.company},\n\nI am writing to apply for the ${job.title} role (${job.location} | ${job.rotation}). With $expYears+ years of Oil & Gas and industrial experience covering $skillsText, I would welcome the opportunity to contribute to your team.\n\nBest regards,\n$candidateName"
-            }
+            val bullets = CareerTextFormatter.sanitizeTailoredBullets(rawBullets, job.company)
+            val cover = CareerTextFormatter.sanitizeCoverLetter(job.coverLetter, job.company, candidateName)
+                .ifBlank {
+                    CareerTextFormatter.buildDefaultCoverLetter(
+                        company = job.company,
+                        roleTitle = job.title,
+                        location = job.location,
+                        rotation = job.rotation,
+                        expYears = expYears,
+                        skillsText = skillsText,
+                        candidateName = candidateName
+                    )
+                }
 
             job.copy(
                 tailoredBullets = bullets,

@@ -7,8 +7,11 @@ import com.example.model.CareerProfile
 import com.example.model.CareerRolePresets
 import com.example.model.CareerSampleData
 import com.example.model.CareerSkillPresets
+import com.example.model.CareerTextFormatter
 import com.example.model.TargetRegion
+import com.example.model.isJobBoardName
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -126,5 +129,77 @@ class CareerApiAndModelsTest {
         assertTrue(ApplicationStatus.INTERVIEW in statuses)
         assertTrue(ApplicationStatus.IN_REVIEW in statuses)
         assertTrue(ApplicationStatus.SENT in statuses)
+    }
+
+    @Test
+    fun isJobBoardName_identifiesBoardsAndPreservesRealEmployers() {
+        listOf(
+            "", "   ", "LinkedIn", "LinkedIn Jobs", "Google", "Jooble", "Careerjet",
+            "Rigzone", "Energy Jobline", "EnergyJobline", "Optioncarriere DZ",
+            "Indeed", "Glassdoor", "Adzuna", "Worldwide", "Unknown"
+        ).forEach { name ->
+            assertTrue("Expected '$name' to be detected as job board", isJobBoardName(name))
+        }
+
+        listOf("ADNOC Drilling", "Sonatrach", "ENAFOR", "ENTP", "SLB", "Halliburton", "Saudi Aramco")
+            .forEach { realCompany ->
+                assertFalse("Expected '$realCompany' to be kept as real employer", isJobBoardName(realCompany))
+            }
+    }
+
+    @Test
+    fun careerTextFormatter_sanitizesJobBoardNamesInBulletsAndCoverLetter() {
+        val rawBullets = listOf(
+            "Direct experience aligned with the Chief Electrician role at LinkedIn covering Oil & Gas.",
+            "Strong adherence to PTW and LOTO."
+        )
+        val cleanBullets = CareerTextFormatter.sanitizeTailoredBullets(rawBullets, "LinkedIn")
+        assertEquals(
+            "Direct experience aligned with the Chief Electrician role covering Oil & Gas.",
+            cleanBullets[0]
+        )
+        assertEquals("Strong adherence to PTW and LOTO.", cleanBullets[1])
+
+        // Real employer stays untouched
+        val realBullets = CareerTextFormatter.sanitizeTailoredBullets(
+            listOf("Direct experience aligned with the Chief Electrician role at ADNOC Drilling covering Oil & Gas."),
+            "ADNOC Drilling"
+        )
+        assertEquals(
+            "Direct experience aligned with the Chief Electrician role at ADNOC Drilling covering Oil & Gas.",
+            realBullets[0]
+        )
+
+        val rawCover = "Dear Hiring Team at LinkedIn,\n\nI would welcome the opportunity to contribute to LinkedIn.\n\nBest regards,\nOilShift Candidate"
+        val cleanCover = CareerTextFormatter.sanitizeCoverLetter(rawCover, "LinkedIn", "Limane Bachir")
+        assertTrue(cleanCover.startsWith("Dear Hiring Team,"))
+        assertTrue(cleanCover.contains("contribute to your organization."))
+        assertFalse(cleanCover.contains("LinkedIn"))
+        assertTrue(cleanCover.endsWith("Limane Bachir"))
+
+        val defaultBoardCover = CareerTextFormatter.buildDefaultCoverLetter(
+            company = "Jooble",
+            roleTitle = "Rig Electrician",
+            location = "Abu Dhabi",
+            rotation = "28/28",
+            expYears = "10",
+            skillsText = "SCR, ATEX",
+            candidateName = "Limane Bachir"
+        )
+        assertTrue(defaultBoardCover.startsWith("Dear Hiring Team,"))
+        assertTrue(defaultBoardCover.contains("contribute to your organization."))
+        assertFalse(defaultBoardCover.contains("Jooble"))
+
+        val defaultRealCover = CareerTextFormatter.buildDefaultCoverLetter(
+            company = "ENAFOR",
+            roleTitle = "Rig Electrician",
+            location = "Hassi Messaoud",
+            rotation = "28/28",
+            expYears = "10",
+            skillsText = "SCR, ATEX",
+            candidateName = "Limane Bachir"
+        )
+        assertTrue(defaultRealCover.startsWith("Dear Hiring Team at ENAFOR,"))
+        assertTrue(defaultRealCover.contains("contribute to ENAFOR."))
     }
 }

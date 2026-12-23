@@ -654,8 +654,19 @@ object CareerSampleData {
         expYears: String,
         skillsText: String,
         extraNote: String
-    ): String = """
-Dear Hiring Team at $company,
+    ): String {
+        val greeting = if (isJobBoardName(company)) {
+            "Dear Hiring Team,"
+        } else {
+            "Dear Hiring Team at $company,"
+        }
+        val orgPossessive = if (isJobBoardName(company)) {
+            "your organization's"
+        } else {
+            "$company's"
+        }
+        return """
+$greeting
 
 I am writing to express my strong interest in the $role position based in $location ($rotation rotation). With over $expYears years of hands-on oilfield experience, I bring disciplined operational reliability, strong safety awareness, and consistent field performance under demanding conditions.
 
@@ -663,9 +674,97 @@ My core strengths and certifications include: $skillsText. Throughout my career,
 
 I thrive in structured rotational environments ($rotation), maintain thorough Relève handovers, and collaborate effectively across multinational Oil & Gas crews.$extraNote
 
-Thank you for your time and consideration. Please find my tailored CV highlights attached, and I would welcome the opportunity to discuss how my background supports $company's ongoing operations.
+Thank you for your time and consideration. Please find my tailored CV highlights attached, and I would welcome the opportunity to discuss how my background supports $orgPossessive ongoing operations.
 
 Best regards,
 $candidateName
 """.trimIndent()
+    }
 }
+
+private val JOB_BOARD_NAMES = listOf(
+    "linkedin",
+    "google",
+    "jooble",
+    "careerjet",
+    "rigzone",
+    "energyjobline",
+    "optioncarriere",
+    "indeed",
+    "glassdoor",
+    "adzuna",
+    "worldwide",
+    "unknown"
+)
+
+/**
+ * Returns true when the company field is blank or represents a job board / aggregator / placeholder
+ * rather than an actual hiring employer.
+ */
+fun isJobBoardName(company: String): Boolean {
+    val normalized = company.trim().lowercase()
+    if (normalized.isEmpty()) return true
+    val compact = normalized.replace(Regex("""\s+"""), "")
+    return JOB_BOARD_NAMES.any { board ->
+        normalized.contains(board) || compact.contains(board)
+    }
+}
+
+object CareerTextFormatter {
+
+    fun sanitizeTailoredBullets(bullets: List<String>, company: String): List<String> {
+        val trimmedCompany = company.trim()
+        if (!isJobBoardName(trimmedCompany) || trimmedCompany.isEmpty()) return bullets
+
+        val escapedCompany = Regex.escape(trimmedCompany)
+        val atCompanyPattern = Regex("""\s+at\s+$escapedCompany(?=[.,;:!\s]|$)""", RegexOption.IGNORE_CASE)
+        val spacesBeforePunct = Regex("""\s+([.,;:!])""")
+        val multiSpaces = Regex(""" {2,}""")
+
+        return bullets.map { bullet ->
+            bullet
+                .replace(atCompanyPattern, "")
+                .replace(spacesBeforePunct, "$1")
+                .replace(multiSpaces, " ")
+                .trim()
+        }
+    }
+
+    fun sanitizeCoverLetter(coverLetter: String, company: String, candidateName: String): String {
+        val withCandidate = coverLetter.replace("OilShift Candidate", candidateName)
+        val trimmedCompany = company.trim()
+        if (withCandidate.isBlank() || !isJobBoardName(trimmedCompany) || trimmedCompany.isEmpty()) {
+            return withCandidate
+        }
+
+        val escapedCompany = Regex.escape(trimmedCompany)
+        val greetingPattern = Regex("""Dear Hiring Team at\s+$escapedCompany\s*,""", RegexOption.IGNORE_CASE)
+        val contributePattern = Regex("""contribute to\s+$escapedCompany(?=[.,;:!\s]|$)""", RegexOption.IGNORE_CASE)
+        val supportsPattern = Regex("""(supports?)\s+$escapedCompany's""", RegexOption.IGNORE_CASE)
+        val roleAtPattern = Regex("""\s+at\s+$escapedCompany(?=[.,;:!\s]|$)""", RegexOption.IGNORE_CASE)
+        val multiSpaces = Regex(""" {2,}""")
+
+        return withCandidate
+            .replace(greetingPattern, "Dear Hiring Team,")
+            .replace(contributePattern, "contribute to your organization")
+            .replace(supportsPattern, "$1 your organization's")
+            .replace(roleAtPattern, "")
+            .replace(multiSpaces, " ")
+            .trim()
+    }
+
+    fun buildDefaultCoverLetter(
+        company: String,
+        roleTitle: String,
+        location: String,
+        rotation: String,
+        expYears: String,
+        skillsText: String,
+        candidateName: String
+    ): String {
+        val greeting = if (isJobBoardName(company)) "Dear Hiring Team," else "Dear Hiring Team at $company,"
+        val target = if (isJobBoardName(company)) "your organization" else company.trim()
+        return "$greeting\n\nI am writing to apply for the $roleTitle role ($location | $rotation). With $expYears+ years of Oil & Gas and industrial experience covering $skillsText, I would welcome the opportunity to contribute to $target.\n\nBest regards,\n$candidateName"
+    }
+}
+
