@@ -56,12 +56,17 @@ class CareerViewModel : ViewModel() {
         profileStore = store
 
         val saved = store.load()
+        val savedApps = store.loadApplications()
+        val savedAppliedIds = savedApps.mapNotNull { it.jobId.takeIf { id -> id.isNotBlank() } }.toSet()
+
         _uiState.update { state ->
             state.copy(
                 profile = saved.profile,
                 isProfileSaved = saved.isCompleted,
                 step = if (saved.isCompleted) CareerStep.COMMAND_CENTER else state.step,
-                innerTab = if (saved.isCompleted) CareerInnerTab.MATCHES else state.innerTab
+                innerTab = if (saved.isCompleted) CareerInnerTab.MATCHES else state.innerTab,
+                applications = savedApps,
+                appliedJobIds = savedAppliedIds
             )
         }
         if (saved.isCompleted) {
@@ -85,10 +90,14 @@ class CareerViewModel : ViewModel() {
 
     fun resetProfile() {
         profileStore?.clear()
+        val savedApps = profileStore?.loadApplications().orEmpty()
+        val savedAppliedIds = savedApps.mapNotNull { it.jobId.takeIf { id -> id.isNotBlank() } }.toSet()
         _uiState.update {
             CareerUiState(
                 step = CareerStep.WIZARD,
-                isProfileSaved = false
+                isProfileSaved = false,
+                applications = savedApps,
+                appliedJobIds = savedAppliedIds
             )
         }
     }
@@ -179,7 +188,6 @@ class CareerViewModel : ViewModel() {
 
     fun launchSearch(serverUrl: String) {
         val profile = _uiState.value.profile
-        // Save profile permanently right away so users never have to re-enter it even if offline.
         profileStore?.markCompleted(profile)
         _uiState.update { it.copy(isProfileSaved = true) }
         launchSearchInternal(
@@ -199,7 +207,6 @@ class CareerViewModel : ViewModel() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
 
-            // 1. If user explicitly configured a custom backend URL, try it first.
             if (cleanedUrl.isNotEmpty() && CareerApiClient.normalizeAndValidateBaseUrl(cleanedUrl).isSuccess) {
                 val startResult = CareerApiClient.startSearch(cleanedUrl, profile)
                 if (startResult.isSuccess) {
@@ -215,9 +222,11 @@ class CareerViewModel : ViewModel() {
                     if (fetchedMatches.isNotEmpty()) {
                         val personalized = personalizeLiveJobs(fetchedMatches, profile)
                         val fetchedHistory = historyResult.getOrNull().orEmpty()
-                        val appliedIds = fetchedHistory
+                        val mergedApps = if (fetchedHistory.isNotEmpty()) fetchedHistory else _uiState.value.applications
+                        val appliedIds = mergedApps
                             .mapNotNull { it.jobId.takeIf { id -> id.isNotBlank() } }
                             .toSet()
+                        profileStore?.saveApplications(mergedApps)
                         _uiState.update {
                             it.copy(
                                 step = CareerStep.COMMAND_CENTER,
@@ -230,7 +239,7 @@ class CareerViewModel : ViewModel() {
                                 taskId = taskId,
                                 errorMessage = null,
                                 matches = personalized,
-                                applications = if (fetchedHistory.isNotEmpty()) fetchedHistory else it.applications,
+                                applications = mergedApps,
                                 appliedJobIds = it.appliedJobIds + appliedIds,
                                 selectedJobIdForCv = personalized.firstOrNull()?.id
                             )
@@ -240,7 +249,6 @@ class CareerViewModel : ViewModel() {
                 }
             }
 
-            // 2. Default primary source: Live GitHub Actions jobs.json feed.
             fetchFromGitHubAndUpdateState(profile = profile, navigateToCommandCenter = navigateToCommandCenter)
         }
     }
@@ -252,7 +260,6 @@ class CareerViewModel : ViewModel() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
 
-            // If user is actively synced with a custom backend task, refresh that first.
             if (cleanedUrl.isNotEmpty() && !state.taskId.isNullOrBlank() && !state.isLiveGitHubFeed) {
                 val matchesResult = CareerApiClient.fetchMatches(cleanedUrl, state.taskId)
                 val historyResult = if (state.profile.email.isNotBlank()) {
@@ -264,6 +271,7 @@ class CareerViewModel : ViewModel() {
                 if (fetched.isNotEmpty()) {
                     val personalized = personalizeLiveJobs(fetched, state.profile)
                     val updatedHistory = historyResult.getOrNull()?.takeIf { it.isNotEmpty() } ?: state.applications
+                    profileStore?.saveApplications(updatedHistory)
                     _uiState.update {
                         it.copy(
                             isLoading = false,
@@ -281,7 +289,6 @@ class CareerViewModel : ViewModel() {
                 }
             }
 
-            // Default refresh: fresh cache-busted fetch from GitHub raw URL.
             fetchFromGitHubAndUpdateState(profile = state.profile, navigateToCommandCenter = false)
         }
     }
@@ -314,7 +321,6 @@ class CareerViewModel : ViewModel() {
             val errorText = result.exceptionOrNull()?.message ?: "Network unavailable"
             val current = _uiState.value
             if (current.lastSyncedWithServer && !current.isOfflinePreview && current.matches.isNotEmpty()) {
-                // Keep previously loaded live jobs on transient refresh failures.
                 _uiState.update {
                     it.copy(
                         isLoading = false,
@@ -328,6 +334,7 @@ class CareerViewModel : ViewModel() {
     }
 
     fun applyToJob(job: JobMatch, replyPlaceholder: String, suggestionPlaceholder: String) {
+        var updatedApps: List<ApplicationRecord>? = null
         _uiState.update { state ->
             if (job.id in state.appliedJobIds) return@update state
             val newRecord = ApplicationRecord(
@@ -341,11 +348,15 @@ class CareerViewModel : ViewModel() {
                 replyPreview = replyPlaceholder,
                 aiSuggestion = suggestionPlaceholder
             )
+            val nextApps = listOf(newRecord) + state.applications
+            updatedApps = nextApps
             state.copy(
                 appliedJobIds = state.appliedJobIds + job.id,
-                applications = listOf(newRecord) + state.applications
+                applications = nextApps
             )
         }
+        // Save Tracker permanently in SharedPreferences
+        updatedApps?.let { profileStore?.saveApplications(it) }
     }
 
     private fun personalizeLiveJobs(jobs: List<JobMatch>, profile: CareerProfile): List<JobMatch> {
@@ -354,13 +365,34 @@ class CareerViewModel : ViewModel() {
         val skillsText = profile.selectedSkills.ifEmpty { setOf("H2S", "Safety", "Field Operations") }
             .joinToString(", ")
 
-        // Strictly filter by target region, exact specialty/discipline, and years of experience / seniority.
-        // Zero unrelated trades and zero fallback dumping.
-        return JobStrictMatcher.filterAndRank(
+        // 1. Try strict matcher first.
+        val strictMatches = JobStrictMatcher.filterAndRank(
             jobs = jobs,
             profile = profile,
             requireStrictRoleWhenBlank = true
-        ).map { job ->
+        )
+
+        // 2. If strict matcher returns empty, fall back to flexible keyword matching so valid electrical/rig jobs stay visible.
+        val selectedJobs = if (strictMatches.isNotEmpty()) {
+            strictMatches
+        } else {
+            val specialtyKeywords = profile.specialty
+                .lowercase()
+                .split(" ", "/", "-", ",", "&")
+                .map { it.trim() }
+                .filter { it.length >= 3 }
+                .toSet()
+
+            val broadElectrical = listOf("electric", "electr", "e&i", "instrument", "power", "scr", "vfd", "plc", "maintenance", "rig")
+            val flexible = jobs.filter { job ->
+                val text = "${job.title} ${job.tags.joinToString(" ")} ${job.summary}".lowercase()
+                specialtyKeywords.any { text.contains(it) } || broadElectrical.any { text.contains(it) }
+            }.sortedByDescending { it.matchScore }
+
+            if (flexible.isNotEmpty()) flexible else jobs.sortedByDescending { it.matchScore }
+        }
+
+        return selectedJobs.map { job ->
             val rawBullets = job.tailoredBullets.ifEmpty {
                 listOf(
                     "$expYears+ years of hands-on experience supporting ${job.title} operations ($skillsText).",
@@ -396,8 +428,8 @@ class CareerViewModel : ViewModel() {
             profile = profile,
             requireStrictRoleWhenBlank = true
         )
-        val sampleTracker = CareerSampleData.buildTracker(strictlyFiltered)
-        val preAppliedIds = sampleTracker.mapNotNull { it.jobId.takeIf { id -> id.isNotBlank() } }.toSet()
+        val currentApps = _uiState.value.applications.ifEmpty { profileStore?.loadApplications().orEmpty() }
+        val preAppliedIds = currentApps.mapNotNull { it.jobId.takeIf { id -> id.isNotBlank() } }.toSet()
         _uiState.update {
             it.copy(
                 step = CareerStep.COMMAND_CENTER,
@@ -408,10 +440,10 @@ class CareerViewModel : ViewModel() {
                 lastSyncedWithServer = false,
                 lastUpdatedAt = null,
                 errorMessage = errorNote,
-                matches = strictlyFiltered,
-                applications = sampleTracker,
+                matches = strictlyFiltered.ifEmpty { rawSampleMatches },
+                applications = currentApps,
                 appliedJobIds = preAppliedIds,
-                selectedJobIdForCv = strictlyFiltered.firstOrNull()?.id
+                selectedJobIdForCv = (strictlyFiltered.ifEmpty { rawSampleMatches }).firstOrNull()?.id
             )
         }
     }
