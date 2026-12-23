@@ -4,12 +4,8 @@ Fetches genuine Oil & Gas, Drilling, Offshore, Onshore, Petrochemical, and
 Field/Rig Electrical & Maintenance jobs from real Oil & Gas public feeds and
 job search RSS sources.
 
-Strictly rejects software, IT, robotics, marketing, sales, internship, and
-non-field roles. Computes tags and match_score honestly strictly from the
-actual job title and description — never inventing Offshore, HSE, or PLC/SCADA
-tags unless those exact terms appear in the job text.
-
-Output schema matches app/src/main/java/com/example/model/CareerModels.kt.
+Prioritizes Electrical, E&I, Instrumentation, SCR/VFD, and PLC/SCADA roles
+so they stay at the top of the 60-job feed.
 """
 
 from __future__ import annotations
@@ -89,6 +85,18 @@ def _is_timeout_or_connection_error(exc: Exception) -> bool:
             return True
     return False
 
+# Priority terms for Electrical / E&I / Instrumentation roles (+25 score bonus)
+ELECTRICAL_PRIORITY_TERMS = (
+    "chief electrician", "electrical supervisor", "rig electrician",
+    "senior electrical", "electrical engineer", "electrician",
+    "electrical technician", "e&i", "electrical & instrumentation",
+    "electrical and instrumentation", "instrumentation", "instrument technician",
+    "scr", "vfd", "ross hill", "plc", "scada", "switchgear",
+    "power generation", "high voltage", "hv", "commissioning electrical",
+    "electricien", "électricien", "electrique", "électrique",
+    "instrumentiste", "automatisme",
+)
+
 # Every accepted job MUST match at least one of these terms inside the JOB TITLE itself.
 REQUIRED_TITLE_TERMS = (
     "electrician", "electrical", "driller", "drilling", "rig", "rigs",
@@ -160,8 +168,6 @@ EXCLUDED_TITLE_TERMS = (
     "python", "java", "golang", "rust", "typescript", "javascript", "qa engineer",
 )
 
-
-# Non-job news outlets & wire services (checked against company, RSS source, and URL).
 EXCLUDED_NEWS_SOURCES = (
     "boe report", "boereport", "oilprice", "oil price", "reuters", "bloomberg",
     "cnbc", "forbes", "yahoo finance", "marketwatch", "seeking alpha",
@@ -187,7 +193,6 @@ EXCLUDED_NEWS_DOMAINS = (
     "bbc.com", "cnn.com", "cbc.ca",
 )
 
-# Strictly rejected news/press-release headline phrases inside the JOB TITLE.
 EXCLUDED_NEWS_TITLE_TERMS = (
     "names new", "name new", "named new", "announces", "announced", "announcement",
     "appoints", "appointed", "appointment", "reports", "reported", "reporting",
@@ -212,6 +217,7 @@ def _compile_terms(terms: tuple[str, ...]) -> list[re.Pattern[str]]:
     return patterns
 
 
+ELECTRICAL_PRIORITY_PATTERNS = _compile_terms(ELECTRICAL_PRIORITY_TERMS)
 REQUIRED_TITLE_PATTERNS = _compile_terms(REQUIRED_TITLE_TERMS)
 CORE_OIL_GAS_PATTERNS = _compile_terms(CORE_OIL_GAS_TERMS)
 OPERATOR_PATTERNS = _compile_terms(MAJOR_OPERATORS)
@@ -219,8 +225,6 @@ SPECIALIZED_ROLE_PATTERNS = _compile_terms(SPECIALIZED_ROLE_TERMS)
 EXCLUDED_TITLE_PATTERNS = _compile_terms(EXCLUDED_TITLE_TERMS)
 EXCLUDED_NEWS_TITLE_PATTERNS = _compile_terms(EXCLUDED_NEWS_TITLE_TERMS)
 
-# Honest tag extraction: STRICTLY exact domain terms — NO generic "platform",
-# "automation", "safety", or "field" words that falsely trigger on software jobs!
 TAG_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("SCR / VFD", re.compile(r"(?<![a-z0-9])(scr|vfd|variable[\s-]+frequency[\s-]+drive|ross[\s-]+hill)(?![a-z0-9])", re.I)),
     ("ATEX", re.compile(r"(?<![a-z0-9])(atex|iecex)(?![a-z0-9])", re.I)),
@@ -253,7 +257,6 @@ def utc_now_iso() -> str:
 def strip_html(raw: str | None) -> str:
     if not raw:
         return ""
-    # Unescape first so double-encoded HTML tags (&lt;div&gt;) are stripped cleanly.
     text = html.unescape(raw)
     text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", text, flags=re.S | re.I)
     text = re.sub(r"<br\s*/?>", " ", text, flags=re.I)
@@ -312,7 +315,6 @@ def is_news_article(
     apply_url: str,
     raw_source_text: str = "",
 ) -> bool:
-    """Returns True if the entry looks like a news headline, press release, or financial article."""
     url_lower = (apply_url or "").lower()
     if any(domain in url_lower for domain in EXCLUDED_NEWS_DOMAINS):
         return True
@@ -335,25 +337,12 @@ def evaluate_job(
     apply_url: str = "",
     raw_source_text: str = "",
 ) -> tuple[bool, int, list[str]]:
-    """
-    Strictly validates that:
-      0. The entry is NOT a news article, press release, or financial headline.
-      1. The job title does NOT contain any excluded software/IT/non-field terms.
-      2. The job title ITSELF contains a real Oil & Gas / Drilling / Electrical /
-         Maintenance role keyword.
-      3. For general/web RSS results (not dedicated O&G job feeds), the job must
-         also show Oil & Gas domain context in title, company, or description.
-    Computes tags and match_score honestly from actual matches only.
-    """
-    # 0. Hard news / press-release rejection
     if is_news_article(title=title, company=company, apply_url=apply_url, raw_source_text=raw_source_text):
         return False, 0, []
 
-    # 1. Hard title-level exclusion check
     if any(p.search(title) for p in EXCLUDED_TITLE_PATTERNS):
         return False, 0, []
 
-    # 2. Hard title-level inclusion check
     if not any(p.search(title) for p in REQUIRED_TITLE_PATTERNS):
         return False, 0, []
 
@@ -364,25 +353,26 @@ def evaluate_job(
     has_core_anywhere = any(p.search(full_text) for p in CORE_OIL_GAS_PATTERNS)
     has_operator = any(p.search(header) for p in OPERATOR_PATTERNS)
     has_specialized_role = any(p.search(title) for p in SPECIALIZED_ROLE_PATTERNS)
+    has_electrical_priority = any(p.search(title) for p in ELECTRICAL_PRIORITY_PATTERNS)
 
-    # 3. Require genuine Oil & Gas context for non-dedicated feeds
     if not trusted_oil_gas_source and not (has_core_anywhere or has_operator):
         return False, 0, []
 
     tags = extract_honest_tags(full_text)
 
-    # Honest match score (55..94) based strictly on real keyword matches
-    score = 55
+    score = 50
+    if has_electrical_priority:
+        score += 25  # Top priority for Electrical / E&I / Instrumentation roles
     if has_core_in_title:
-        score += 12
+        score += 10
     elif has_core_anywhere:
-        score += 6
+        score += 5
     if has_operator:
-        score += 8
+        score += 5
     if has_specialized_role:
-        score += 8
-    score += min(len(tags) * 3, 12)
-    score = max(55, min(score, 94))
+        score += 5
+    score += min(len(tags) * 2, 8)
+    score = max(55, min(score, 98))
 
     return True, score, tags
 
@@ -557,21 +547,15 @@ def fetch_rss_feed(
 
 
 def fetch_careerjet_oil_gas() -> list[dict[str, Any]]:
-    """Careerjet public RSS search endpoints covering all major Oil & Gas / Drilling trades."""
     queries: list[tuple[str, str, str]] = [
         ("rig electrician", "", "Worldwide"),
         ("chief electrician offshore", "", "Worldwide"),
+        ("electrical supervisor drilling", "", "Worldwide"),
         ("oil gas electrical engineer", "", "Worldwide"),
         ("oil gas PLC SCADA instrumentation", "", "Worldwide"),
         ("oil gas driller toolpusher", "", "Worldwide"),
         ("drilling rig mechanic", "", "Worldwide"),
-        ("oil gas hydraulic diesel mechanic", "", "Worldwide"),
         ("offshore HSE officer", "", "Worldwide"),
-        ("production operator oil gas", "", "Worldwide"),
-        ("wellhead technician oil gas", "", "Worldwide"),
-        ("wireline slickline operator", "", "Worldwide"),
-        ("mud engineer drilling", "", "Worldwide"),
-        ("oil gas crane operator", "", "Worldwide"),
         ("ADNOC drilling", "UAE", "Abu Dhabi, UAE"),
         ("arabian drilling", "Saudi Arabia", "Saudi Arabia"),
         ("oil gas drilling", "Qatar", "Qatar"),
@@ -593,21 +577,17 @@ def fetch_careerjet_oil_gas() -> list[dict[str, Any]]:
 
 
 def fetch_google_oil_gas_jobs_rss() -> list[dict[str, Any]]:
-    """Google RSS search targeting reputable Oil & Gas job boards across all rig trades (anti-news filtered)."""
     queries: list[tuple[str, str, str]] = [
-        # Existing reputable job board sources
-        ('site:rigzone.com/oil/jobs (electrician OR electrical OR driller OR mechanic OR HSE OR offshore)', "Worldwide", "OilGasJobsRSS"),
-        ('site:energyjobline.com/job (drilling OR rig OR offshore OR electrician OR mechanic OR HSE OR production)', "Worldwide", "OilGasJobsRSS"),
-        ('site:oilandgasjobsearch.com/jobs (electrician OR driller OR mechanic OR offshore OR subsea OR HSE)', "Worldwide", "OilGasJobsRSS"),
-        ('site:careers.slb.com (drilling OR electrician OR mechanic OR field OR wireline OR HSE)', "Worldwide", "OilGasJobsRSS"),
-        ('site:jobs.halliburton.com (drilling OR wellhead OR wireline OR mechanic OR electrician OR HSE)', "Worldwide", "OilGasJobsRSS"),
-        # LinkedIn Jobs trade-specific queries (all rig disciplines)
+        ('site:rigzone.com/oil/jobs (electrician OR electrical OR "E&I" OR instrumentation OR driller OR mechanic)', "Worldwide", "OilGasJobsRSS"),
+        ('site:energyjobline.com/job (electrician OR electrical OR "E&I" OR instrumentation OR drilling OR offshore)', "Worldwide", "OilGasJobsRSS"),
+        ('site:oilandgasjobsearch.com/jobs (electrician OR electrical OR instrumentation OR driller OR offshore)', "Worldwide", "OilGasJobsRSS"),
+        ('site:careers.slb.com (electrician OR electrical OR instrumentation OR drilling OR field)', "Worldwide", "OilGasJobsRSS"),
+        ('site:jobs.halliburton.com (electrician OR electrical OR instrumentation OR drilling OR wireline)', "Worldwide", "OilGasJobsRSS"),
         ('site:linkedin.com/jobs ("Rig Electrician" OR "Chief Electrician" OR "Electrical Supervisor" OR "E&I" OR "SCR" OR "Instrumentation") ("Oil" OR "Gas" OR "Drilling" OR "Offshore")', "Worldwide", "LinkedInJobsRSS"),
-        ('site:linkedin.com/jobs ("Driller" OR "Toolpusher" OR "Assistant Driller" OR "Roustabout" OR "Roughneck" OR "Mud Engineer") ("Oil" OR "Gas" OR "Drilling" OR "Offshore")', "Worldwide", "LinkedInJobsRSS"),
-        ('site:linkedin.com/jobs ("Rig Mechanic" OR "Chief Mechanic" OR "Mechanical Supervisor" OR "Turbine" OR "Compressor") ("Oil" OR "Gas" OR "Drilling" OR "Offshore")', "Worldwide", "LinkedInJobsRSS"),
-        ('site:linkedin.com/jobs ("HSE" OR "Safety Officer" OR "Safety Supervisor") ("Oil" OR "Gas" OR "Drilling" OR "Offshore" OR "Rig")', "Worldwide", "LinkedInJobsRSS"),
-        # Algeria & MENA focus
-        ('("Oil" OR "Gas" OR "Drilling" OR "ENAFOR" OR "Sonatrach" OR "SLB" OR "Halliburton" OR "ADNOC" OR "Aramco") ("Hassi Messaoud" OR "Algeria" OR "MENA" OR "Middle East") ("Electrician" OR "Mechanic" OR "Driller" OR "HSE" OR "Engineer" OR "Technician")', "Algeria / MENA", "OilGasJobsRSS"),
+        ('site:linkedin.com/jobs ("Electrical Engineer" OR "Electrical Technician" OR "Senior Electrical") ("Oil" OR "Gas" OR "Drilling" OR "Offshore")', "Worldwide", "LinkedInJobsRSS"),
+        ('site:linkedin.com/jobs ("Driller" OR "Toolpusher" OR "Assistant Driller") ("Oil" OR "Gas" OR "Drilling" OR "Offshore")', "Worldwide", "LinkedInJobsRSS"),
+        ('site:linkedin.com/jobs ("Rig Mechanic" OR "Chief Mechanic" OR "HSE") ("Oil" OR "Gas" OR "Drilling" OR "Offshore" OR "Rig")', "Worldwide", "LinkedInJobsRSS"),
+        ('("Oil" OR "Gas" OR "Drilling" OR "ENAFOR" OR "Sonatrach" OR "SLB" OR "Halliburton" OR "ADNOC" OR "Aramco") ("Hassi Messaoud" OR "Algeria" OR "MENA" OR "Middle East") ("Electrician" OR "Electrical" OR "Instrumentation" OR "Engineer" OR "Technician")', "Algeria / MENA", "OilGasJobsRSS"),
     ]
     results: list[dict[str, Any]] = []
     for query, default_loc, feed_label in queries:
@@ -624,15 +604,10 @@ def fetch_google_oil_gas_jobs_rss() -> list[dict[str, Any]]:
 
 
 def fetch_optioncarriere_algeria() -> list[dict[str, Any]]:
-    """
-    Optioncarriere Algeria (optioncarriere.dz) RSS search for Oil & Gas, Drilling,
-    Electrical, Mechanical, and HSE roles in Algeria. Uses a short timeout and safe
-    per-query error handling so blocked or slow responses never break the fetcher.
-    """
     queries: list[tuple[str, str, str]] = [
+        ("electricien forage", "Algeria", "Algeria"),
         ("oil gas drilling", "Algeria", "Algeria"),
         ("forage petrole", "Hassi Messaoud", "Hassi Messaoud, Algeria"),
-        ("electricien forage", "Algeria", "Algeria"),
         ("mecanicien petrole", "Algeria", "Algeria"),
         ("HSE petrole", "Algeria", "Algeria"),
     ]
@@ -652,7 +627,6 @@ def fetch_optioncarriere_algeria() -> list[dict[str, Any]]:
 
 
 def fetch_adzuna_optional() -> list[dict[str, Any]]:
-    """Optional free Adzuna API — runs only if ADZUNA_APP_ID & ADZUNA_APP_KEY env vars are set."""
     app_id = os.environ.get("ADZUNA_APP_ID", "").strip()
     app_key = os.environ.get("ADZUNA_APP_KEY", "").strip()
     if not app_id or not app_key:
@@ -660,7 +634,7 @@ def fetch_adzuna_optional() -> list[dict[str, Any]]:
 
     results: list[dict[str, Any]] = []
     countries = [("gb", "UK / Offshore"), ("us", "USA")]
-    keywords = ["rig electrician", "offshore drilling", "oil and gas maintenance"]
+    keywords = ["rig electrician", "electrical supervisor oil and gas", "offshore drilling"]
     for country, default_loc in countries:
         for kw in keywords:
             try:
@@ -702,7 +676,6 @@ def fetch_adzuna_optional() -> list[dict[str, Any]]:
 
 
 def fetch_jooble_optional() -> list[dict[str, Any]]:
-    """Optional free Jooble API — runs only if JOOBLE_API_KEY env var is set."""
     api_key = os.environ.get("JOOBLE_API_KEY", "").strip()
     if not api_key:
         print("[info] Jooble skipped (JOOBLE_API_KEY not set)")
@@ -710,10 +683,12 @@ def fetch_jooble_optional() -> list[dict[str, Any]]:
 
     results: list[dict[str, Any]] = []
     queries = [
-        ("rig electrician", "Middle East"),
-        ("oil gas driller", ""),
-        ("offshore HSE officer", ""),
-        ("drilling mechanic", ""),
+        ("chief electrician oil gas", "Middle East"),
+        ("electrical supervisor drilling", ""),
+        ("rig electrician", ""),
+        ("E&I technician oil gas", "Middle East"),
+        ("electrical engineer oil gas", "UAE"),
+        ("electrical engineer oil gas", "Saudi Arabia"),
     ]
     raw_total = 0
     for kw, loc in queries:
@@ -763,7 +738,6 @@ def deduplicate_and_rank(jobs: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def load_previous_valid_jobs() -> list[dict[str, Any]]:
-    """Loads previous jobs.json and re-validates every entry under the strict filter."""
     if not OUTPUT_PATH.exists():
         return []
     valid: list[dict[str, Any]] = []
