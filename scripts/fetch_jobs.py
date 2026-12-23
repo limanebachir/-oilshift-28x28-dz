@@ -46,6 +46,11 @@ REQUIRED_TITLE_TERMS = (
     "jack-up", "jackup", "crane operator", "welder", "pipefitter", "ndt",
     "top drive", "scr", "vfd", "camp boss", "rig medic", "maintenance",
     "production operator", "process engineer", "reservoir engineer",
+    # French equivalents for Algerian job boards (Optioncarriere.dz)
+    "electricien", "électricien", "electrique", "électrique",
+    "mecanicien", "mécanicien", "forage", "foreur", "petrole", "pétrole",
+    "pétrolier", "gaz", "automatisme", "instrumentiste", "soudeur",
+    "superviseur hse", "ingénieur hse", "ingenieur hse",
 )
 
 # Core Oil & Gas / Drilling domain keywords (used for honest scoring & context checks).
@@ -58,6 +63,7 @@ CORE_OIL_GAS_TERMS = (
     "mud engineer", "well control", "top drive", "drawworks", "mud pump",
     "atex", "iecex", "h2s", "iwcf", "bosiet", "foet", "huet", "scr", "vfd",
     "ross hill", "upstream", "midstream", "downstream",
+    "forage", "foreur", "petrole", "pétrole", "pétrolier", "gaz", "hydrocarbures",
 )
 
 MAJOR_OPERATORS = (
@@ -445,10 +451,11 @@ def fetch_rss_feed(
     *,
     default_location: str = "Worldwide",
     trusted_oil_gas_source: bool = False,
+    timeout: int = REQUEST_TIMEOUT,
 ) -> list[dict[str, Any]]:
     results: list[dict[str, Any]] = []
     try:
-        resp = requests.get(feed_url, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+        resp = requests.get(feed_url, headers=HEADERS, timeout=timeout)
         resp.raise_for_status()
         root = ET.fromstring(resp.content)
         for item in root.findall(".//item"):
@@ -515,23 +522,59 @@ def fetch_careerjet_oil_gas() -> list[dict[str, Any]]:
 
 
 def fetch_google_oil_gas_jobs_rss() -> list[dict[str, Any]]:
-    """Google RSS search strictly restricted to real Oil & Gas job board URLs (no press/news sites)."""
-    queries: list[tuple[str, str]] = [
-        ('site:rigzone.com/oil/jobs (electrician OR electrical OR driller OR mechanic OR HSE OR offshore)', "Worldwide"),
-        ('site:energyjobline.com/job (drilling OR rig OR offshore OR electrician OR mechanic OR HSE OR production)', "Worldwide"),
-        ('site:oilandgasjobsearch.com/jobs (electrician OR driller OR mechanic OR offshore OR subsea OR HSE)', "Worldwide"),
-        ('site:careers.slb.com (drilling OR electrician OR mechanic OR field OR wireline OR HSE)', "Worldwide"),
-        ('site:jobs.halliburton.com (drilling OR wellhead OR wireline OR mechanic OR electrician OR HSE)', "Worldwide"),
+    """Google RSS search targeting reputable Oil & Gas job boards across all rig trades (anti-news filtered)."""
+    queries: list[tuple[str, str, str]] = [
+        # Existing reputable job board sources
+        ('site:rigzone.com/oil/jobs (electrician OR electrical OR driller OR mechanic OR HSE OR offshore)', "Worldwide", "OilGasJobsRSS"),
+        ('site:energyjobline.com/job (drilling OR rig OR offshore OR electrician OR mechanic OR HSE OR production)', "Worldwide", "OilGasJobsRSS"),
+        ('site:oilandgasjobsearch.com/jobs (electrician OR driller OR mechanic OR offshore OR subsea OR HSE)', "Worldwide", "OilGasJobsRSS"),
+        ('site:careers.slb.com (drilling OR electrician OR mechanic OR field OR wireline OR HSE)', "Worldwide", "OilGasJobsRSS"),
+        ('site:jobs.halliburton.com (drilling OR wellhead OR wireline OR mechanic OR electrician OR HSE)', "Worldwide", "OilGasJobsRSS"),
+        # LinkedIn Jobs trade-specific queries (all rig disciplines)
+        ('site:linkedin.com/jobs ("Rig Electrician" OR "Chief Electrician" OR "Electrical Supervisor" OR "E&I" OR "SCR" OR "Instrumentation") ("Oil" OR "Gas" OR "Drilling" OR "Offshore")', "Worldwide", "LinkedInJobsRSS"),
+        ('site:linkedin.com/jobs ("Driller" OR "Toolpusher" OR "Assistant Driller" OR "Roustabout" OR "Roughneck" OR "Mud Engineer") ("Oil" OR "Gas" OR "Drilling" OR "Offshore")', "Worldwide", "LinkedInJobsRSS"),
+        ('site:linkedin.com/jobs ("Rig Mechanic" OR "Chief Mechanic" OR "Mechanical Supervisor" OR "Turbine" OR "Compressor") ("Oil" OR "Gas" OR "Drilling" OR "Offshore")', "Worldwide", "LinkedInJobsRSS"),
+        ('site:linkedin.com/jobs ("HSE" OR "Safety Officer" OR "Safety Supervisor") ("Oil" OR "Gas" OR "Drilling" OR "Offshore" OR "Rig")', "Worldwide", "LinkedInJobsRSS"),
+        # Algeria & MENA focus
+        ('("Oil" OR "Gas" OR "Drilling" OR "ENAFOR" OR "Sonatrach" OR "SLB" OR "Halliburton" OR "ADNOC" OR "Aramco") ("Hassi Messaoud" OR "Algeria" OR "MENA" OR "Middle East") ("Electrician" OR "Mechanic" OR "Driller" OR "HSE" OR "Engineer" OR "Technician")', "Algeria / MENA", "OilGasJobsRSS"),
     ]
     results: list[dict[str, Any]] = []
-    for query, default_loc in queries:
+    for query, default_loc, feed_label in queries:
         url = f"https://news.google.com/rss/search?q={quote_plus(query)}&hl=en&gl=US&ceid=US:en"
         results.extend(
             fetch_rss_feed(
-                feed_name="OilGasJobsRSS",
+                feed_name=feed_label,
                 feed_url=url,
                 default_location=default_loc,
                 trusted_oil_gas_source=False,
+            )
+        )
+    return results
+
+
+def fetch_optioncarriere_algeria() -> list[dict[str, Any]]:
+    """
+    Optioncarriere Algeria (optioncarriere.dz) RSS search for Oil & Gas, Drilling,
+    Electrical, Mechanical, and HSE roles in Algeria. Uses a short timeout and safe
+    per-query error handling so blocked or slow responses never break the fetcher.
+    """
+    queries: list[tuple[str, str, str]] = [
+        ("oil gas drilling", "Algeria", "Algeria"),
+        ("forage petrole", "Hassi Messaoud", "Hassi Messaoud, Algeria"),
+        ("electricien forage", "Algeria", "Algeria"),
+        ("mecanicien petrole", "Algeria", "Algeria"),
+        ("HSE petrole", "Algeria", "Algeria"),
+    ]
+    results: list[dict[str, Any]] = []
+    for query, loc, label in queries:
+        url = f"https://www.optioncarriere.dz/rss?s={quote_plus(query)}&l={quote_plus(loc)}"
+        results.extend(
+            fetch_rss_feed(
+                feed_name="Optioncarriere DZ",
+                feed_url=url,
+                default_location=label,
+                trusted_oil_gas_source=False,
+                timeout=10,
             )
         )
     return results
@@ -707,6 +750,7 @@ def main() -> int:
         )
     )
     collected.extend(fetch_google_oil_gas_jobs_rss())
+    collected.extend(fetch_optioncarriere_algeria())
     collected.extend(fetch_adzuna_optional())
     collected.extend(fetch_jooble_optional())
 
