@@ -67,11 +67,7 @@ object CareerApiClient {
                     method = "GET",
                     bypassCache = true
                 )
-                val feed = parseLiveJobsFeedJson(responseText)
-                if (feed.jobs.isEmpty()) {
-                    throw IllegalStateException("Live jobs feed is currently empty")
-                }
-                feed
+                parseLiveJobsFeedJson(responseText)
             }
         }
 

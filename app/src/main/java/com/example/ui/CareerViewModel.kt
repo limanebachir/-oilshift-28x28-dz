@@ -10,6 +10,7 @@ import com.example.model.CareerProfile
 import com.example.model.CareerSampleData
 import com.example.model.CareerStep
 import com.example.model.JobMatch
+import com.example.model.JobStrictMatcher
 import com.example.model.ShiftDate
 import com.example.model.TargetRegion
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -291,31 +292,17 @@ class CareerViewModel : ViewModel() {
 
     private fun personalizeLiveJobs(jobs: List<JobMatch>, profile: CareerProfile): List<JobMatch> {
         val candidateName = profile.fullName.ifBlank { "OilShift Candidate" }
-        val candidateSpecialty = profile.specialty.trim().lowercase()
         val expYears = profile.yearsExperience.ifBlank { "5" }
-        val selectedSkillsLower = profile.selectedSkills.map { it.lowercase() }.toSet()
         val skillsText = profile.selectedSkills.ifEmpty { setOf("H2S", "Safety", "Field Operations") }
             .joinToString(", ")
 
-        val enriched = jobs.map { job ->
-            val titleLower = job.title.lowercase()
-            val specialtyBoost = if (candidateSpecialty.isNotBlank() && (
-                    titleLower.contains(candidateSpecialty) ||
-                        candidateSpecialty.split(" ", "/", "-").any { token ->
-                            token.length >= 3 && titleLower.contains(token)
-                        }
-                    )
-            ) {
-                7
-            } else {
-                0
-            }
-            val skillHits = job.tags.count { tag ->
-                val t = tag.lowercase()
-                selectedSkillsLower.any { sel -> t.contains(sel) || sel.contains(t) }
-            }
-            val finalScore = (job.matchScore + specialtyBoost + skillHits * 2).coerceIn(65, 99)
-
+        // Strictly filter by target region, exact specialty/discipline, and years of experience / seniority.
+        // Zero unrelated trades and zero fallback dumping.
+        return JobStrictMatcher.filterAndRank(
+            jobs = jobs,
+            profile = profile,
+            requireStrictRoleWhenBlank = false
+        ).map { job ->
             val bullets = job.tailoredBullets.ifEmpty {
                 listOf(
                     "$expYears+ years of hands-on experience supporting ${job.title} operations ($skillsText).",
@@ -328,37 +315,20 @@ class CareerViewModel : ViewModel() {
             }
 
             job.copy(
-                matchScore = finalScore,
                 tailoredBullets = bullets,
                 coverLetter = cover
             )
-        }.sortedByDescending { it.matchScore }
-
-        return when (profile.targetRegion) {
-            TargetRegion.ALL -> enriched
-            TargetRegion.ALGERIA -> {
-                val filtered = enriched.filter {
-                    val loc = "${it.location} ${it.summary}".lowercase()
-                    loc.contains("algeria") || loc.contains("algérie") || loc.contains("hassi") ||
-                        loc.contains("sonatrach") || loc.contains("enafor") || loc.contains("entp")
-                }
-                filtered.ifEmpty { enriched }
-            }
-            TargetRegion.GULF -> {
-                val filtered = enriched.filter {
-                    val loc = "${it.location} ${it.summary}".lowercase()
-                    listOf("uae", "abu dhabi", "dubai", "saudi", "ksa", "qatar", "doha", "oman", "kuwait", "bahrain", "gulf", "middle east")
-                        .any { kw -> loc.contains(kw) }
-                }
-                filtered.ifEmpty { enriched }
-            }
-            TargetRegion.WORLDWIDE -> enriched
         }
     }
 
     private fun loadOfflinePreview(profile: CareerProfile, errorNote: String?) {
-        val sampleMatches = CareerSampleData.buildMatches(profile)
-        val sampleTracker = CareerSampleData.buildTracker(sampleMatches)
+        val rawSampleMatches = CareerSampleData.buildMatches(profile)
+        val strictlyFiltered = JobStrictMatcher.filterAndRank(
+            jobs = rawSampleMatches,
+            profile = profile,
+            requireStrictRoleWhenBlank = false
+        )
+        val sampleTracker = CareerSampleData.buildTracker(strictlyFiltered)
         val preAppliedIds = sampleTracker.mapNotNull { it.jobId.takeIf { id -> id.isNotBlank() } }.toSet()
         _uiState.update {
             it.copy(
@@ -370,10 +340,10 @@ class CareerViewModel : ViewModel() {
                 lastSyncedWithServer = false,
                 lastUpdatedAt = null,
                 errorMessage = errorNote,
-                matches = sampleMatches,
+                matches = strictlyFiltered,
                 applications = sampleTracker,
                 appliedJobIds = preAppliedIds,
-                selectedJobIdForCv = sampleMatches.firstOrNull()?.id
+                selectedJobIdForCv = strictlyFiltered.firstOrNull()?.id
             )
         }
     }

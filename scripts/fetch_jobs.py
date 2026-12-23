@@ -100,6 +100,49 @@ EXCLUDED_TITLE_TERMS = (
 )
 
 
+# Non-job news outlets & wire services (checked against company, RSS source, and URL).
+EXCLUDED_NEWS_SOURCES = (
+    "boe report", "boereport", "oilprice", "oil price", "reuters", "bloomberg",
+    "cnbc", "forbes", "yahoo finance", "marketwatch", "seeking alpha",
+    "motley fool", "investing.com", "business wire", "pr newswire",
+    "globenewswire", "accesswire", "upstream online", "energy voice",
+    "world oil", "offshore magazine", "offshore engineer", "oil & gas journal",
+    "oil and gas journal", "hart energy", "natural gas intelligence",
+    "s&p global", "rigzone news", "energynow", "financial times", "wsj",
+    "wall street journal", "bnn bloomberg", "associated press", "benzinga",
+    "tipranks", "tradingview", "zacks", "streetinsider", "nasdaq", "barron's",
+    "barrons", "economist", "bbc news", "cnn", "cbc news", "msn",
+)
+
+EXCLUDED_NEWS_DOMAINS = (
+    "boereport.com", "oilprice.com", "reuters.com", "bloomberg.com",
+    "cnbc.com", "forbes.com", "finance.yahoo.com", "marketwatch.com",
+    "seekingalpha.com", "fool.com", "investing.com", "businesswire.com",
+    "prnewswire.com", "globenewswire.com", "accesswire.com",
+    "upstreamonline.com", "energyvoice.com", "worldoil.com",
+    "offshore-mag.com", "offshore-engineer.com", "ogj.com", "hartenergy.com",
+    "naturalgasintel.com", "rigzone.com/news", "energynow.com", "wsj.com",
+    "ft.com", "benzinga.com", "tipranks.com", "tradingview.com", "zacks.com",
+    "bbc.com", "cnn.com", "cbc.ca",
+)
+
+# Strictly rejected news/press-release headline phrases inside the JOB TITLE.
+EXCLUDED_NEWS_TITLE_TERMS = (
+    "names new", "name new", "named new", "announces", "announced", "announcement",
+    "appoints", "appointed", "appointment", "reports", "reported", "reporting",
+    "earnings", "revenue", "profit", "profits", "dividend", "stock", "stocks",
+    "share price", "shares", "oil price", "gas price", "prices", "price",
+    "crude", "brent", "wti", "forecast", "outlook", "merger", "acquisition",
+    "acquires", "acquired", "contract award", "awarded contract",
+    "secures contract", "wins contract", "drilling results", "rig count",
+    "q1", "q2", "q3", "q4", "guidance", "eps", "ipo", "opec", "tariff",
+    "sanctions", "press release", "breaking", "podcast", "webinar",
+    "conference", "summit", "opinion", "editorial", "retires", "resigns",
+    "steps down", "layoff", "layoffs", "laid off", "explosion", "lawsuit",
+    "settlement", "boe report", "market update", "weekly report",
+)
+
+
 def _compile_terms(terms: tuple[str, ...]) -> list[re.Pattern[str]]:
     patterns: list[re.Pattern[str]] = []
     for term in terms:
@@ -113,6 +156,7 @@ CORE_OIL_GAS_PATTERNS = _compile_terms(CORE_OIL_GAS_TERMS)
 OPERATOR_PATTERNS = _compile_terms(MAJOR_OPERATORS)
 SPECIALIZED_ROLE_PATTERNS = _compile_terms(SPECIALIZED_ROLE_TERMS)
 EXCLUDED_TITLE_PATTERNS = _compile_terms(EXCLUDED_TITLE_TERMS)
+EXCLUDED_NEWS_TITLE_PATTERNS = _compile_terms(EXCLUDED_NEWS_TITLE_TERMS)
 
 # Honest tag extraction: STRICTLY exact domain terms — NO generic "platform",
 # "automation", "safety", or "field" words that falsely trigger on software jobs!
@@ -201,14 +245,38 @@ def detect_region(location: str, description: str) -> str:
     return "Worldwide"
 
 
+def is_news_article(
+    title: str,
+    company: str,
+    apply_url: str,
+    raw_source_text: str = "",
+) -> bool:
+    """Returns True if the entry looks like a news headline, press release, or financial article."""
+    url_lower = (apply_url or "").lower()
+    if any(domain in url_lower for domain in EXCLUDED_NEWS_DOMAINS):
+        return True
+
+    source_blob = f"{company} {raw_source_text}".lower()
+    if any(outlet in source_blob for outlet in EXCLUDED_NEWS_SOURCES):
+        return True
+
+    if any(p.search(title) for p in EXCLUDED_NEWS_TITLE_PATTERNS):
+        return True
+
+    return False
+
+
 def evaluate_job(
     title: str,
     company: str,
     description: str,
     trusted_oil_gas_source: bool = False,
+    apply_url: str = "",
+    raw_source_text: str = "",
 ) -> tuple[bool, int, list[str]]:
     """
     Strictly validates that:
+      0. The entry is NOT a news article, press release, or financial headline.
       1. The job title does NOT contain any excluded software/IT/non-field terms.
       2. The job title ITSELF contains a real Oil & Gas / Drilling / Electrical /
          Maintenance role keyword.
@@ -216,6 +284,10 @@ def evaluate_job(
          also show Oil & Gas domain context in title, company, or description.
     Computes tags and match_score honestly from actual matches only.
     """
+    # 0. Hard news / press-release rejection
+    if is_news_article(title=title, company=company, apply_url=apply_url, raw_source_text=raw_source_text):
+        return False, 0, []
+
     # 1. Hard title-level exclusion check
     if any(p.search(title) for p in EXCLUDED_TITLE_PATTERNS):
         return False, 0, []
@@ -297,6 +369,7 @@ def normalize_job(
     salary_range: str = "",
     published_at: str = "",
     trusted_oil_gas_source: bool = False,
+    raw_source_text: str = "",
 ) -> dict[str, Any] | None:
     clean_title = strip_html(title)
     clean_company = strip_html(company) or "Oil & Gas Operator"
@@ -312,6 +385,8 @@ def normalize_job(
         company=clean_company,
         description=clean_desc,
         trusted_oil_gas_source=trusted_oil_gas_source,
+        apply_url=clean_url,
+        raw_source_text=raw_source_text,
     )
     if not accepted:
         return None
@@ -394,6 +469,7 @@ def fetch_rss_feed(
                 apply_url=link,
                 published_at=pub_date,
                 trusted_oil_gas_source=trusted_oil_gas_source,
+                raw_source_text=source_text,
             )
             if job:
                 results.append(job)
@@ -403,15 +479,21 @@ def fetch_rss_feed(
 
 
 def fetch_careerjet_oil_gas() -> list[dict[str, Any]]:
-    """Careerjet public RSS search endpoints strictly querying Oil & Gas / Drilling roles."""
+    """Careerjet public RSS search endpoints covering all major Oil & Gas / Drilling trades."""
     queries: list[tuple[str, str, str]] = [
         ("rig electrician", "", "Worldwide"),
         ("chief electrician offshore", "", "Worldwide"),
-        ("oil gas driller", "", "Worldwide"),
+        ("oil gas electrical engineer", "", "Worldwide"),
+        ("oil gas PLC SCADA instrumentation", "", "Worldwide"),
+        ("oil gas driller toolpusher", "", "Worldwide"),
         ("drilling rig mechanic", "", "Worldwide"),
+        ("oil gas hydraulic diesel mechanic", "", "Worldwide"),
         ("offshore HSE officer", "", "Worldwide"),
+        ("production operator oil gas", "", "Worldwide"),
         ("wellhead technician oil gas", "", "Worldwide"),
-        ("oil gas SCADA PLC", "", "Worldwide"),
+        ("wireline slickline operator", "", "Worldwide"),
+        ("mud engineer drilling", "", "Worldwide"),
+        ("oil gas crane operator", "", "Worldwide"),
         ("ADNOC drilling", "UAE", "Abu Dhabi, UAE"),
         ("arabian drilling", "Saudi Arabia", "Saudi Arabia"),
         ("oil gas drilling", "Qatar", "Qatar"),
@@ -433,19 +515,20 @@ def fetch_careerjet_oil_gas() -> list[dict[str, Any]]:
 
 
 def fetch_google_oil_gas_jobs_rss() -> list[dict[str, Any]]:
-    """Google RSS search targeting genuine Oil & Gas job boards and operator hiring listings."""
+    """Google RSS search strictly restricted to real Oil & Gas job board URLs (no press/news sites)."""
     queries: list[tuple[str, str]] = [
-        ('site:rigzone.com/oil/jobs (electrician OR driller OR mechanic OR HSE OR offshore OR rig)', "Worldwide"),
-        ('site:energyjobline.com/job (drilling OR rig OR offshore OR electrician OR HSE OR pipeline)', "Worldwide"),
-        ('site:oilandgasjobsearch.com (electrician OR driller OR mechanic OR offshore OR subsea OR HSE)', "Worldwide"),
-        ('("ADNOC Drilling" OR "Arabian Drilling" OR "ENAFOR" OR "Sonatrach" OR "SLB" OR "Halliburton") (hiring OR job) (electrician OR driller OR mechanic OR HSE OR technician)', "MENA / Global"),
+        ('site:rigzone.com/oil/jobs (electrician OR electrical OR driller OR mechanic OR HSE OR offshore)', "Worldwide"),
+        ('site:energyjobline.com/job (drilling OR rig OR offshore OR electrician OR mechanic OR HSE OR production)', "Worldwide"),
+        ('site:oilandgasjobsearch.com/jobs (electrician OR driller OR mechanic OR offshore OR subsea OR HSE)', "Worldwide"),
+        ('site:careers.slb.com (drilling OR electrician OR mechanic OR field OR wireline OR HSE)', "Worldwide"),
+        ('site:jobs.halliburton.com (drilling OR wellhead OR wireline OR mechanic OR electrician OR HSE)', "Worldwide"),
     ]
     results: list[dict[str, Any]] = []
     for query, default_loc in queries:
         url = f"https://news.google.com/rss/search?q={quote_plus(query)}&hl=en&gl=US&ceid=US:en"
         results.extend(
             fetch_rss_feed(
-                feed_name="OilGasRSS",
+                feed_name="OilGasJobsRSS",
                 feed_url=url,
                 default_location=default_loc,
                 trusted_oil_gas_source=False,

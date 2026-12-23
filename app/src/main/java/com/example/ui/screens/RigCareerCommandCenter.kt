@@ -42,6 +42,7 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.outlined.CloudDone
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -73,6 +74,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -147,8 +149,9 @@ fun RigCareerCommandCenter(
                             Text(
                                 text = listOf(
                                     state.profile.fullName.ifBlank { strings.careerWizardTitle },
-                                    state.profile.specialty
-                                ).filter { it.isNotBlank() }.joinToString(" • "),
+                                    state.profile.specialty,
+                                    state.profile.yearsExperience.takeIf { it.isNotBlank() }?.let { "$it+" }
+                                ).filterNotNull().filter { it.isNotBlank() }.joinToString(" • "),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -296,7 +299,10 @@ fun RigCareerCommandCenter(
                 CareerInnerTab.MATCHES -> MatchesTabContent(
                     matches = state.matches,
                     appliedJobIds = state.appliedJobIds,
+                    specialty = state.profile.specialty,
+                    yearsExperience = state.profile.yearsExperience,
                     strings = strings,
+                    onEditProfile = { viewModel.goToStep(CareerStep.WIZARD) },
                     onViewCvAndApply = { jobId -> viewModel.openTailoredCvForJob(jobId) }
                 )
 
@@ -346,13 +352,22 @@ fun RigCareerCommandCenter(
 private fun MatchesTabContent(
     matches: List<JobMatch>,
     appliedJobIds: Set<String>,
+    specialty: String,
+    yearsExperience: String,
     strings: AppStrings,
+    onEditProfile: () -> Unit,
     onViewCvAndApply: (String) -> Unit
 ) {
     val shiftColors = LocalShiftColors.current
 
     if (matches.isEmpty()) {
-        EmptyStateCard(text = strings.careerNoMatchesEmpty)
+        StrictMatchesEmptyStateCard(
+            message = strings.careerNoMatchesEmpty,
+            specialty = specialty,
+            yearsExperience = yearsExperience,
+            editProfileLabel = strings.careerEditProfileAction,
+            onEditProfile = onEditProfile
+        )
         return
     }
 
@@ -962,6 +977,100 @@ private fun CompactPill(
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1
             )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun StrictMatchesEmptyStateCard(
+    message: String,
+    specialty: String,
+    yearsExperience: String,
+    editProfileLabel: String,
+    onEditProfile: () -> Unit
+) {
+    val shiftColors = LocalShiftColors.current
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Surface(
+            shape = RoundedCornerShape(22.dp),
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            border = BorderStroke(1.dp, shiftColors.subtleDivider),
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("career_strict_empty_state")
+        ) {
+            Column(
+                modifier = Modifier.padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(999.dp),
+                    color = shiftColors.workFill,
+                    border = BorderStroke(1.dp, shiftColors.workBorder)
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.SearchOff,
+                        contentDescription = null,
+                        tint = shiftColors.workAccent,
+                        modifier = Modifier
+                            .padding(14.dp)
+                            .size(28.dp)
+                    )
+                }
+                Text(
+                    text = message,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    textAlign = TextAlign.Center
+                )
+                if (specialty.isNotBlank() || yearsExperience.isNotBlank()) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        if (specialty.isNotBlank()) {
+                            CompactPill(
+                                text = specialty,
+                                bg = shiftColors.customFill,
+                                fg = shiftColors.customBadge
+                            )
+                        }
+                        if (yearsExperience.isNotBlank()) {
+                            CompactPill(
+                                text = "$yearsExperience+",
+                                bg = shiftColors.leaveFill,
+                                fg = shiftColors.leaveContent
+                            )
+                        }
+                    }
+                }
+                OutlinedButton(
+                    onClick = onEditProfile,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier
+                        .height(48.dp)
+                        .testTag("career_empty_edit_profile_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Edit,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        text = editProfileLabel,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+            }
         }
     }
 }
