@@ -33,6 +33,22 @@ class CareerApiAndModelsTest {
     }
 
     @Test
+    fun githubJobsUrl_andCacheBuster_areFormattedSafely() {
+        assertEquals(
+            "https://raw.githubusercontent.com/limanebachir/-oilshift-28x28-dz/main/data/jobs.json",
+            CareerApiClient.GITHUB_JOBS_URL
+        )
+        assertEquals(
+            "https://raw.githubusercontent.com/limanebachir/-oilshift-28x28-dz/main/data/jobs.json?t=123456",
+            CareerApiClient.buildCacheBustedUrl(CareerApiClient.GITHUB_JOBS_URL, 123456L)
+        )
+        assertEquals(
+            "https://example.com/jobs.json?x=1&t=789",
+            CareerApiClient.buildCacheBustedUrl("https://example.com/jobs.json?x=1", 789L)
+        )
+    }
+
+    @Test
     fun applicationStatus_mapsRawStringsAccurately() {
         assertEquals(ApplicationStatus.INTERVIEW, ApplicationStatus.fromRaw("Interview scheduled"))
         assertEquals(ApplicationStatus.INTERVIEW, ApplicationStatus.fromRaw("shortlisted"))

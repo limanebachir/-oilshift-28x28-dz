@@ -1,12 +1,12 @@
 package com.example.ui.screens
 
 import android.content.Intent
+import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,6 +34,7 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Send
@@ -43,6 +44,7 @@ import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -157,13 +159,22 @@ fun RigCareerCommandCenter(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             IconButton(
                                 onClick = { viewModel.refreshFromServer(serverUrl) },
+                                enabled = !state.isLoading,
                                 modifier = Modifier.testTag("career_refresh_button")
                             ) {
-                                Icon(
-                                    imageVector = Icons.Filled.Refresh,
-                                    contentDescription = strings.careerRefreshAction,
-                                    tint = MaterialTheme.colorScheme.primary
-                                )
+                                if (state.isLoading) {
+                                    CircularProgressIndicator(
+                                        modifier = Modifier.size(18.dp),
+                                        strokeWidth = 2.dp,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                } else {
+                                    Icon(
+                                        imageVector = Icons.Filled.Refresh,
+                                        contentDescription = strings.careerRefreshAction,
+                                        tint = MaterialTheme.colorScheme.primary
+                                    )
+                                }
                             }
                             IconButton(
                                 onClick = { viewModel.goToStep(CareerStep.WIZARD) },
@@ -178,36 +189,60 @@ fun RigCareerCommandCenter(
                         }
                     }
 
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        val isLive = state.lastSyncedWithServer && !state.isOfflinePreview
-                        Surface(
-                            shape = RoundedCornerShape(999.dp),
-                            color = if (isLive) shiftColors.leaveFill else shiftColors.workFill,
-                            border = BorderStroke(
-                                1.dp,
-                                if (isLive) shiftColors.leaveBorder else shiftColors.workBorder
-                            )
+                    val isLive = state.lastSyncedWithServer && !state.isOfflinePreview
+                    val statusBadgeLabel = when {
+                        isLive && state.isLiveGitHubFeed -> strings.careerLiveAutoUpdatedBadge
+                        isLive -> strings.careerLiveServerBadge
+                        else -> strings.careerOfflinePreviewBadge
+                    }
+                    val formattedUpdatedAt = remember(state.lastUpdatedAt) {
+                        formatUpdatedTimestamp(state.lastUpdatedAt)
+                    }
+
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(5.dp)
+                            Surface(
+                                shape = RoundedCornerShape(999.dp),
+                                color = if (isLive) shiftColors.leaveFill else shiftColors.workFill,
+                                border = BorderStroke(
+                                    1.dp,
+                                    if (isLive) shiftColors.leaveBorder else shiftColors.workBorder
+                                )
                             ) {
-                                Icon(
-                                    imageVector = if (isLive) Icons.Outlined.CloudDone else Icons.Outlined.CloudOff,
-                                    contentDescription = null,
-                                    tint = if (isLive) shiftColors.leaveAccent else shiftColors.workAccent,
-                                    modifier = Modifier.size(14.dp)
-                                )
-                                Text(
-                                    text = if (isLive) strings.careerLiveServerBadge else strings.careerOfflinePreviewBadge,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = if (isLive) shiftColors.leaveContent else shiftColors.workContent,
-                                    fontWeight = FontWeight.Bold
-                                )
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = if (isLive) Icons.Outlined.CloudDone else Icons.Outlined.CloudOff,
+                                        contentDescription = null,
+                                        tint = if (isLive) shiftColors.leaveAccent else shiftColors.workAccent,
+                                        modifier = Modifier.size(14.dp)
+                                    )
+                                    Text(
+                                        text = statusBadgeLabel,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = if (isLive) shiftColors.leaveContent else shiftColors.workContent,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                            }
+
+                            if (isLive && formattedUpdatedAt != null) {
+                                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                                    Text(
+                                        text = "${strings.careerLastUpdatedPrefix}: $formattedUpdatedAt",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
                             }
                         }
 
@@ -216,9 +251,8 @@ fun RigCareerCommandCenter(
                                 text = strings.careerServerFallbackNotice,
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.error,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f)
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
                     }
@@ -422,14 +456,37 @@ private fun MatchesTabContent(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
+                        val context = LocalContext.current
                         Text(
                             text = job.salaryRange,
                             style = MaterialTheme.typography.labelMedium,
                             color = shiftColors.leaveAccent,
                             fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f)
                         )
-                        Spacer(Modifier.width(8.dp))
+                        val validUrl = job.applyUrl.trim().takeIf {
+                            it.startsWith("https://", ignoreCase = true) ||
+                                it.startsWith("http://", ignoreCase = true)
+                        }
+                        if (validUrl != null) {
+                            IconButton(
+                                onClick = {
+                                    runCatching {
+                                        val viewIntent = Intent(Intent.ACTION_VIEW, Uri.parse(validUrl))
+                                        context.startActivity(viewIntent)
+                                    }
+                                },
+                                modifier = Modifier.testTag("career_open_url_${job.id}")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.OpenInNew,
+                                    contentDescription = strings.careerOpenJobLink,
+                                    tint = shiftColors.todayRing
+                                )
+                            }
+                        }
                         Button(
                             onClick = { onViewCvAndApply(job.id) },
                             shape = RoundedCornerShape(12.dp),
@@ -929,6 +986,17 @@ private fun EmptyStateCard(text: String) {
                 modifier = Modifier.padding(24.dp)
             )
         }
+    }
+}
+
+private fun formatUpdatedTimestamp(raw: String?): String? {
+    val value = raw?.trim().orEmpty()
+    if (value.isEmpty()) return null
+    val match = Regex("""^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})""").find(value)
+    return if (match != null) {
+        "${match.groupValues[1]} ${match.groupValues[2]} UTC"
+    } else {
+        value.take(24)
     }
 }
 

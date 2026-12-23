@@ -23,7 +23,9 @@ data class CareerUiState(
     val innerTab: CareerInnerTab = CareerInnerTab.MATCHES,
     val profile: CareerProfile = CareerProfile(),
     val isLoading: Boolean = false,
-    val isOfflinePreview: Boolean = true,
+    val isOfflinePreview: Boolean = false,
+    val isLiveGitHubFeed: Boolean = false,
+    val lastUpdatedAt: String? = null,
     val taskId: String? = null,
     val errorMessage: String? = null,
     val matches: List<JobMatch> = emptyList(),
@@ -135,104 +137,133 @@ class CareerViewModel : ViewModel() {
         val cleanedUrl = serverUrl.trim()
         val profile = _uiState.value.profile
 
-        if (cleanedUrl.isEmpty()) {
-            loadOfflinePreview(profile, errorNote = null)
-            return
-        }
-
-        val validation = CareerApiClient.normalizeAndValidateBaseUrl(cleanedUrl)
-        if (validation.isFailure) {
-            loadOfflinePreview(
-                profile = profile,
-                errorNote = validation.exceptionOrNull()?.message ?: "Invalid Server URL"
-            )
-            return
-        }
-
         viewModelScope.launch {
-            _uiState.update {
-                it.copy(isLoading = true, errorMessage = null)
-            }
+            _uiState.update { it.copy(isLoading = true, errorMessage = null) }
 
-            val startResult = CareerApiClient.startSearch(cleanedUrl, profile)
-            if (startResult.isFailure) {
-                loadOfflinePreview(
-                    profile = profile,
-                    errorNote = startResult.exceptionOrNull()?.message ?: "Server unreachable"
-                )
-                return@launch
-            }
+            // 1. If user explicitly configured a custom backend URL, try it first.
+            if (cleanedUrl.isNotEmpty() && CareerApiClient.normalizeAndValidateBaseUrl(cleanedUrl).isSuccess) {
+                val startResult = CareerApiClient.startSearch(cleanedUrl, profile)
+                if (startResult.isSuccess) {
+                    val taskId = startResult.getOrThrow()
+                    val matchesResult = CareerApiClient.fetchMatches(cleanedUrl, taskId)
+                    val historyResult = if (profile.email.isNotBlank()) {
+                        CareerApiClient.fetchHistory(cleanedUrl, profile.email)
+                    } else {
+                        Result.success(emptyList())
+                    }
 
-            val taskId = startResult.getOrThrow()
-            val matchesResult = CareerApiClient.fetchMatches(cleanedUrl, taskId)
-            val historyResult = if (profile.email.isNotBlank()) {
-                CareerApiClient.fetchHistory(cleanedUrl, profile.email)
-            } else {
-                Result.success(emptyList())
-            }
-
-            val fetchedMatches = matchesResult.getOrNull().orEmpty()
-            val fetchedHistory = historyResult.getOrNull().orEmpty()
-
-            if (matchesResult.isFailure) {
-                loadOfflinePreview(
-                    profile = profile,
-                    errorNote = matchesResult.exceptionOrNull()?.message ?: "Failed to load matches"
-                )
-            } else {
-                val safeMatches = fetchedMatches.ifEmpty { CareerSampleData.buildMatches(profile) }
-                val safeHistory = fetchedHistory.ifEmpty { CareerSampleData.buildTracker(safeMatches) }
-                val appliedIds = safeHistory.mapNotNull { it.jobId.takeIf { id -> id.isNotBlank() } }.toSet()
-                _uiState.update {
-                    it.copy(
-                        step = CareerStep.COMMAND_CENTER,
-                        innerTab = CareerInnerTab.MATCHES,
-                        isLoading = false,
-                        isOfflinePreview = fetchedMatches.isEmpty(),
-                        lastSyncedWithServer = fetchedMatches.isNotEmpty(),
-                        taskId = taskId,
-                        errorMessage = null,
-                        matches = safeMatches,
-                        applications = safeHistory,
-                        appliedJobIds = appliedIds,
-                        selectedJobIdForCv = safeMatches.firstOrNull()?.id
-                    )
+                    val fetchedMatches = matchesResult.getOrNull().orEmpty()
+                    if (fetchedMatches.isNotEmpty()) {
+                        val personalized = personalizeLiveJobs(fetchedMatches, profile)
+                        val fetchedHistory = historyResult.getOrNull().orEmpty()
+                        val appliedIds = fetchedHistory
+                            .mapNotNull { it.jobId.takeIf { id -> id.isNotBlank() } }
+                            .toSet()
+                        _uiState.update {
+                            it.copy(
+                                step = CareerStep.COMMAND_CENTER,
+                                innerTab = CareerInnerTab.MATCHES,
+                                isLoading = false,
+                                isOfflinePreview = false,
+                                isLiveGitHubFeed = false,
+                                lastSyncedWithServer = true,
+                                lastUpdatedAt = null,
+                                taskId = taskId,
+                                errorMessage = null,
+                                matches = personalized,
+                                applications = if (fetchedHistory.isNotEmpty()) fetchedHistory else it.applications,
+                                appliedJobIds = it.appliedJobIds + appliedIds,
+                                selectedJobIdForCv = personalized.firstOrNull()?.id
+                            )
+                        }
+                        return@launch
+                    }
                 }
             }
+
+            // 2. Default primary source: Live GitHub Actions jobs.json feed.
+            fetchFromGitHubAndUpdateState(profile = profile, navigateToCommandCenter = true)
         }
     }
 
     fun refreshFromServer(serverUrl: String) {
         val state = _uiState.value
         val cleanedUrl = serverUrl.trim()
-        if (cleanedUrl.isEmpty() || state.taskId.isNullOrBlank()) {
-            launchSearch(serverUrl)
-            return
-        }
 
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
-            val matchesResult = CareerApiClient.fetchMatches(cleanedUrl, state.taskId)
-            val historyResult = if (state.profile.email.isNotBlank()) {
-                CareerApiClient.fetchHistory(cleanedUrl, state.profile.email)
-            } else {
-                Result.success(state.applications)
+
+            // If user is actively synced with a custom backend task, refresh that first.
+            if (cleanedUrl.isNotEmpty() && !state.taskId.isNullOrBlank() && !state.isLiveGitHubFeed) {
+                val matchesResult = CareerApiClient.fetchMatches(cleanedUrl, state.taskId)
+                val historyResult = if (state.profile.email.isNotBlank()) {
+                    CareerApiClient.fetchHistory(cleanedUrl, state.profile.email)
+                } else {
+                    Result.success(state.applications)
+                }
+                val fetched = matchesResult.getOrNull().orEmpty()
+                if (fetched.isNotEmpty()) {
+                    val personalized = personalizeLiveJobs(fetched, state.profile)
+                    val updatedHistory = historyResult.getOrNull()?.takeIf { it.isNotEmpty() } ?: state.applications
+                    _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            matches = personalized,
+                            applications = updatedHistory,
+                            isOfflinePreview = false,
+                            lastSyncedWithServer = true,
+                            errorMessage = null,
+                            selectedJobIdForCv = it.selectedJobIdForCv
+                                ?.takeIf { id -> personalized.any { j -> j.id == id } }
+                                ?: personalized.firstOrNull()?.id
+                        )
+                    }
+                    return@launch
+                }
             }
 
-            val updatedMatches = matchesResult.getOrNull()?.takeIf { it.isNotEmpty() } ?: state.matches
-            val updatedHistory = historyResult.getOrNull()?.takeIf { it.isNotEmpty() } ?: state.applications
-            val error = matchesResult.exceptionOrNull()?.message ?: historyResult.exceptionOrNull()?.message
+            // Default refresh: fresh cache-busted fetch from GitHub raw URL.
+            fetchFromGitHubAndUpdateState(profile = state.profile, navigateToCommandCenter = false)
+        }
+    }
 
+    private suspend fun fetchFromGitHubAndUpdateState(
+        profile: CareerProfile,
+        navigateToCommandCenter: Boolean
+    ) {
+        val result = CareerApiClient.fetchGitHubJobs()
+        if (result.isSuccess) {
+            val feed = result.getOrThrow()
+            val personalized = personalizeLiveJobs(feed.jobs, profile)
             _uiState.update {
                 it.copy(
+                    step = if (navigateToCommandCenter) CareerStep.COMMAND_CENTER else it.step,
+                    innerTab = if (navigateToCommandCenter) CareerInnerTab.MATCHES else it.innerTab,
                     isLoading = false,
-                    matches = updatedMatches,
-                    applications = updatedHistory,
-                    isOfflinePreview = error != null && !it.lastSyncedWithServer,
-                    lastSyncedWithServer = matchesResult.isSuccess,
-                    errorMessage = error,
-                    selectedJobIdForCv = it.selectedJobIdForCv ?: updatedMatches.firstOrNull()?.id
+                    isOfflinePreview = false,
+                    isLiveGitHubFeed = true,
+                    lastSyncedWithServer = true,
+                    lastUpdatedAt = feed.updatedAt.ifBlank { null },
+                    errorMessage = null,
+                    matches = personalized,
+                    selectedJobIdForCv = it.selectedJobIdForCv
+                        ?.takeIf { id -> personalized.any { j -> j.id == id } }
+                        ?: personalized.firstOrNull()?.id
                 )
+            }
+        } else {
+            val errorText = result.exceptionOrNull()?.message ?: "Network unavailable"
+            val current = _uiState.value
+            if (current.lastSyncedWithServer && !current.isOfflinePreview && current.matches.isNotEmpty()) {
+                // Keep previously loaded live jobs on transient refresh failures.
+                _uiState.update {
+                    it.copy(
+                        isLoading = false,
+                        errorMessage = errorText
+                    )
+                }
+            } else {
+                loadOfflinePreview(profile = profile, errorNote = errorText)
             }
         }
     }
@@ -258,6 +289,73 @@ class CareerViewModel : ViewModel() {
         }
     }
 
+    private fun personalizeLiveJobs(jobs: List<JobMatch>, profile: CareerProfile): List<JobMatch> {
+        val candidateName = profile.fullName.ifBlank { "OilShift Candidate" }
+        val candidateSpecialty = profile.specialty.trim().lowercase()
+        val expYears = profile.yearsExperience.ifBlank { "5" }
+        val selectedSkillsLower = profile.selectedSkills.map { it.lowercase() }.toSet()
+        val skillsText = profile.selectedSkills.ifEmpty { setOf("H2S", "Safety", "Field Operations") }
+            .joinToString(", ")
+
+        val enriched = jobs.map { job ->
+            val titleLower = job.title.lowercase()
+            val specialtyBoost = if (candidateSpecialty.isNotBlank() && (
+                    titleLower.contains(candidateSpecialty) ||
+                        candidateSpecialty.split(" ", "/", "-").any { token ->
+                            token.length >= 3 && titleLower.contains(token)
+                        }
+                    )
+            ) {
+                7
+            } else {
+                0
+            }
+            val skillHits = job.tags.count { tag ->
+                val t = tag.lowercase()
+                selectedSkillsLower.any { sel -> t.contains(sel) || sel.contains(t) }
+            }
+            val finalScore = (job.matchScore + specialtyBoost + skillHits * 2).coerceIn(65, 99)
+
+            val bullets = job.tailoredBullets.ifEmpty {
+                listOf(
+                    "$expYears+ years of hands-on experience supporting ${job.title} operations ($skillsText).",
+                    "Strong adherence to Permit-to-Work (PTW), LOTO, and zero-incident HSE standards.",
+                    "Proven troubleshooting discipline and thorough shift handover documentation (${job.rotation})."
+                )
+            }
+            val cover = job.coverLetter.replace("OilShift Candidate", candidateName).ifBlank {
+                "Dear Hiring Team at ${job.company},\n\nI am writing to apply for the ${job.title} role (${job.location} | ${job.rotation}). With $expYears+ years of Oil & Gas and industrial experience covering $skillsText, I would welcome the opportunity to contribute to your team.\n\nBest regards,\n$candidateName"
+            }
+
+            job.copy(
+                matchScore = finalScore,
+                tailoredBullets = bullets,
+                coverLetter = cover
+            )
+        }.sortedByDescending { it.matchScore }
+
+        return when (profile.targetRegion) {
+            TargetRegion.ALL -> enriched
+            TargetRegion.ALGERIA -> {
+                val filtered = enriched.filter {
+                    val loc = "${it.location} ${it.summary}".lowercase()
+                    loc.contains("algeria") || loc.contains("algérie") || loc.contains("hassi") ||
+                        loc.contains("sonatrach") || loc.contains("enafor") || loc.contains("entp")
+                }
+                filtered.ifEmpty { enriched }
+            }
+            TargetRegion.GULF -> {
+                val filtered = enriched.filter {
+                    val loc = "${it.location} ${it.summary}".lowercase()
+                    listOf("uae", "abu dhabi", "dubai", "saudi", "ksa", "qatar", "doha", "oman", "kuwait", "bahrain", "gulf", "middle east")
+                        .any { kw -> loc.contains(kw) }
+                }
+                filtered.ifEmpty { enriched }
+            }
+            TargetRegion.WORLDWIDE -> enriched
+        }
+    }
+
     private fun loadOfflinePreview(profile: CareerProfile, errorNote: String?) {
         val sampleMatches = CareerSampleData.buildMatches(profile)
         val sampleTracker = CareerSampleData.buildTracker(sampleMatches)
@@ -268,7 +366,9 @@ class CareerViewModel : ViewModel() {
                 innerTab = CareerInnerTab.MATCHES,
                 isLoading = false,
                 isOfflinePreview = true,
+                isLiveGitHubFeed = false,
                 lastSyncedWithServer = false,
+                lastUpdatedAt = null,
                 errorMessage = errorNote,
                 matches = sampleMatches,
                 applications = sampleTracker,

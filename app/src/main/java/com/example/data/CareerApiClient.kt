@@ -16,14 +16,29 @@ import java.net.HttpURLConnection
 import java.net.URI
 import java.net.URLEncoder
 
+data class LiveJobsFeed(
+    val updatedAt: String,
+    val jobs: List<JobMatch>
+)
+
 /**
- * Lightweight REST client for the configurable ATAboukhadra/job_finder backend.
+ * Lightweight REST client for:
+ *  1) Automated live Oil & Gas jobs feed on GitHub raw (default zero-config source)
+ *  2) Optional configurable ATAboukhadra/job_finder backend in Settings
  * Uses built-in HttpURLConnection + org.json to keep APK lean with zero extra dependencies.
  */
 object CareerApiClient {
 
+    const val GITHUB_JOBS_URL =
+        "https://raw.githubusercontent.com/limanebachir/-oilshift-28x28-dz/main/data/jobs.json"
+
     private const val CONNECT_TIMEOUT_MS = 10_000
     private const val READ_TIMEOUT_MS = 18_000
+
+    fun buildCacheBustedUrl(baseUrl: String, timestampMillis: Long = System.currentTimeMillis()): String {
+        val separator = if (baseUrl.contains("?")) "&" else "?"
+        return "$baseUrl${separator}t=$timestampMillis"
+    }
 
     fun normalizeAndValidateBaseUrl(rawUrl: String): Result<String> {
         val trimmed = rawUrl.trim().trimEnd('/')
@@ -42,6 +57,23 @@ object CareerApiClient {
             trimmed
         }
     }
+
+    suspend fun fetchGitHubJobs(feedUrl: String = GITHUB_JOBS_URL): Result<LiveJobsFeed> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val requestUrl = buildCacheBustedUrl(feedUrl.trim())
+                val responseText = executeRequest(
+                    url = requestUrl,
+                    method = "GET",
+                    bypassCache = true
+                )
+                val feed = parseLiveJobsFeedJson(responseText)
+                if (feed.jobs.isEmpty()) {
+                    throw IllegalStateException("Live jobs feed is currently empty")
+                }
+                feed
+            }
+        }
 
     suspend fun startSearch(baseUrl: String, profile: CareerProfile): Result<String> =
         withContext(Dispatchers.IO) {
@@ -82,7 +114,8 @@ object CareerApiClient {
                 val encodedTask = URLEncoder.encode(taskId, "UTF-8")
                 val responseText = executeRequest(
                     url = "$normalized/api/matches?task_id=$encodedTask",
-                    method = "GET"
+                    method = "GET",
+                    bypassCache = true
                 )
                 parseMatchesJson(responseText)
             }
@@ -95,18 +128,29 @@ object CareerApiClient {
                 val encodedEmail = URLEncoder.encode(email.trim(), "UTF-8")
                 val responseText = executeRequest(
                     url = "$normalized/api/history?email=$encodedEmail",
-                    method = "GET"
+                    method = "GET",
+                    bypassCache = true
                 )
                 parseHistoryJson(responseText)
             }
         }
 
-    private fun executeRequest(url: String, method: String, jsonBody: String? = null): String {
+    private fun executeRequest(
+        url: String,
+        method: String,
+        jsonBody: String? = null,
+        bypassCache: Boolean = false
+    ): String {
         val connection = (URI(url).toURL().openConnection() as HttpURLConnection).apply {
             requestMethod = method
             connectTimeout = CONNECT_TIMEOUT_MS
             readTimeout = READ_TIMEOUT_MS
             setRequestProperty("Accept", "application/json")
+            if (bypassCache) {
+                useCaches = false
+                setRequestProperty("Cache-Control", "no-cache")
+                setRequestProperty("Pragma", "no-cache")
+            }
             if (jsonBody != null) {
                 doOutput = true
                 setRequestProperty("Content-Type", "application/json; charset=UTF-8")
@@ -137,6 +181,23 @@ object CareerApiClient {
         }
     }
 
+    internal fun parseLiveJobsFeedJson(raw: String): LiveJobsFeed {
+        val trimmed = raw.trim()
+        if (trimmed.isEmpty()) return LiveJobsFeed(updatedAt = "", jobs = emptyList())
+
+        val updatedAt = if (trimmed.startsWith("{")) {
+            val root = JSONObject(trimmed)
+            root.optString("updated_at")
+                .ifBlank { root.optString("updatedAt") }
+                .trim()
+        } else {
+            ""
+        }
+
+        val jobs = parseMatchesJson(trimmed)
+        return LiveJobsFeed(updatedAt = updatedAt, jobs = jobs)
+    }
+
     internal fun parseMatchesJson(raw: String): List<JobMatch> {
         val trimmed = raw.trim()
         if (trimmed.isEmpty()) return emptyList()
@@ -145,9 +206,9 @@ object CareerApiClient {
             JSONArray(trimmed)
         } else {
             val root = JSONObject(trimmed)
-            root.optJSONArray("matches")
+            root.optJSONArray("jobs")
+                ?: root.optJSONArray("matches")
                 ?: root.optJSONArray("results")
-                ?: root.optJSONArray("jobs")
                 ?: root.optJSONArray("data")
                 ?: JSONArray()
         }
@@ -175,23 +236,34 @@ object CareerApiClient {
                         }
                     }
                 }
-                val score = obj.optInt("match_score", obj.optInt("score", 88)).coerceIn(0, 100)
+                val score = obj.optInt("match_score", obj.optInt("score", 85)).coerceIn(0, 100)
+                val summary = obj.optString("summary")
+                    .ifBlank { obj.optString("description", "") }
+                    .trim()
+                val applyUrl = obj.optString("apply_url")
+                    .ifBlank { obj.optString("url", "") }
+                    .trim()
+                val salary = obj.optString("salary_range")
+                    .ifBlank { obj.optString("salary", "Competitive") }
+                    .trim()
+
                 add(
                     JobMatch(
                         id = obj.optString("id").ifBlank { "job_$i" },
                         title = obj.optString("title")
-                            .ifBlank { obj.optString("role", "Drilling Specialist") },
-                        company = obj.optString("company", "Oil & Gas Operator"),
-                        location = obj.optString("location", "MENA / International"),
-                        rotation = obj.optString("rotation", "28/28"),
-                        source = obj.optString("source", "Job Finder"),
+                            .ifBlank { obj.optString("role", "Oil & Gas Specialist") }
+                            .trim(),
+                        company = obj.optString("company", "Oil & Gas Operator").trim(),
+                        location = obj.optString("location", "Worldwide").trim(),
+                        rotation = obj.optString("rotation", "Full-Time").trim(),
+                        source = obj.optString("source", "OilShift Feed").trim(),
                         matchScore = score,
-                        salaryRange = obj.optString("salary", obj.optString("salary_range", "Competitive")),
+                        salaryRange = salary,
                         tags = tags,
-                        summary = obj.optString("summary", obj.optString("description", "")),
+                        summary = summary,
                         tailoredBullets = bullets,
-                        coverLetter = obj.optString("cover_letter", obj.optString("coverLetter", "")),
-                        applyUrl = obj.optString("apply_url", obj.optString("url", ""))
+                        coverLetter = obj.optString("cover_letter", obj.optString("coverLetter", "")).trim(),
+                        applyUrl = applyUrl
                     )
                 )
             }

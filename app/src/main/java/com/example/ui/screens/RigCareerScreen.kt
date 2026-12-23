@@ -324,20 +324,16 @@ private fun HeroWelcomeStep(
 
                             Surface(
                                 shape = RoundedCornerShape(999.dp),
-                                color = if (serverUrlConfigured) {
-                                    shiftColors.leaveAccent.copy(alpha = 0.2f)
-                                } else {
-                                    Color.White.copy(alpha = 0.1f)
-                                }
+                                color = shiftColors.leaveAccent.copy(alpha = 0.2f)
                             ) {
                                 Text(
                                     text = if (serverUrlConfigured) {
                                         strings.careerLiveServerBadge
                                     } else {
-                                        strings.careerOfflinePreviewBadge
+                                        strings.careerLiveAutoUpdatedBadge
                                     },
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = if (serverUrlConfigured) Color(0xFFA7F3D0) else Color(0xFFE2E8F0),
+                                    color = Color(0xFFA7F3D0),
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
                                 )
                             }
