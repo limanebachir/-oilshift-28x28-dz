@@ -1,25 +1,42 @@
 package com.example.model
 
 /**
- * Strict, deterministic job matcher enforcing BOTH:
- *  1) Exact Job Title / Specialty / trade-discipline alignment (zero cross-trade leakage)
- *  2) Years of Experience & seniority alignment (title seniority + explicit year ranges)
- *  3) Target region filtering (no fallback dumping of unrelated regions)
+ * Strict, deterministic job matcher enforcing:
+ *  1) Non-job directory/search/news rejection (defense-in-depth on device)
+ *  2) Exact Job Title / Specialty / discipline matching with HARD cross-trade exclusion:
+ *     conflicting trade words reject the job unless the title also explicitly names
+ *     the user's primary trade anchor (e.g. "electrical" or "electrician").
+ *  3) Years of Experience & seniority alignment (title seniority + explicit year ranges)
+ *  4) Target region filtering (zero fallback dumping of unrelated trades or regions)
  *
  * Pure Kotlin (no Android framework dependencies) so it can be unit-tested directly on the JVM.
  */
 object JobStrictMatcher {
 
     private val NON_ALPHA_NUM = Regex("""[^a-z0-9\u0600-\u06FF]+""", RegexOption.IGNORE_CASE)
+    private val WORD_SEPARATOR_PATTERN = Regex("""[\s/,()\-–—|]+""")
+
     private val GENERIC_CUSTOM_TOKENS = setOf(
         "and", "the", "for", "with", "from", "oil", "gas", "rig", "rigs", "field",
         "offshore", "onshore", "senior", "sr", "junior", "jr", "chief", "lead",
         "assistant", "asst", "trainee", "intern", "internship", "engineer",
         "technician", "operator", "officer", "supervisor", "manager", "specialist",
-        "coordinator", "level", "dept", "department"
+        "coordinator", "level", "dept", "department", "professional"
     )
 
-    private val WORD_SEPARATOR_PATTERN = Regex("""[\s/,()\-–—|]+""")
+    private val NON_JOB_LISTING_PHRASES = listOf(
+        "search oil", "browse jobs", "jobs in", "jobs with", "job titles",
+        "skill list", "featured employer", "news roundup", "riglogix",
+        "empowers professionals", "employment hits", "hiring picks up",
+        "discussing commercial terms", "gets approval to buy", "names new",
+        "buys norway", "sells first", "immunology", "executive outreach",
+        "enterprise sdr", "hse training jobs", "press release"
+    )
+
+    private val NON_JOB_LISTING_REGEX = Regex(
+        """(?:\b(?:jobs?|careers?)\s*$|,\s*jobs?\b|\bsearch\b.*\bjobs?\b)""",
+        RegexOption.IGNORE_CASE
+    )
 
     private enum class TradeGroup {
         ELECTRICAL_AUTOMATION,
@@ -44,84 +61,126 @@ object JobStrictMatcher {
         CUSTOM
     }
 
-    private val ELECTRICAL_ALLOWED = listOf(
-        "electrician", "electrical", "e&i", "e & i", "scr", "vfd", "automation",
-        "plc", "scada", "dcs", "instrumentation", "instrument", "i&c", "i & c",
-        "power generation", "switchgear", "high voltage", "hv", "lv", "compex",
-        "electronics", "control engineer", "controls engineer", "control technician",
-        "controls technician", "cable jointer", "generator technician", "atex"
-    )
-    private val ELECTRICAL_EXCLUDED = listOf(
-        "turbine mechanic", "rig mechanic", "diesel mechanic", "mechanic", "mechanical",
-        "hydraulic", "welder", "welding", "pipefitter", "hse", "ehs", "hsse", "qhse",
-        "safety", "driller", "drilling engineer", "toolpusher", "roughneck", "roustabout",
-        "derrickman", "mud engineer", "medic", "paramedic", "camp boss", "storekeeper",
-        "crane operator", "driver", "wireline", "slickline", "reservoir",
-        "petroleum engineer", "production operator", "hr", "human resources", "admin",
-        "accountant", "catering"
+    private data class DisciplineRule(
+        val allowed: List<String>,
+        val excluded: List<String>,
+        val overrideAnchors: List<String>
     )
 
-    private val DRILLING_CREW_ALLOWED = listOf(
-        "driller", "drilling", "toolpusher", "tool pusher", "rig manager",
-        "rig superintendent", "derrickman", "derrick hand", "roughneck", "roustabout",
-        "floorhand", "motorhand", "night pusher", "tour pusher", "oim",
-        "barge master", "well control", "workover"
-    )
-    private val DRILLING_CREW_EXCLUDED = listOf(
-        "electrician", "electrical", "e&i", "mechanic", "mechanical", "turbine",
-        "hse", "ehs", "hsse", "qhse", "safety", "welder", "welding", "pipefitter",
-        "medic", "paramedic", "camp boss", "storekeeper", "crane", "driver",
-        "wireline", "slickline", "reservoir", "production operator", "plc", "scada",
-        "automation", "instrumentation", "mud engineer", "drilling fluid", "hr", "admin"
-    )
-
-    private val DRILLING_FLUIDS_ALLOWED = listOf(
-        "mud engineer", "mud technician", "drilling fluid", "drilling fluids", "fluids engineer"
-    )
-
-    private val MECHANICAL_GENERAL_ALLOWED = listOf(
-        "mechanic", "mechanical", "diesel", "engine", "hydraulic", "hydraulics",
-        "turbine", "compressor", "rotating equipment", "millwright", "fitter",
-        "machinist", "maintenance technician", "maintenance supervisor",
-        "maintenance engineer", "maintenance lead", "bop technician", "chief mechanic"
-    )
-    private val MECHANICAL_EXCLUDED = listOf(
-        "electrician", "electrical", "e&i", "plc", "scada", "automation",
-        "instrumentation", "hse", "ehs", "hsse", "qhse", "safety", "driller",
-        "toolpusher", "roughneck", "roustabout", "derrickman", "mud engineer",
-        "medic", "paramedic", "camp boss", "storekeeper", "crane", "driver",
-        "wireline", "slickline", "reservoir", "production operator", "hr", "admin"
+    private val ELECTRICAL_RULE = DisciplineRule(
+        allowed = listOf(
+            "electrician", "electrical", "electronic", "electronics",
+            "instrument", "instrumentation", "plc", "scada", "dcs",
+            "automation", "scr", "vfd", "etr", "hv", "power",
+            "e&i", "e & i", "i&c", "i & c", "switchgear", "compex",
+            "cable jointer", "control engineer", "controls engineer",
+            "control technician", "controls technician"
+        ),
+        excluded = listOf(
+            "mechanical", "mechanic", "hse", "ehs", "hsse", "qhse", "safety",
+            "driller", "drilling engineer", "toolpusher", "tool pusher", "mud",
+            "geologist", "geophysicist", "welder", "welding", "scaffolder",
+            "scaffolding", "crane", "pipefitter", "pipe fitter", "hydraulic",
+            "diesel", "turbine", "compressor", "roughneck", "roustabout",
+            "derrickman", "medic", "paramedic", "camp boss", "storekeeper",
+            "driver", "wireline", "slickline", "reservoir", "petroleum engineer",
+            "production operator", "hr", "human resources", "admin",
+            "accountant", "catering", "ndt", "rigger", "painter", "insulator"
+        ),
+        overrideAnchors = listOf("electrical", "electrician")
     )
 
-    private val HSE_ALLOWED = listOf(
-        "hse", "ehs", "hsse", "qhse", "safety", "nebosh", "iosh",
-        "loss prevention", "environmental", "fire officer", "firefighter",
-        "emergency response"
-    )
-    private val HSE_EXCLUDED = listOf(
-        "electrician", "electrical", "mechanic", "mechanical", "turbine",
-        "driller", "toolpusher", "roughneck", "roustabout", "derrickman",
-        "welder", "welding", "pipefitter", "crane", "driver", "storekeeper",
-        "camp boss", "wireline", "slickline", "reservoir", "production operator",
-        "plc", "scada", "automation", "instrumentation", "mud engineer"
+    private val DRILLING_CREW_RULE = DisciplineRule(
+        allowed = listOf(
+            "driller", "toolpusher", "tool pusher", "rig manager",
+            "rig superintendent", "derrickman", "derrick hand", "roughneck",
+            "roustabout", "floorhand", "motorhand", "night pusher",
+            "tour pusher", "oim", "barge master", "well control"
+        ),
+        excluded = listOf(
+            "electrician", "electrical", "electronic", "e&i", "mechanic",
+            "mechanical", "turbine", "hse", "ehs", "hsse", "qhse", "safety",
+            "welder", "welding", "scaffolder", "pipefitter", "medic", "paramedic",
+            "camp boss", "storekeeper", "crane", "driver", "wireline", "slickline",
+            "reservoir", "production operator", "plc", "scada", "automation",
+            "instrumentation", "mud", "geologist", "hr", "admin", "ndt"
+        ),
+        overrideAnchors = listOf("driller", "toolpusher", "tool pusher", "roughneck", "roustabout", "derrickman")
     )
 
-    private val MEDIC_ALLOWED = listOf(
-        "medic", "paramedic", "first aid", "rig nurse", "occupational health", "clinical"
+    private val DRILLING_FLUIDS_RULE = DisciplineRule(
+        allowed = listOf(
+            "mud engineer", "mud technician", "drilling fluid", "drilling fluids", "fluids engineer"
+        ),
+        excluded = listOf(
+            "electrician", "electrical", "electronic", "mechanic", "mechanical",
+            "hse", "ehs", "safety", "driller", "toolpusher", "roughneck",
+            "roustabout", "derrickman", "welder", "scaffolder", "crane",
+            "geologist", "medic", "camp boss", "storekeeper", "wireline", "slickline"
+        ),
+        overrideAnchors = listOf("mud engineer", "drilling fluid", "drilling fluids")
+    )
+
+    private val MECHANICAL_COMMON_EXCLUDED = listOf(
+        "electrician", "electrical", "electronic", "e&i", "plc", "scada",
+        "automation", "instrumentation", "hse", "ehs", "hsse", "qhse", "safety",
+        "driller", "toolpusher", "roughneck", "roustabout", "derrickman", "mud",
+        "geologist", "scaffolder", "medic", "paramedic", "camp boss",
+        "storekeeper", "crane", "driver", "wireline", "slickline", "reservoir",
+        "production operator", "hr", "admin"
+    )
+
+    private val MECHANICAL_GENERAL_RULE = DisciplineRule(
+        allowed = listOf(
+            "mechanic", "mechanical", "diesel", "engine", "hydraulic", "hydraulics",
+            "turbine", "compressor", "rotating equipment", "millwright", "fitter",
+            "machinist", "bop technician", "chief mechanic"
+        ),
+        excluded = MECHANICAL_COMMON_EXCLUDED,
+        overrideAnchors = listOf("mechanical", "mechanic")
+    )
+
+    private val HSE_RULE = DisciplineRule(
+        allowed = listOf(
+            "hse", "ehs", "hsse", "qhse", "safety", "nebosh", "iosh",
+            "loss prevention", "environmental", "fire officer", "firefighter",
+            "emergency response"
+        ),
+        excluded = listOf(
+            "electrician", "electrical", "electronic", "mechanic", "mechanical",
+            "turbine", "driller", "toolpusher", "roughneck", "roustabout",
+            "derrickman", "mud", "geologist", "welder", "welding", "scaffolder",
+            "pipefitter", "crane", "driver", "storekeeper", "camp boss",
+            "wireline", "slickline", "reservoir", "production operator",
+            "plc", "scada", "automation", "instrumentation"
+        ),
+        overrideAnchors = listOf("hse", "ehs", "hsse", "qhse", "safety")
+    )
+
+    private val MEDIC_RULE = DisciplineRule(
+        allowed = listOf("medic", "paramedic", "first aid", "rig nurse", "occupational health"),
+        excluded = listOf(
+            "electrician", "electrical", "mechanic", "mechanical", "driller",
+            "toolpusher", "welder", "scaffolder", "crane", "geologist", "mud",
+            "medical director", "immunology"
+        ),
+        overrideAnchors = listOf("rig medic", "paramedic", "first aid")
     )
 
     private val PRODUCTION_COMMON_EXCLUDED = listOf(
-        "electrician", "electrical", "mechanic", "mechanical", "turbine",
-        "hse", "ehs", "hsse", "qhse", "safety", "driller", "toolpusher",
-        "roughneck", "roustabout", "derrickman", "welder", "welding", "pipefitter",
-        "crane", "driver", "camp boss", "storekeeper", "medic", "paramedic", "hr", "admin"
+        "electrician", "electrical", "electronic", "mechanic", "mechanical",
+        "turbine", "hse", "ehs", "hsse", "qhse", "safety", "driller",
+        "toolpusher", "roughneck", "roustabout", "derrickman", "mud",
+        "geologist", "welder", "welding", "scaffolder", "pipefitter", "crane",
+        "driver", "camp boss", "storekeeper", "medic", "paramedic", "hr", "admin"
     )
 
     private val LOGISTICS_COMMON_EXCLUDED = listOf(
-        "electrician", "electrical", "mechanic", "mechanical", "turbine",
-        "driller", "toolpusher", "roughneck", "roustabout", "derrickman",
-        "hse", "ehs", "hsse", "qhse", "safety", "welder", "welding", "pipefitter",
-        "reservoir", "wireline", "slickline", "mud engineer", "plc", "scada"
+        "electrician", "electrical", "electronic", "mechanic", "mechanical",
+        "turbine", "driller", "toolpusher", "roughneck", "roustabout",
+        "derrickman", "hse", "ehs", "hsse", "qhse", "safety", "welder",
+        "welding", "scaffolder", "pipefitter", "reservoir", "wireline",
+        "slickline", "mud", "geologist", "plc", "scada"
     )
 
     private val ENTRY_OR_JUNIOR_TERMS = listOf(
@@ -160,8 +219,8 @@ object JobStrictMatcher {
 
     /**
      * Filters and scores live or preview jobs strictly against the user's profile:
-     * target region, exact specialty/trade discipline, and years of experience/seniority.
-     * Never falls back to returning unrelated jobs or unrelated regions.
+     * non-job/news exclusion, target region, exact specialty/discipline, and
+     * years of experience/seniority. Never falls back to returning unrelated trades.
      */
     fun filterAndRank(
         jobs: List<JobMatch>,
@@ -174,6 +233,7 @@ object JobStrictMatcher {
 
         return jobs
             .asSequence()
+            .filter { !isNonJobListingTitle(it.title) }
             .filter { matchesRegion(it, profile.targetRegion) }
             .filter { job ->
                 if (candidateSpecialty.isBlank()) {
@@ -215,6 +275,15 @@ object JobStrictMatcher {
             .toList()
     }
 
+    fun isNonJobListingTitle(title: String): Boolean {
+        val trimmed = title.trim()
+        if (trimmed.isEmpty()) return true
+        val lower = trimmed.lowercase()
+        if (NON_JOB_LISTING_PHRASES.any { lower.contains(it) }) return true
+        if (NON_JOB_LISTING_REGEX.containsMatchIn(trimmed)) return true
+        return false
+    }
+
     fun matchesRegion(job: JobMatch, targetRegion: TargetRegion): Boolean {
         return when (targetRegion) {
             TargetRegion.ALL, TargetRegion.WORLDWIDE -> true
@@ -240,87 +309,131 @@ object JobStrictMatcher {
         val cleanTitle = jobTitle.trim()
         val cleanSpecialty = candidateSpecialty.trim()
         if (cleanTitle.isEmpty() || cleanSpecialty.isEmpty()) return false
+        if (isNonJobListingTitle(cleanTitle)) return false
 
         val trade = resolveTradeGroup(cleanSpecialty)
         return when (trade) {
-            TradeGroup.ELECTRICAL_AUTOMATION ->
-                containsAnyTerm(cleanTitle, ELECTRICAL_ALLOWED) &&
-                    !containsAnyTerm(cleanTitle, ELECTRICAL_EXCLUDED)
-
-            TradeGroup.DRILLING_FLUIDS ->
-                containsAnyTerm(cleanTitle, DRILLING_FLUIDS_ALLOWED) &&
-                    !containsAnyTerm(cleanTitle, DRILLING_CREW_EXCLUDED - "mud engineer" - "drilling fluid")
-
-            TradeGroup.DRILLING_CREW ->
-                containsAnyTerm(cleanTitle, DRILLING_CREW_ALLOWED) &&
-                    !containsAnyTerm(cleanTitle, DRILLING_CREW_EXCLUDED)
-
-            TradeGroup.MECHANICAL_WELDING ->
-                containsAnyTerm(cleanTitle, listOf("welder", "welding", "pipefitter", "pipe fitter", "fabricator", "boilermaker")) &&
-                    !containsAnyTerm(cleanTitle, MECHANICAL_EXCLUDED)
-
-            TradeGroup.MECHANICAL_HYDRAULIC ->
-                containsAnyTerm(cleanTitle, listOf("hydraulic", "hydraulics", "bop technician", "bop mechanic", "rig mechanic", "chief mechanic", "mechanic", "mechanical")) &&
-                    !containsAnyTerm(cleanTitle, MECHANICAL_EXCLUDED)
-
-            TradeGroup.MECHANICAL_DIESEL ->
-                containsAnyTerm(cleanTitle, listOf("diesel", "engine", "generator mechanic", "power pack", "rig mechanic", "chief mechanic", "mechanic")) &&
-                    !containsAnyTerm(cleanTitle, MECHANICAL_EXCLUDED)
-
-            TradeGroup.MECHANICAL_PLANNER ->
-                containsAnyTerm(cleanTitle, listOf("maintenance planner", "planner", "cmms", "sap pm", "reliability engineer", "maintenance coordinator")) &&
-                    !containsAnyTerm(cleanTitle, MECHANICAL_EXCLUDED)
-
-            TradeGroup.MECHANICAL_GENERAL ->
-                containsAnyTerm(cleanTitle, MECHANICAL_GENERAL_ALLOWED) &&
-                    !containsAnyTerm(cleanTitle, MECHANICAL_EXCLUDED)
-
-            TradeGroup.HSE_MEDIC ->
-                containsAnyTerm(cleanTitle, MEDIC_ALLOWED) &&
-                    !containsAnyTerm(cleanTitle, listOf("electrician", "mechanic", "driller", "welder", "crane"))
-
-            TradeGroup.HSE_GENERAL ->
-                containsAnyTerm(cleanTitle, HSE_ALLOWED) &&
-                    !containsAnyTerm(cleanTitle, HSE_EXCLUDED)
-
-            TradeGroup.PRODUCTION_WIRELINE ->
-                containsAnyTerm(cleanTitle, listOf("wireline", "slickline", "e-line", "coiled tubing", "well intervention")) &&
-                    !containsAnyTerm(cleanTitle, PRODUCTION_COMMON_EXCLUDED)
-
-            TradeGroup.PRODUCTION_WELLHEAD ->
-                containsAnyTerm(cleanTitle, listOf("wellhead", "christmas tree", "x-mas tree", "surface valve", "well integrity", "well intervention")) &&
-                    !containsAnyTerm(cleanTitle, PRODUCTION_COMMON_EXCLUDED)
-
-            TradeGroup.PRODUCTION_RESERVOIR ->
-                containsAnyTerm(cleanTitle, listOf("reservoir", "petroleum", "petrophysic", "subsurface", "production engineer")) &&
-                    !containsAnyTerm(cleanTitle, PRODUCTION_COMMON_EXCLUDED)
-
-            TradeGroup.PRODUCTION_PROCESS ->
-                containsAnyTerm(cleanTitle, listOf("process engineer", "process specialist", "facilities engineer", "production engineer")) &&
-                    !containsAnyTerm(cleanTitle, PRODUCTION_COMMON_EXCLUDED)
-
-            TradeGroup.PRODUCTION_OPERATOR ->
-                containsAnyTerm(cleanTitle, listOf("production operator", "plant operator", "field operator", "process operator", "control room operator", "gathering station", "wellpad", "cpf operator")) &&
-                    !containsAnyTerm(cleanTitle, PRODUCTION_COMMON_EXCLUDED)
-
-            TradeGroup.LOGISTICS_CAMP ->
-                containsAnyTerm(cleanTitle, listOf("camp boss", "catering", "steward", "camp manager", "housekeeping", "hospitality")) &&
-                    !containsAnyTerm(cleanTitle, LOGISTICS_COMMON_EXCLUDED)
-
-            TradeGroup.LOGISTICS_STORE ->
-                containsAnyTerm(cleanTitle, listOf("storekeeper", "warehouse", "materials", "inventory", "stock")) &&
-                    !containsAnyTerm(cleanTitle, LOGISTICS_COMMON_EXCLUDED)
-
-            TradeGroup.LOGISTICS_CRANE_DRIVER ->
-                containsAnyTerm(cleanTitle, listOf("crane", "driver", "lifting", "rigger", "banksman", "forklift", "heavy vehicle", "truck")) &&
-                    !containsAnyTerm(cleanTitle, LOGISTICS_COMMON_EXCLUDED)
-
-            TradeGroup.LOGISTICS_ADMIN_HR ->
-                containsAnyTerm(cleanTitle, listOf("admin", "hr", "human resources", "personnel", "crew coordinator", "mobilization", "logistics coordinator")) &&
-                    !containsAnyTerm(cleanTitle, LOGISTICS_COMMON_EXCLUDED)
-
+            TradeGroup.ELECTRICAL_AUTOMATION -> matchesDiscipline(cleanTitle, ELECTRICAL_RULE)
+            TradeGroup.DRILLING_FLUIDS -> matchesDiscipline(cleanTitle, DRILLING_FLUIDS_RULE)
+            TradeGroup.DRILLING_CREW -> matchesDiscipline(cleanTitle, DRILLING_CREW_RULE)
+            TradeGroup.MECHANICAL_WELDING -> matchesDiscipline(
+                cleanTitle,
+                DisciplineRule(
+                    allowed = listOf("welder", "welding", "pipefitter", "pipe fitter", "fabricator", "boilermaker"),
+                    excluded = MECHANICAL_COMMON_EXCLUDED,
+                    overrideAnchors = listOf("welder", "welding", "pipefitter", "pipe fitter")
+                )
+            )
+            TradeGroup.MECHANICAL_HYDRAULIC -> matchesDiscipline(
+                cleanTitle,
+                DisciplineRule(
+                    allowed = listOf("hydraulic", "hydraulics", "bop technician", "bop mechanic", "rig mechanic", "chief mechanic", "mechanic", "mechanical"),
+                    excluded = MECHANICAL_COMMON_EXCLUDED,
+                    overrideAnchors = listOf("hydraulic", "hydraulics", "mechanical", "mechanic")
+                )
+            )
+            TradeGroup.MECHANICAL_DIESEL -> matchesDiscipline(
+                cleanTitle,
+                DisciplineRule(
+                    allowed = listOf("diesel", "engine", "generator mechanic", "power pack", "rig mechanic", "chief mechanic", "mechanic"),
+                    excluded = MECHANICAL_COMMON_EXCLUDED,
+                    overrideAnchors = listOf("diesel", "mechanical", "mechanic")
+                )
+            )
+            TradeGroup.MECHANICAL_PLANNER -> matchesDiscipline(
+                cleanTitle,
+                DisciplineRule(
+                    allowed = listOf("maintenance planner", "planner", "cmms", "sap pm", "reliability engineer", "maintenance coordinator"),
+                    excluded = MECHANICAL_COMMON_EXCLUDED,
+                    overrideAnchors = listOf("maintenance planner", "reliability engineer")
+                )
+            )
+            TradeGroup.MECHANICAL_GENERAL -> matchesDiscipline(cleanTitle, MECHANICAL_GENERAL_RULE)
+            TradeGroup.HSE_MEDIC -> matchesDiscipline(cleanTitle, MEDIC_RULE)
+            TradeGroup.HSE_GENERAL -> matchesDiscipline(cleanTitle, HSE_RULE)
+            TradeGroup.PRODUCTION_WIRELINE -> matchesDiscipline(
+                cleanTitle,
+                DisciplineRule(
+                    allowed = listOf("wireline", "slickline", "e-line", "coiled tubing", "well intervention"),
+                    excluded = PRODUCTION_COMMON_EXCLUDED,
+                    overrideAnchors = listOf("wireline", "slickline")
+                )
+            )
+            TradeGroup.PRODUCTION_WELLHEAD -> matchesDiscipline(
+                cleanTitle,
+                DisciplineRule(
+                    allowed = listOf("wellhead", "christmas tree", "x-mas tree", "surface valve", "well integrity", "well intervention"),
+                    excluded = PRODUCTION_COMMON_EXCLUDED,
+                    overrideAnchors = listOf("wellhead")
+                )
+            )
+            TradeGroup.PRODUCTION_RESERVOIR -> matchesDiscipline(
+                cleanTitle,
+                DisciplineRule(
+                    allowed = listOf("reservoir", "petroleum", "petrophysic", "subsurface", "production engineer"),
+                    excluded = PRODUCTION_COMMON_EXCLUDED,
+                    overrideAnchors = listOf("reservoir", "petroleum engineer")
+                )
+            )
+            TradeGroup.PRODUCTION_PROCESS -> matchesDiscipline(
+                cleanTitle,
+                DisciplineRule(
+                    allowed = listOf("process engineer", "process specialist", "facilities engineer", "production engineer"),
+                    excluded = PRODUCTION_COMMON_EXCLUDED,
+                    overrideAnchors = listOf("process engineer")
+                )
+            )
+            TradeGroup.PRODUCTION_OPERATOR -> matchesDiscipline(
+                cleanTitle,
+                DisciplineRule(
+                    allowed = listOf("production operator", "plant operator", "field operator", "process operator", "control room operator", "gathering station", "wellpad", "cpf operator"),
+                    excluded = PRODUCTION_COMMON_EXCLUDED,
+                    overrideAnchors = listOf("production operator", "control room operator")
+                )
+            )
+            TradeGroup.LOGISTICS_CAMP -> matchesDiscipline(
+                cleanTitle,
+                DisciplineRule(
+                    allowed = listOf("camp boss", "catering", "steward", "camp manager", "housekeeping", "hospitality"),
+                    excluded = LOGISTICS_COMMON_EXCLUDED,
+                    overrideAnchors = listOf("camp boss", "catering")
+                )
+            )
+            TradeGroup.LOGISTICS_STORE -> matchesDiscipline(
+                cleanTitle,
+                DisciplineRule(
+                    allowed = listOf("storekeeper", "warehouse", "materials", "inventory", "stock"),
+                    excluded = LOGISTICS_COMMON_EXCLUDED,
+                    overrideAnchors = listOf("storekeeper", "warehouse")
+                )
+            )
+            TradeGroup.LOGISTICS_CRANE_DRIVER -> matchesDiscipline(
+                cleanTitle,
+                DisciplineRule(
+                    allowed = listOf("crane", "driver", "lifting", "rigger", "banksman", "forklift", "heavy vehicle", "truck"),
+                    excluded = LOGISTICS_COMMON_EXCLUDED,
+                    overrideAnchors = listOf("crane operator", "crane")
+                )
+            )
+            TradeGroup.LOGISTICS_ADMIN_HR -> matchesDiscipline(
+                cleanTitle,
+                DisciplineRule(
+                    allowed = listOf("admin", "hr", "human resources", "personnel", "crew coordinator", "mobilization", "logistics coordinator"),
+                    excluded = LOGISTICS_COMMON_EXCLUDED,
+                    overrideAnchors = listOf("hr", "human resources", "crew coordinator")
+                )
+            )
             TradeGroup.CUSTOM -> matchesCustomSpecialty(cleanTitle, cleanSpecialty)
         }
+    }
+
+    private fun matchesDiscipline(jobTitle: String, rule: DisciplineRule): Boolean {
+        val hasAllowed = containsAnyTerm(jobTitle, rule.allowed)
+        if (!hasAllowed) return false
+        val hasExcluded = containsAnyTerm(jobTitle, rule.excluded)
+        if (!hasExcluded) return true
+        // Allow genuine dual-trade roles ONLY when the title explicitly names the user's primary trade anchor.
+        return containsAnyTerm(jobTitle, rule.overrideAnchors)
     }
 
     fun matchesExperience(
@@ -338,11 +451,9 @@ object JobStrictMatcher {
         val jobIsSeniorOrChief = containsAnyTerm(jobTitle, SENIOR_OR_CHIEF_TERMS)
         val reqYears = extractYearsRequirement(jobText)
 
-        // Check whether the user explicitly asked for a specific title qualifier (e.g., "Assistant Driller")
         val userExplicitlyWantsAssistant = containsTerm(specLower, "assistant") || containsTerm(specLower, "asst")
         val userExplicitlyWantsJunior = containsAnyTerm(specLower, listOf("junior", "jr", "trainee", "intern", "apprentice"))
 
-        // Case A: Junior / entry-level candidate (0–3 yrs, or blank years with junior specialty)
         val isJuniorCandidate = (candidateYears != null && candidateYears <= 3) ||
             (candidateYears == null && specialtyImpliesJunior)
         if (isJuniorCandidate) {
@@ -354,7 +465,6 @@ object JobStrictMatcher {
             return true
         }
 
-        // Case B: Senior / Chief candidate (8+ yrs, or blank years with senior/chief specialty)
         val isSeniorCandidate = (candidateYears != null && candidateYears >= 8) ||
             (candidateYears == null && specialtyImpliesSenior)
         if (isSeniorCandidate) {
@@ -373,7 +483,6 @@ object JobStrictMatcher {
             return true
         }
 
-        // Case C: Mid-level candidate (4–7 yrs)
         if (candidateYears != null && candidateYears in 4..7) {
             if (jobIsStrictEntry && !userExplicitlyWantsJunior) return false
             if (reqYears != null && reqYears.minYears > candidateYears + 3) {
@@ -418,19 +527,18 @@ object JobStrictMatcher {
     private fun resolveTradeGroup(specialty: String): TradeGroup {
         val s = specialty.lowercase()
         return when {
-            // Electrical & Automation (check before mechanical/general!)
             containsAnyTerm(
                 s,
                 listOf(
-                    "electrician", "electrical", "e&i", "scr", "vfd", "switchgear",
-                    "power generation", "high voltage", "compex", "plc", "scada",
-                    "dcs", "automation", "instrumentation", "instrument", "i&c",
-                    "control engineer", "électricien", "électrique", "automatisme",
-                    "كهربائي", "كهرباء", "أتمتة"
+                    "electrician", "electrical", "electronic", "electronics",
+                    "e&i", "etr", "scr", "vfd", "switchgear", "power", "hv",
+                    "compex", "plc", "scada", "dcs", "automation",
+                    "instrumentation", "instrument", "i&c", "control engineer",
+                    "controls engineer", "électricien", "électrique",
+                    "automatisme", "كهربائي", "كهرباء", "أتمتة"
                 )
             ) -> TradeGroup.ELECTRICAL_AUTOMATION
 
-            // HSE / First Aid / Medic
             containsAnyTerm(s, listOf("medic", "paramedic", "first aid", "rig nurse", "طبيب", "ممرض")) ->
                 TradeGroup.HSE_MEDIC
             containsAnyTerm(
@@ -438,7 +546,6 @@ object JobStrictMatcher {
                 listOf("hse", "ehs", "hsse", "qhse", "safety", "nebosh", "iosh", "sécurité", "سلامة")
             ) -> TradeGroup.HSE_GENERAL
 
-            // Drilling Crew & Fluids
             containsAnyTerm(s, listOf("mud engineer", "drilling fluid", "mud technician")) ->
                 TradeGroup.DRILLING_FLUIDS
             containsAnyTerm(
@@ -450,7 +557,6 @@ object JobStrictMatcher {
                 )
             ) -> TradeGroup.DRILLING_CREW
 
-            // Mechanical & Maintenance
             containsAnyTerm(s, listOf("welder", "welding", "pipefitter", "pipe fitter", "لحام", "soudeur")) ->
                 TradeGroup.MECHANICAL_WELDING
             containsAnyTerm(s, listOf("hydraulic", "hydraulics", "هيدروليك")) ->
@@ -467,7 +573,6 @@ object JobStrictMatcher {
                 )
             ) -> TradeGroup.MECHANICAL_GENERAL
 
-            // Production & Reservoir
             containsAnyTerm(s, listOf("wireline", "slickline", "coiled tubing")) ->
                 TradeGroup.PRODUCTION_WIRELINE
             containsAnyTerm(s, listOf("wellhead", "christmas tree", "x-mas tree")) ->
@@ -479,7 +584,6 @@ object JobStrictMatcher {
             containsAnyTerm(s, listOf("production operator", "plant operator", "field operator", "إنتاج")) ->
                 TradeGroup.PRODUCTION_OPERATOR
 
-            // Logistics & Support
             containsAnyTerm(s, listOf("camp boss", "catering", "steward")) ->
                 TradeGroup.LOGISTICS_CAMP
             containsAnyTerm(s, listOf("storekeeper", "warehouse", "materials")) ->

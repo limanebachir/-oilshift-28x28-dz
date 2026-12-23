@@ -301,7 +301,7 @@ class CareerViewModel : ViewModel() {
         return JobStrictMatcher.filterAndRank(
             jobs = jobs,
             profile = profile,
-            requireStrictRoleWhenBlank = false
+            requireStrictRoleWhenBlank = true
         ).map { job ->
             val bullets = job.tailoredBullets.ifEmpty {
                 listOf(
@@ -326,7 +326,7 @@ class CareerViewModel : ViewModel() {
         val strictlyFiltered = JobStrictMatcher.filterAndRank(
             jobs = rawSampleMatches,
             profile = profile,
-            requireStrictRoleWhenBlank = false
+            requireStrictRoleWhenBlank = true
         )
         val sampleTracker = CareerSampleData.buildTracker(strictlyFiltered)
         val preAppliedIds = sampleTracker.mapNotNull { it.jobId.takeIf { id -> id.isNotBlank() } }.toSet()

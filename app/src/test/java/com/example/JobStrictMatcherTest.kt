@@ -189,4 +189,56 @@ class JobStrictMatcherTest {
         assertFalse(JobStrictMatcher.matchesSpecialty("Description Writer", "SCR Technician"))
         assertTrue(JobStrictMatcher.matchesSpecialty("E&I Technician", "Rig Electrician"))
     }
+
+    @Test
+    fun chiefElectrician_rejectsReportedNonElectricalAndDirectoryTitles() {
+        val jobs = listOf(
+            makeJob("bad1", "R&D Mechanical Engineer (Wireline & Perforating)", company = "Halliburton"),
+            makeJob("bad2", "HSE, Drilling Jobs in Paramaribo", company = "Rigzone"),
+            makeJob("bad3", "Offshore Rig Mechanic (Contract/Rotational)", company = "Rigzone"),
+            makeJob("bad4", "Maintenance Professional - Senior", company = "Halliburton"),
+            makeJob("bad5", "Power Plant Mechanic", company = "ADNOC"),
+            makeJob("bad6", "Search Oil & Gas Jobs with ENI", company = "Rigzone"),
+            makeJob("bad7", "Remote Enterprise SDR: Executive Outreach & Pipeline", company = "JobBoard"),
+            makeJob("bad8", "Senior Medical Director, Early Pipeline Immunology", company = "Bio"),
+            makeJob("bad9", "HSE Electrical Safety Jobs in Qatar", company = "Rigzone"),
+            makeJob("bad10", "ATEX Mechanical Inspector", company = "SLB"),
+            makeJob("bad11", "Offshore Rig Geologist", company = "Rigzone"),
+            makeJob("bad12", "Offshore Scaffolder", company = "ADES"),
+            makeJob("ok1", "Rig Electrician", company = "Rigzone"),
+            makeJob("ok2", "Chief Electrician", company = "ADNOC Drilling"),
+            makeJob("ok3", "Offshore ETR (Electro-Technical Rating)", company = "Transocean"),
+            makeJob("ok4", "HV Electrical Supervisor", company = "Nabors"),
+            makeJob("ok5", "Electronic Systems Technician", company = "SLB"),
+            makeJob("ok6", "Electrical & Mechanical Technician", company = "ENTP")
+        )
+
+        val matched = JobStrictMatcher.filterAndRank(
+            jobs = jobs,
+            profile = CareerProfile(
+                specialty = "Chief Electrician",
+                yearsExperience = "10",
+                targetRegion = TargetRegion.ALL
+            )
+        )
+        assertEquals(
+            setOf("ok1", "ok2", "ok3", "ok4", "ok5", "ok6"),
+            matched.map { it.id }.toSet()
+        )
+    }
+
+    @Test
+    fun blankSpecialty_returnsEmptyWhenStrictRoleRequired() {
+        val jobs = listOf(
+            makeJob("e1", "Rig Electrician"),
+            makeJob("m1", "Rig Mechanic"),
+            makeJob("h1", "HSE Officer")
+        )
+        val matched = JobStrictMatcher.filterAndRank(
+            jobs = jobs,
+            profile = CareerProfile(specialty = "", yearsExperience = "8", targetRegion = TargetRegion.ALL),
+            requireStrictRoleWhenBlank = true
+        )
+        assertTrue(matched.isEmpty())
+    }
 }
