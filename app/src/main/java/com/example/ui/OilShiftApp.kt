@@ -16,10 +16,12 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Alarm
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Celebration
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.Alarm
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Celebration
 import androidx.compose.material.icons.outlined.Settings
@@ -35,13 +37,17 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.i18n.OilShiftStrings
@@ -50,6 +56,7 @@ import com.example.ui.components.RingingAlarmDialog
 import com.example.ui.screens.CalendarDashboardScreen
 import com.example.ui.screens.HolidaysManagerScreen
 import com.example.ui.screens.OnboardingScreen
+import com.example.ui.screens.RigCareerScreen
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.screens.WorkAlarmsScreen
 import com.example.ui.theme.OilShiftTheme
@@ -65,19 +72,23 @@ private data class NavItemSpec(
 @Composable
 fun OilShiftApp(
     viewModel: OilShiftViewModel = viewModel(),
+    careerViewModel: CareerViewModel = viewModel(),
     onThemeModeChanged: (Boolean) -> Unit = {}
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val careerState by careerViewModel.uiState.collectAsStateWithLifecycle()
     val strings = OilShiftStrings.forLanguage(state.profile.language)
+    val layoutDirection = if (state.profile.language.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
 
     androidx.compose.runtime.LaunchedEffect(state.profile.isDarkTheme) {
         onThemeModeChanged(state.profile.isDarkTheme)
     }
 
-    OilShiftTheme(
-        darkTheme = state.profile.isDarkTheme,
-        language = state.profile.language
-    ) {
+    CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
+        OilShiftTheme(
+            darkTheme = state.profile.isDarkTheme,
+            language = state.profile.language
+        ) {
         if (!state.isLoaded) {
             Surface(
                 modifier = Modifier.fillMaxSize(),
@@ -127,6 +138,12 @@ fun OilShiftApp(
                 label = strings.navAlarms,
                 selectedIcon = Icons.Filled.Alarm,
                 unselectedIcon = Icons.Outlined.Alarm
+            ),
+            NavItemSpec(
+                tab = NavTab.CAREER,
+                label = strings.navCareer,
+                selectedIcon = Icons.Filled.AutoAwesome,
+                unselectedIcon = Icons.Outlined.AutoAwesome
             ),
             NavItemSpec(
                 tab = NavTab.SETTINGS,
@@ -180,8 +197,10 @@ fun OilShiftApp(
                         ) {
                             TabContent(
                                 state = state,
+                                careerState = careerState,
                                 strings = strings,
-                                viewModel = viewModel
+                                viewModel = viewModel,
+                                careerViewModel = careerViewModel
                             )
                         }
                     }
@@ -204,7 +223,9 @@ fun OilShiftApp(
                                     label = {
                                         Text(
                                             text = item.label,
+                                            fontSize = 11.sp,
                                             maxLines = 1,
+                                            softWrap = false,
                                             overflow = TextOverflow.Ellipsis
                                         )
                                     },
@@ -222,8 +243,10 @@ fun OilShiftApp(
                     ) {
                         TabContent(
                             state = state,
+                            careerState = careerState,
                             strings = strings,
-                            viewModel = viewModel
+                            viewModel = viewModel,
+                            careerViewModel = careerViewModel
                         )
                     }
                 }
@@ -239,6 +262,7 @@ fun OilShiftApp(
                 onSnooze = viewModel::snoozeRinging,
                 onDismiss = viewModel::dismissRinging
             )
+        }
         }
     }
 }
@@ -262,8 +286,10 @@ private fun NavItemIcon(item: NavItemSpec, selected: Boolean) {
 @Composable
 private fun TabContent(
     state: OilShiftUiState,
+    careerState: CareerUiState,
     strings: com.example.i18n.AppStrings,
-    viewModel: OilShiftViewModel
+    viewModel: OilShiftViewModel,
+    careerViewModel: CareerViewModel
 ) {
     Crossfade(
         targetState = state.currentTab,
@@ -305,13 +331,22 @@ private fun TabContent(
                 onToggleTestSound = viewModel::toggleTestAlarmSound
             )
 
+            NavTab.CAREER -> RigCareerScreen(
+                careerState = careerState,
+                workerFullName = state.profile.fullName,
+                serverUrl = state.profile.careerServerUrl,
+                strings = strings,
+                viewModel = careerViewModel
+            )
+
             NavTab.SETTINGS -> SettingsScreen(
                 state = state,
                 strings = strings,
                 onSaveProfile = viewModel::saveProfile,
                 onSetLanguage = viewModel::setLanguage,
                 onSetDarkTheme = viewModel::setDarkTheme,
-                onSetCalendarType = viewModel::setCalendarType
+                onSetCalendarType = viewModel::setCalendarType,
+                onSetCareerServerUrl = viewModel::setCareerServerUrl
             )
         }
     }

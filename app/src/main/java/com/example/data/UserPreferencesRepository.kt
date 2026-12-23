@@ -32,6 +32,7 @@ class UserPreferencesRepository(private val context: Context) {
         val LANGUAGE = stringPreferencesKey("language")
         val IS_DARK_THEME = booleanPreferencesKey("is_dark_theme")
         val CALENDAR_TYPE = stringPreferencesKey("calendar_type")
+        val CAREER_SERVER_URL = stringPreferencesKey("career_server_url")
     }
 
     private val sharedPrefs by lazy {
@@ -43,6 +44,9 @@ class UserPreferencesRepository(private val context: Context) {
         val defaultEnd = defaultStart.plusDays(28)
         val calCode = prefs[Keys.CALENDAR_TYPE]
             ?: sharedPrefs.getString("calendar_type", CalendarType.GREGORIAN.code)
+        val careerUrl = prefs[Keys.CAREER_SERVER_URL]
+            ?: sharedPrefs.getString("career_server_url", "")
+            ?: ""
         UserProfile(
             isOnboarded = prefs[Keys.IS_ONBOARDED] ?: false,
             firstName = prefs[Keys.FIRST_NAME] ?: "",
@@ -53,7 +57,8 @@ class UserPreferencesRepository(private val context: Context) {
             leaveDays = prefs[Keys.LEAVE_DAYS] ?: 28,
             language = AppLanguage.fromCode(prefs[Keys.LANGUAGE]),
             isDarkTheme = prefs[Keys.IS_DARK_THEME] ?: true,
-            calendarType = CalendarType.fromCode(calCode)
+            calendarType = CalendarType.fromCode(calCode),
+            careerServerUrl = careerUrl
         )
     }
 
@@ -95,6 +100,14 @@ class UserPreferencesRepository(private val context: Context) {
         sharedPrefs.edit().putString("calendar_type", calendarType.code).apply()
         context.oilShiftDataStore.edit { prefs ->
             prefs[Keys.CALENDAR_TYPE] = calendarType.code
+        }
+    }
+
+    suspend fun setCareerServerUrl(url: String) {
+        val cleaned = url.trim()
+        sharedPrefs.edit().putString("career_server_url", cleaned).apply()
+        context.oilShiftDataStore.edit { prefs ->
+            prefs[Keys.CAREER_SERVER_URL] = cleaned
         }
     }
 }

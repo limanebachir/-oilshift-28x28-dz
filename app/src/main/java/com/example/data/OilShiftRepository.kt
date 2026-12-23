@@ -63,6 +63,9 @@ class OilShiftRepository(
     suspend fun setCalendarType(calendarType: com.example.model.CalendarType) =
         prefsRepo.setCalendarType(calendarType)
 
+    suspend fun setCareerServerUrl(url: String) =
+        prefsRepo.setCareerServerUrl(url)
+
     suspend fun saveHoliday(holiday: HolidayEntity): Long = holidayDao.upsert(holiday)
 
     suspend fun deleteHoliday(holiday: HolidayEntity) = holidayDao.delete(holiday)

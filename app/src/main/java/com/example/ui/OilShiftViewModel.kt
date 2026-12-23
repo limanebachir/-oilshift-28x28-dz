@@ -34,6 +34,7 @@ enum class NavTab {
     CALENDAR,
     HOLIDAYS,
     ALARMS,
+    CAREER,
     SETTINGS
 }
 
@@ -400,6 +401,10 @@ class OilShiftViewModel(application: Application) : AndroidViewModel(application
             transientState.value = cur.copy(displayedYear = g.year, displayedMonth = g.month)
         }
         viewModelScope.launch { repository.setCalendarType(calendarType) }
+    }
+
+    fun setCareerServerUrl(url: String) {
+        viewModelScope.launch { repository.setCareerServerUrl(url) }
     }
 
     fun saveNote(note: DayNoteEntity) {

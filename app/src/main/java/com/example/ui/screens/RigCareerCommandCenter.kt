@@ -1,0 +1,935 @@
+package com.example.ui.screens
+
+import android.content.Intent
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Send
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.outlined.CloudDone
+import androidx.compose.material.icons.outlined.CloudOff
+import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import com.example.i18n.AppStrings
+import com.example.model.ApplicationRecord
+import com.example.model.ApplicationStatus
+import com.example.model.CareerInnerTab
+import com.example.model.CareerStep
+import com.example.model.JobMatch
+import com.example.ui.CareerUiState
+import com.example.ui.CareerViewModel
+import com.example.ui.theme.LocalShiftColors
+import com.example.ui.theme.SolarAmber
+
+@Composable
+fun RigCareerCommandCenter(
+    state: CareerUiState,
+    serverUrl: String,
+    strings: AppStrings,
+    viewModel: CareerViewModel
+) {
+    val shiftColors = LocalShiftColors.current
+    val context = LocalContext.current
+    val clipboard = LocalClipboardManager.current
+    var pendingDownloadContent by remember { mutableStateOf("") }
+
+    val saveDocumentLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/plain")
+    ) { uri ->
+        if (uri != null && pendingDownloadContent.isNotEmpty()) {
+            runCatching {
+                context.contentResolver.openOutputStream(uri)?.use { stream ->
+                    stream.write(pendingDownloadContent.toByteArray(Charsets.UTF_8))
+                }
+            }.onSuccess {
+                Toast.makeText(context, strings.careerSavedMessage, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .widthIn(max = 720.dp)
+        ) {
+            // Header Card
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                border = BorderStroke(1.dp, shiftColors.subtleDivider),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                shape = RoundedCornerShape(20.dp)
+            ) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = strings.careerHeroTitle,
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = listOf(
+                                    state.profile.fullName.ifBlank { strings.careerWizardTitle },
+                                    state.profile.specialty
+                                ).filter { it.isNotBlank() }.joinToString(" • "),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(
+                                onClick = { viewModel.refreshFromServer(serverUrl) },
+                                modifier = Modifier.testTag("career_refresh_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.Refresh,
+                                    contentDescription = strings.careerRefreshAction,
+                                    tint = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                            IconButton(
+                                onClick = { viewModel.goToStep(CareerStep.WIZARD) },
+                                modifier = Modifier.testTag("career_edit_profile_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.Edit,
+                                    contentDescription = strings.careerEditProfileAction,
+                                    tint = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                        }
+                    }
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        val isLive = state.lastSyncedWithServer && !state.isOfflinePreview
+                        Surface(
+                            shape = RoundedCornerShape(999.dp),
+                            color = if (isLive) shiftColors.leaveFill else shiftColors.workFill,
+                            border = BorderStroke(
+                                1.dp,
+                                if (isLive) shiftColors.leaveBorder else shiftColors.workBorder
+                            )
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(5.dp)
+                            ) {
+                                Icon(
+                                    imageVector = if (isLive) Icons.Outlined.CloudDone else Icons.Outlined.CloudOff,
+                                    contentDescription = null,
+                                    tint = if (isLive) shiftColors.leaveAccent else shiftColors.workAccent,
+                                    modifier = Modifier.size(14.dp)
+                                )
+                                Text(
+                                    text = if (isLive) strings.careerLiveServerBadge else strings.careerOfflinePreviewBadge,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = if (isLive) shiftColors.leaveContent else shiftColors.workContent,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+
+                        if (state.errorMessage != null) {
+                            Text(
+                                text = strings.careerServerFallbackNotice,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.error,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+                }
+            }
+
+            // 3 Inner Tabs
+            val tabs = listOf(
+                CareerInnerTab.MATCHES to strings.careerTabMatches,
+                CareerInnerTab.CVS to strings.careerTabCvs,
+                CareerInnerTab.TRACKER to strings.careerTabTracker
+            )
+            val selectedIndex = tabs.indexOfFirst { it.first == state.innerTab }.coerceAtLeast(0)
+
+            TabRow(
+                selectedTabIndex = selectedIndex,
+                containerColor = Color.Transparent,
+                contentColor = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(horizontal = 16.dp)
+            ) {
+                tabs.forEach { (tab, label) ->
+                    Tab(
+                        selected = state.innerTab == tab,
+                        onClick = { viewModel.selectInnerTab(tab) },
+                        text = {
+                            Text(
+                                text = label,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                fontWeight = if (state.innerTab == tab) FontWeight.Bold else FontWeight.Medium
+                            )
+                        },
+                        modifier = Modifier.testTag("career_inner_tab_${tab.name.lowercase()}")
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(6.dp))
+
+            when (state.innerTab) {
+                CareerInnerTab.MATCHES -> MatchesTabContent(
+                    matches = state.matches,
+                    appliedJobIds = state.appliedJobIds,
+                    strings = strings,
+                    onViewCvAndApply = { jobId -> viewModel.openTailoredCvForJob(jobId) }
+                )
+
+                CareerInnerTab.CVS -> TailoredCvsTabContent(
+                    matches = state.matches,
+                    selectedJob = state.selectedJobForCv,
+                    appliedJobIds = state.appliedJobIds,
+                    strings = strings,
+                    onSelectJob = viewModel::selectJobForCv,
+                    onCopy = { text ->
+                        clipboard.setText(AnnotatedString(text))
+                        Toast.makeText(context, strings.careerCopiedMessage, Toast.LENGTH_SHORT).show()
+                    },
+                    onShare = { subject, text ->
+                        val intent = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_SUBJECT, subject)
+                            putExtra(Intent.EXTRA_TEXT, text)
+                        }
+                        context.startActivity(Intent.createChooser(intent, strings.careerShareAction))
+                    },
+                    onDownload = { filename, text ->
+                        pendingDownloadContent = text
+                        saveDocumentLauncher.launch(filename)
+                    },
+                    onApply = { job ->
+                        viewModel.applyToJob(
+                            job = job,
+                            replyPlaceholder = strings.careerLocalReplyPlaceholder,
+                            suggestionPlaceholder = strings.careerLocalSuggestionPlaceholder
+                        )
+                        Toast.makeText(context, strings.careerAppliedSuccessMessage, Toast.LENGTH_SHORT).show()
+                    }
+                )
+
+                CareerInnerTab.TRACKER -> TrackerTabContent(
+                    applications = state.applications,
+                    strings = strings
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun MatchesTabContent(
+    matches: List<JobMatch>,
+    appliedJobIds: Set<String>,
+    strings: AppStrings,
+    onViewCvAndApply: (String) -> Unit
+) {
+    val shiftColors = LocalShiftColors.current
+
+    if (matches.isEmpty()) {
+        EmptyStateCard(text = strings.careerNoMatchesEmpty)
+        return
+    }
+
+    LazyColumn(
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxSize()
+    ) {
+        items(matches, key = { it.id }) { job ->
+            val isApplied = job.id in appliedJobIds
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                border = BorderStroke(1.dp, shiftColors.subtleDivider),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("career_job_card_${job.id}")
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(14.dp)
+                    ) {
+                        MatchScoreRing(score = job.matchScore)
+
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(3.dp)
+                        ) {
+                            Text(
+                                text = job.title,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = job.company,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = shiftColors.workAccent
+                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.LocationOn,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(14.dp)
+                                )
+                                Text(
+                                    text = job.location,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                    }
+
+                    if (job.summary.isNotBlank()) {
+                        Text(
+                            text = job.summary,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        CompactPill(
+                            text = job.rotation,
+                            bg = shiftColors.leaveFill,
+                            fg = shiftColors.leaveContent,
+                            icon = Icons.Filled.Schedule
+                        )
+                        CompactPill(
+                            text = "${strings.careerSourcePrefix}: ${job.source}",
+                            bg = shiftColors.customFill,
+                            fg = shiftColors.customBadge
+                        )
+                        job.tags.take(3).forEach { tag ->
+                            CompactPill(
+                                text = tag,
+                                bg = MaterialTheme.colorScheme.surfaceVariant,
+                                fg = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            text = job.salaryRange,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = shiftColors.leaveAccent,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Button(
+                            onClick = { onViewCvAndApply(job.id) },
+                            shape = RoundedCornerShape(12.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = if (isApplied) shiftColors.leaveAccent else SolarAmber,
+                                contentColor = Color(0xFF0B1120)
+                            ),
+                            modifier = Modifier
+                                .height(48.dp)
+                                .testTag("career_view_cv_${job.id}")
+                        ) {
+                            Icon(
+                                imageVector = if (isApplied) Icons.Filled.CheckCircle else Icons.Filled.AutoAwesome,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                text = if (isApplied) strings.careerAppliedBadge else strings.careerViewCvAndApply,
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        item { Spacer(Modifier.height(12.dp)) }
+    }
+}
+
+@Composable
+private fun TailoredCvsTabContent(
+    matches: List<JobMatch>,
+    selectedJob: JobMatch?,
+    appliedJobIds: Set<String>,
+    strings: AppStrings,
+    onSelectJob: (String) -> Unit,
+    onCopy: (String) -> Unit,
+    onShare: (String, String) -> Unit,
+    onDownload: (String, String) -> Unit,
+    onApply: (JobMatch) -> Unit
+) {
+    val shiftColors = LocalShiftColors.current
+
+    if (selectedJob == null) {
+        EmptyStateCard(text = strings.careerNoMatchesEmpty)
+        return
+    }
+
+    val isApplied = selectedJob.id in appliedJobIds
+    val combinedDoc = remember(selectedJob) {
+        buildString {
+            appendLine("${selectedJob.title} — ${selectedJob.company}")
+            appendLine("${selectedJob.location} | ${selectedJob.rotation}")
+            appendLine()
+            appendLine("TAILORED CV BULLETS:")
+            selectedJob.tailoredBullets.forEach { appendLine("• $it") }
+            appendLine()
+            appendLine("COVER LETTER:")
+            appendLine(selectedJob.coverLetter)
+        }
+    }
+
+    LazyColumn(
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxSize()
+    ) {
+        item {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                matches.forEach { job ->
+                    val selected = job.id == selectedJob.id
+                    FilterChip(
+                        selected = selected,
+                        onClick = { onSelectJob(job.id) },
+                        label = { Text(job.company, maxLines = 1) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = MaterialTheme.colorScheme.primary,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimary
+                        ),
+                        modifier = Modifier.testTag("career_cv_chip_${job.id}")
+                    )
+                }
+            }
+        }
+
+        // Tailored Bullets Card
+        item {
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                border = BorderStroke(1.dp, shiftColors.subtleDivider),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(
+                        text = "${selectedJob.company} • ${selectedJob.title}",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = shiftColors.workAccent
+                    )
+                    Text(
+                        text = strings.careerTailoredBulletsHeader,
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            selectedJob.tailoredBullets.forEach { bullet ->
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        text = "•",
+                                        color = SolarAmber,
+                                        fontWeight = FontWeight.ExtraBold
+                                    )
+                                    Text(
+                                        text = bullet,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Cover Letter Card
+        item {
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                border = BorderStroke(1.dp, shiftColors.subtleDivider),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(
+                        text = strings.careerCoverLetterHeader,
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        Text(
+                            text = selectedJob.coverLetter,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+        }
+
+        // Copy / Share / Download actions
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OutlinedButton(
+                    onClick = { onCopy(combinedDoc) },
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(48.dp)
+                        .testTag("career_cv_copy_button")
+                ) {
+                    Icon(Icons.Filled.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text(strings.careerCopyAction, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                OutlinedButton(
+                    onClick = { onShare("${selectedJob.company} - ${selectedJob.title}", combinedDoc) },
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(48.dp)
+                        .testTag("career_cv_share_button")
+                ) {
+                    Icon(Icons.Filled.Share, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text(strings.careerShareAction, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                OutlinedButton(
+                    onClick = {
+                        val safeCompany = selectedJob.company.lowercase().replace(Regex("[^a-z0-9]+"), "_")
+                        onDownload("cv_cover_${safeCompany}.txt", combinedDoc)
+                    },
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(48.dp)
+                        .testTag("career_cv_download_button")
+                ) {
+                    Icon(Icons.Filled.Download, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text(strings.careerDownloadAction, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+            Button(
+                onClick = { onApply(selectedJob) },
+                enabled = !isApplied,
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = SolarAmber,
+                    contentColor = Color(0xFF0B1120)
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp)
+                    .testTag("career_apply_now_button")
+            ) {
+                Icon(
+                    imageVector = if (isApplied) Icons.Filled.CheckCircle else Icons.Filled.Send,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = if (isApplied) strings.careerAppliedBadge else strings.careerApplyNowAction,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+            Spacer(Modifier.height(12.dp))
+        }
+    }
+}
+
+@Composable
+private fun TrackerTabContent(
+    applications: List<ApplicationRecord>,
+    strings: AppStrings
+) {
+    val shiftColors = LocalShiftColors.current
+
+    if (applications.isEmpty()) {
+        EmptyStateCard(text = strings.careerNoApplicationsEmpty)
+        return
+    }
+
+    LazyColumn(
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxSize()
+    ) {
+        items(applications, key = { it.id }) { record ->
+            val (badgeBg, badgeBorder, badgeFg, badgeLabel) = when (record.status) {
+                ApplicationStatus.INTERVIEW -> Quad(
+                    shiftColors.leaveFill,
+                    shiftColors.leaveBorder,
+                    shiftColors.leaveContent,
+                    strings.careerStatusInterview
+                )
+                ApplicationStatus.IN_REVIEW -> Quad(
+                    shiftColors.workFill,
+                    shiftColors.workBorder,
+                    shiftColors.workContent,
+                    strings.careerStatusInReview
+                )
+                ApplicationStatus.SENT -> Quad(
+                    shiftColors.customFill,
+                    shiftColors.customBadge.copy(alpha = 0.5f),
+                    shiftColors.customBadge,
+                    strings.careerStatusSent
+                )
+            }
+
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                border = BorderStroke(1.dp, shiftColors.subtleDivider),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("career_tracker_card_${record.id}")
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.Top,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = record.roleTitle,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = listOf(record.company, record.location).filter { it.isNotBlank() }.joinToString(" • "),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = shiftColors.workAccent,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                            Text(
+                                text = "${strings.careerSentDatePrefix}: ${record.sentDate}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        Surface(
+                            shape = RoundedCornerShape(999.dp),
+                            color = badgeBg,
+                            border = BorderStroke(1.dp, badgeBorder)
+                        ) {
+                            Text(
+                                text = badgeLabel,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = badgeFg,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                            )
+                        }
+                    }
+
+                    if (record.replyPreview.isNotBlank()) {
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(12.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.Email,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.size(14.dp)
+                                    )
+                                    Text(
+                                        text = strings.careerReplyPreviewHeader,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                                Text(
+                                    text = record.replyPreview,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                        }
+                    }
+
+                    if (record.aiSuggestion.isNotBlank()) {
+                        HorizontalDivider(color = shiftColors.subtleDivider)
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.Top
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.AutoAwesome,
+                                contentDescription = null,
+                                tint = SolarAmber,
+                                modifier = Modifier
+                                    .size(16.dp)
+                                    .padding(top = 2.dp)
+                            )
+                            Column {
+                                Text(
+                                    text = strings.careerAiSuggestionHeader,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = SolarAmber,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    text = record.aiSuggestion,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        item { Spacer(Modifier.height(12.dp)) }
+    }
+}
+
+@Composable
+private fun MatchScoreRing(score: Int) {
+    val shiftColors = LocalShiftColors.current
+    val ringColor = when {
+        score >= 90 -> shiftColors.leaveAccent
+        score >= 80 -> SolarAmber
+        else -> shiftColors.todayRing
+    }
+    val trackColor = shiftColors.subtleDivider
+    val sweep = (score.coerceIn(0, 100) / 100f) * 360f
+
+    Box(
+        modifier = Modifier.size(58.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            drawArc(
+                color = trackColor,
+                startAngle = 0f,
+                sweepAngle = 360f,
+                useCenter = false,
+                style = Stroke(width = 6.dp.toPx(), cap = StrokeCap.Round)
+            )
+            drawArc(
+                color = ringColor,
+                startAngle = -90f,
+                sweepAngle = sweep,
+                useCenter = false,
+                style = Stroke(width = 6.dp.toPx(), cap = StrokeCap.Round)
+            )
+        }
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            Text(
+                text = "$score%",
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.ExtraBold,
+                color = ringColor
+            )
+        }
+    }
+}
+
+@Composable
+private fun CompactPill(
+    text: String,
+    bg: Color,
+    fg: Color,
+    icon: androidx.compose.ui.graphics.vector.ImageVector? = null
+) {
+    Surface(
+        shape = RoundedCornerShape(999.dp),
+        color = bg
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            if (icon != null) {
+                Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(12.dp))
+            }
+            Text(
+                text = text,
+                style = MaterialTheme.typography.labelSmall,
+                color = fg,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 1
+            )
+        }
+    }
+}
+
+@Composable
+private fun EmptyStateCard(text: String) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Surface(
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(
+                text = text,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(24.dp)
+            )
+        }
+    }
+}
+
+private data class Quad<A, B, C, D>(val first: A, val second: B, val third: C, val fourth: D)

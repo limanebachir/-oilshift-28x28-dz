@@ -139,7 +139,8 @@ data class UserProfile(
     val leaveDays: Int = 28,
     val language: AppLanguage = AppLanguage.AR,
     val isDarkTheme: Boolean = true,
-    val calendarType: CalendarType = CalendarType.GREGORIAN
+    val calendarType: CalendarType = CalendarType.GREGORIAN,
+    val careerServerUrl: String = ""
 ) {
     val fullName: String
         get() = listOf(firstName.trim(), lastName.trim()).filter { it.isNotEmpty() }.joinToString(" ")

@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -26,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.DateRange
 import androidx.compose.material.icons.outlined.Edit
@@ -80,12 +82,16 @@ fun SettingsScreen(
     onSetLanguage: (AppLanguage) -> Unit,
     onSetDarkTheme: (Boolean) -> Unit,
     onSetCalendarType: (CalendarType) -> Unit,
+    onSetCareerServerUrl: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val shiftColors = LocalShiftColors.current
     var showEditProfileDialog by remember { mutableStateOf(false) }
     var showScheduleDialog by remember { mutableStateOf(false) }
+    var serverUrlDraft by remember(state.profile.careerServerUrl) {
+        mutableStateOf(state.profile.careerServerUrl)
+    }
 
     var hasNotifPerm by remember {
         mutableStateOf(
@@ -129,7 +135,43 @@ fun SettingsScreen(
                 )
             }
 
-            // 1. Profile & Rotation Card
+            // 1. Prominent 3-Language Switcher at TOP (Arabic RTL, French LTR, English LTR)
+            item {
+                SettingsSectionCard(
+                    title = strings.languageSection,
+                    icon = Icons.Outlined.Language
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        AppLanguage.entries.forEach { lang ->
+                            val selected = state.profile.language == lang
+                            FilterChip(
+                                selected = selected,
+                                onClick = { onSetLanguage(lang) },
+                                label = {
+                                    Text(
+                                        text = lang.nativeLabel,
+                                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                        maxLines = 1
+                                    )
+                                },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = MaterialTheme.colorScheme.primary,
+                                    selectedLabelColor = MaterialTheme.colorScheme.onPrimary
+                                ),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("settings_lang_${lang.code}")
+                            )
+                        }
+                    }
+                }
+            }
+
+            // 2. Profile & Rotation Card
             item {
                 SettingsSectionCard(
                     title = strings.profileSection,
@@ -171,7 +213,7 @@ fun SettingsScreen(
                 }
             }
 
-            // 2. Theme Switcher
+            // 3. Theme Switcher
             item {
                 SettingsSectionCard(
                     title = strings.appearanceSection,
@@ -200,41 +242,6 @@ fun SettingsScreen(
                             onCheckedChange = onSetDarkTheme,
                             modifier = Modifier.testTag("settings_dark_mode_switch")
                         )
-                    }
-                }
-            }
-
-            // 3. 3-Language Switcher (Arabic RTL, French LTR, English LTR)
-            item {
-                SettingsSectionCard(
-                    title = strings.languageSection,
-                    icon = Icons.Outlined.Language
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        AppLanguage.entries.forEach { lang ->
-                            val selected = state.profile.language == lang
-                            FilterChip(
-                                selected = selected,
-                                onClick = { onSetLanguage(lang) },
-                                label = {
-                                    Text(
-                                        text = lang.nativeLabel,
-                                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
-                                    )
-                                },
-                                colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = MaterialTheme.colorScheme.primary,
-                                    selectedLabelColor = MaterialTheme.colorScheme.onPrimary
-                                ),
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .height(48.dp)
-                                    .testTag("settings_lang_${lang.code}")
-                            )
-                        }
                     }
                 }
             }
@@ -273,6 +280,49 @@ fun SettingsScreen(
                                     .height(48.dp)
                                     .testTag("settings_calendar_${type.code}")
                             )
+                        }
+                    }
+                }
+            }
+
+            // 3c. RigCareer AI Backend Server URL
+            item {
+                SettingsSectionCard(
+                    title = strings.careerServerSection,
+                    icon = Icons.Outlined.Cloud
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        OutlinedTextField(
+                            value = serverUrlDraft,
+                            onValueChange = { serverUrlDraft = it },
+                            label = { Text(strings.careerServerLabel) },
+                            placeholder = { Text(strings.careerServerHint) },
+                            singleLine = true,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("settings_career_server_url_input")
+                        )
+                        Text(
+                            text = strings.careerServerOfflineNote,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        FilledTonalButton(
+                            onClick = {
+                                onSetCareerServerUrl(serverUrlDraft.trim())
+                                Toast.makeText(
+                                    context,
+                                    strings.careerServerSavedMsg,
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp)
+                                .testTag("settings_save_career_server_button")
+                        ) {
+                            Text(strings.careerServerSaveAction)
                         }
                     }
                 }
