@@ -1,8 +1,917 @@
 {
-  "updated_at": "2026-12-23T22:10:25Z",
+  "updated_at": "2026-12-23T22:29:54Z",
   "source": "github-actions",
   "count": 60,
   "jobs": [
+    {
+      "id": "live_3c4b5b67de39",
+      "title": "Lead Electrical Engineer - Offshore Wind (Onshore Substation & Grid Connection)",
+      "company": "LinkedIn",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "LinkedInJobsRSS",
+      "match_score": 96,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore",
+        "Onshore",
+        "Electrical"
+      ],
+      "summary": "Lead Electrical Engineer - Offshore Wind (Onshore Substation & Grid Connection) LinkedIn",
+      "description": "Lead Electrical Engineer - Offshore Wind (Onshore Substation & Grid Connection) LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with the Lead Electrical Engineer - Offshore Wind (Onshore Substation & Grid Connection) role at LinkedIn covering Offshore, Onshore, Electrical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Lead Electrical Engineer - Offshore Wind (Onshore Substation & Grid Connection) position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore, Onshore, Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOeU9KbW1uRWw2aExkSFEydlV4bTNfcVJ1ZnVyZW9NMWNCTlhpRkFOS2U1Y1JuZXNHVDM1Ni1QSFEzMllkU1FIYTlyeGhLRE1mSkZQWWNYWGlkd2RiQkhlcjllYjFoN3V0Rm9EYkw5NjF4MS1LSmNIaHctQVEyVHVyWGVON2dhRlpWYXFJNldHcklLU3Q1NURnSlk4VFZnYUVlR2h0dm1PVGlvOVZRdndvZDg4cWloWXhtUnJYVUhaMmZna2ZURTNJemVWaU9DLWhBRXE4aA?oc=5",
+      "published_at": "Fri, 18 Dec 2026 09:25:02 GMT"
+    },
+    {
+      "id": "live_af692cb6730f",
+      "title": "Offshore Rig Electrician - Contract / Rotational",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Rotational",
+      "source": "OilGasJobsRSS",
+      "match_score": 94,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore",
+        "Electrical"
+      ],
+      "summary": "Offshore Rig Electrician - Contract / Rotational Rigzone",
+      "description": "Offshore Rig Electrician - Contract / Rotational Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Offshore Rig Electrician - Contract / Rotational role at Rigzone covering Offshore, Electrical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Rotational).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Offshore Rig Electrician - Contract / Rotational position (Worldwide | Rotational). My hands-on experience aligns with your requirements in Offshore, Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPV2U3WHZUajVZUFdYSjNlX21PNHV0QVpaMmN5czU3SUhsRDM2UjQ3LThCNGI3VDFYWXlaZ2FTczNUa0lNNUYzM3VTdm9abGNmYl84bHcwZGlEcmoxYzlNTi1ZanJSMVFWTWFpbHlQdFdKbFA2elVRamxYY24xdnM3Z3doUS1MN09MNDFqRXJ2cS12WjF4d3ZxR0pidw?oc=5",
+      "published_at": "Fri, 23 Oct 2026 07:00:00 GMT"
+    },
+    {
+      "id": "live_60270222bef7",
+      "title": "I&E Technician – Electrical & Instrumentation (Oil & Gas)",
+      "company": "LinkedIn",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 94,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Oil & Gas"
+      ],
+      "summary": "I&E Technician – Electrical & Instrumentation (Oil & Gas) LinkedIn",
+      "description": "I&E Technician – Electrical & Instrumentation (Oil & Gas) LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with the I&E Technician – Electrical & Instrumentation (Oil & Gas) role at LinkedIn covering Electrical, Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the I&E Technician – Electrical & Instrumentation (Oil & Gas) position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Electrical, Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPN3dNdnRfTjh3VnIzWXZDOGtrelZZbmVOSElHZXpzTENpZGFyU3lycFJxS3BqSUtkeWc2dWFyLWZzNXBqYmk2NEljSXNJVE40eEFScGJUdVZrV19BOGN3eHlYX1lYcFJvLS0zX3phZEtPVVlVUWVUTHduSWVnN2ZJUTNLWFFXM2RZQUNVS2FSZ3dLckdDN2xmTDRvOGJfOTFaaUE0dVBMQlo2YnZNYU5BbEJuUzJhdGE5UHFR?oc=5",
+      "published_at": "Thu, 10 Dec 2026 19:24:19 GMT"
+    },
+    {
+      "id": "live_db0dd62a4c6f",
+      "title": "Electrical Supervisor | Italian Speaker | Oil & Gas",
+      "company": "LinkedIn ‏ليبيا",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 94,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Oil & Gas"
+      ],
+      "summary": "Electrical Supervisor | Italian Speaker | Oil & Gas LinkedIn ‏ليبيا",
+      "description": "Electrical Supervisor | Italian Speaker | Oil & Gas LinkedIn ‏ليبيا",
+      "tailored_bullets": [
+        "Direct experience aligned with the Electrical Supervisor | Italian Speaker | Oil & Gas role at LinkedIn ‏ليبيا covering Electrical, Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn ‏ليبيا,\n\nI am applying for the Electrical Supervisor | Italian Speaker | Oil & Gas position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Electrical, Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn ‏ليبيا. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOTlZReE5VTkk2TEZ4dGZHc2tOV0hZT1phb2NLakZkUWJpNkVlaHlMaC1RcHl1LUFGV19UZ1VFZDhOc1ZnZDJSMWwtX0hsZmE1RHdoM3k0dFIyX2ZZUU5PalRncF9saWxhdVloZXN3XzZjOHFRa3c4OXNEcTdXR3NhVzhUWmhKWV9GcDI5SGNWM1pjS0pReEZJdE85bUdSSWREVnozanI2MWhPRzg?oc=5",
+      "published_at": "Fri, 11 Dec 2026 14:28:39 GMT"
+    },
+    {
+      "id": "live_c8fec84a12dc",
+      "title": "Electrical Supervisor with Oil & Gas/RLIC Experience",
+      "company": "LinkedIn ‏قطر",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 94,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Oil & Gas"
+      ],
+      "summary": "Electrical Supervisor with Oil & Gas/RLIC Experience LinkedIn ‏قطر",
+      "description": "Electrical Supervisor with Oil & Gas/RLIC Experience LinkedIn ‏قطر",
+      "tailored_bullets": [
+        "Direct experience aligned with the Electrical Supervisor with Oil & Gas/RLIC Experience role at LinkedIn ‏قطر covering Electrical, Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn ‏قطر,\n\nI am applying for the Electrical Supervisor with Oil & Gas/RLIC Experience position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Electrical, Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn ‏قطر. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPU3hwVDRZOFZEa2tUQ0l4Zm5TeW90QTFMTUFnb25PbXhpNE9jbFFRSXdqRHVwWGp3ZXVpVVhPQUhORW1XVDFGY2FrZGU5VkgxMzhJbWQtdHdaM244TkQ3dWFhcXZ3UHkyZEcyS0xXdXlrNWtQeU1RLWpsbkczZHRzNG40Y0pVbXpHdl9fcEdpNlhRX3oxUTQ1NThxcmZMVDhzLVhGa1lNZE1UZw?oc=5",
+      "published_at": "Sun, 23 Aug 2026 13:31:52 GMT"
+    },
+    {
+      "id": "live_bca4363823d8",
+      "title": "Offshore Electrician Jobs in Canada (3,000+ Open Roles)",
+      "company": "LinkedIn",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "LinkedInJobsRSS",
+      "match_score": 94,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore",
+        "Electrical"
+      ],
+      "summary": "Offshore Electrician Jobs in Canada (3,000+ Open Roles) LinkedIn",
+      "description": "Offshore Electrician Jobs in Canada (3,000+ Open Roles) LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with the Offshore Electrician Jobs in Canada (3,000+ Open Roles) role at LinkedIn covering Offshore, Electrical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Offshore Electrician Jobs in Canada (3,000+ Open Roles) position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore, Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBoaHpUUTdDNXl0UlZaalE3azczUERvblJJYTRxYkFDTnRzTWlLM2tMLTE5Rkgxc1BPMWwwWnZvV2pfS2RmQlVqQks0RTR2YVR2V2xxekx3em9lTENPajhVYzBOeXE?oc=5",
+      "published_at": "Wed, 25 Nov 2015 03:17:44 GMT"
+    },
+    {
+      "id": "live_4f1a7287dc44",
+      "title": "235 Offshore Electrical Technician jobs in New Zealand",
+      "company": "LinkedIn New Zealand",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "LinkedInJobsRSS",
+      "match_score": 94,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore",
+        "Electrical"
+      ],
+      "summary": "235 Offshore Electrical Technician jobs in New Zealand LinkedIn New Zealand",
+      "description": "235 Offshore Electrical Technician jobs in New Zealand LinkedIn New Zealand",
+      "tailored_bullets": [
+        "Direct experience aligned with the 235 Offshore Electrical Technician jobs in New Zealand role at LinkedIn New Zealand covering Offshore, Electrical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn New Zealand,\n\nI am applying for the 235 Offshore Electrical Technician jobs in New Zealand position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore, Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn New Zealand. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5wU0ZFeGlLMFhHLVhiczZSMkZRalJfSTlfYk5vcmJZdEtRMGRZQ1dxWlRlMGdQbXN0OE9CbzBHb1VBZkxWb0pxQkszdVNwRGhyTUpPQTlmLXFLNzNRUXB6RDdQQUpSWGVIVE9HQ2lhUXBGUQ?oc=5",
+      "published_at": "Sat, 23 Mar 2019 11:56:56 GMT"
+    },
+    {
+      "id": "live_25604db37297",
+      "title": "Electrical Engineer – Oil & Gas PMC – UAE‏ في ‏INTERNATIONAL ENGINEERING CONSULTANCY‏ — ‏أبو ظبي",
+      "company": "LinkedIn",
+      "location": "Worldwide",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 94,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Oil & Gas"
+      ],
+      "summary": "Electrical Engineer – Oil & Gas PMC – UAE‏ في ‏INTERNATIONAL ENGINEERING CONSULTANCY‏ — ‏أبو ظبي LinkedIn",
+      "description": "Electrical Engineer – Oil & Gas PMC – UAE‏ في ‏INTERNATIONAL ENGINEERING CONSULTANCY‏ — ‏أبو ظبي LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with the Electrical Engineer – Oil & Gas PMC – UAE‏ في ‏INTERNATIONAL ENGINEERING CONSULTANCY‏ — ‏أبو ظبي role at LinkedIn covering Electrical, Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Electrical Engineer – Oil & Gas PMC – UAE‏ في ‏INTERNATIONAL ENGINEERING CONSULTANCY‏ — ‏أبو ظبي position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Electrical, Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPSENYYzEwNEM0d0t4RG9xMkF2ellocmlSaHdEMEhQQVJ5OFhJSmtrMjJOb3hRNnFSaF9aSFpKRWNfVHZoZDBGNVpJQ1pOWmI5VzhzUmpBMWJma1ZJQVN6dnc5Yk1DbGFEbExhWHU1eGJPUzhkS2hhQjBKZU1ZSlFOYlcxam5HeE05emp2eW5USjh0ZXRCVkxMVS1NanRwLVlnbF9rckh6RUJOOW9XRUUxc3hxNG9RSU9kYndMMVZldXRVLXRRd284NGFEeTVidVp1M3NlS0pURGo?oc=5",
+      "published_at": "Thu, 10 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "id": "live_08ec2df85be3",
+      "title": "Electrical Engineer - Utility Distribution Power Systems - Oil and Gas",
+      "company": "LinkedIn",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 94,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Oil & Gas"
+      ],
+      "summary": "Electrical Engineer - Utility Distribution Power Systems - Oil and Gas LinkedIn",
+      "description": "Electrical Engineer - Utility Distribution Power Systems - Oil and Gas LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with the Electrical Engineer - Utility Distribution Power Systems - Oil and Gas role at LinkedIn covering Electrical, Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Electrical Engineer - Utility Distribution Power Systems - Oil and Gas position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Electrical, Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQaVJwQXFqNGhIdjVDUU9Udkw2ek5MQjN1VzROREttR0kycy1yV3NEc0txNVJCb0RsY3lWUGRpUGFiR3AtQ3kzaG9CbDN6aHBLUF9Uc192dXRWX19Db1V3b1FQcEh6OFZlbV96ZHlJT1p3c0lhdUN5ZmVpdnpkb0dEajE5TzZqQkpKemJGcVV3anpIRkFtZzZCSC1KMDBGZWZUd0ZGQThsWGEtTUV2c2kzRWpHVk1KNGNfUnNNaTVxUWxmUUxx?oc=5",
+      "published_at": "Thu, 08 Oct 2026 16:11:50 GMT"
+    },
+    {
+      "id": "live_24cb40cc7a65",
+      "title": "Electrical Technician na empresa SBM Offshore — Luanda, Luanda, Angola",
+      "company": "LinkedIn Angola",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "LinkedInJobsRSS",
+      "match_score": 94,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore",
+        "Electrical"
+      ],
+      "summary": "Electrical Technician na empresa SBM Offshore — Luanda, Luanda, Angola LinkedIn Angola",
+      "description": "Electrical Technician na empresa SBM Offshore — Luanda, Luanda, Angola LinkedIn Angola",
+      "tailored_bullets": [
+        "Direct experience aligned with the Electrical Technician na empresa SBM Offshore — Luanda, Luanda, Angola role at LinkedIn Angola covering Offshore, Electrical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn Angola,\n\nI am applying for the Electrical Technician na empresa SBM Offshore — Luanda, Luanda, Angola position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore, Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn Angola. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPdDdEVHF3NHFIamE1WlVJbktkbUx0eVNPaXdUSm1jTUR6dzZaMWRJVDFMTmlhYnZSZlMyaXBLUEd1Q1lWLUNacDdUNS02OHZMTFQycGtNYnVSZFF6UTNpd2E3RDNaVTVZeVBDQmozcjcwM1hjQ3E1aXJpc1IwRFFLcE5hakFnaEJjQ1E?oc=5",
+      "published_at": "Mon, 14 Sep 2026 14:16:21 GMT"
+    },
+    {
+      "id": "live_6cc8e7ddbea7",
+      "title": "Onshore - Electrical Engineer (Power) [IND] at Hanwha Ocean EPU — Noida, Uttar Pradesh, India | LinkedIn Jobs",
+      "company": "LinkedIn India",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 94,
+      "salary_range": "Competitive",
+      "tags": [
+        "Onshore",
+        "Electrical"
+      ],
+      "summary": "Onshore - Electrical Engineer (Power) [IND] at Hanwha Ocean EPU — Noida, Uttar Pradesh, India | LinkedIn Jobs LinkedIn India",
+      "description": "Onshore - Electrical Engineer (Power) [IND] at Hanwha Ocean EPU — Noida, Uttar Pradesh, India | LinkedIn Jobs LinkedIn India",
+      "tailored_bullets": [
+        "Direct experience aligned with the Onshore - Electrical Engineer (Power) [IND] at Hanwha Ocean EPU — Noida, Uttar Pradesh, India | LinkedIn Jobs role at LinkedIn India covering Onshore, Electrical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn India,\n\nI am applying for the Onshore - Electrical Engineer (Power) [IND] at Hanwha Ocean EPU — Noida, Uttar Pradesh, India | LinkedIn Jobs position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Onshore, Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn India. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNLWlkQ216UVBfU1dqeENUVm1QTTd6QUx0Q2gwTF9CYjlzd1BLRDVvdW5SX08ycUlxdUdlMjJXc0J5OXY2SU15VDdJcGh4WTI1QzBINGxNeXdwNGV3ZldyRmZ2eEhJUWs0M0lYZi1INnhaUVNkNTB4RGp3U1hPamFlMVE3Tlo2YkU2TFB1aHkwQVJqZGR6eDlydl9GanVxSXFWSVJJMw?oc=5",
+      "published_at": "Wed, 08 Jul 2026 12:28:56 GMT"
+    },
+    {
+      "id": "live_9bb55e7e2a29",
+      "title": "Electrical Technician - Offshore at Wood — Bandar Seri Begawan, Brunei-Muara District, Brunei | LinkedIn Jobs",
+      "company": "LinkedIn Brunei",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "LinkedInJobsRSS",
+      "match_score": 94,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore",
+        "Electrical"
+      ],
+      "summary": "Electrical Technician - Offshore at Wood — Bandar Seri Begawan, Brunei-Muara District, Brunei | LinkedIn Jobs LinkedIn Brunei",
+      "description": "Electrical Technician - Offshore at Wood — Bandar Seri Begawan, Brunei-Muara District, Brunei | LinkedIn Jobs LinkedIn Brunei",
+      "tailored_bullets": [
+        "Direct experience aligned with the Electrical Technician - Offshore at Wood — Bandar Seri Begawan, Brunei-Muara District, Brunei | LinkedIn Jobs role at LinkedIn Brunei covering Offshore, Electrical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn Brunei,\n\nI am applying for the Electrical Technician - Offshore at Wood — Bandar Seri Begawan, Brunei-Muara District, Brunei | LinkedIn Jobs position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore, Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn Brunei. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPN3Nmd1FvYlVldTZwNXdMcXRWRkZWNmJyMnN6M0M3MjRMTTZTcFVINHRpa1NPMzRqcmlOcDA0ZlhQMmRDYjRoazBFNUNSaHhOYm4wRlE5QTlMOUFxb3pVemFQbHdQRjBhVU5scm1UcEp3Y2JwYUwzUU90RTV5MTZzTVRWS19ydzkzbWtv?oc=5",
+      "published_at": "Mon, 22 Jun 2026 09:11:22 GMT"
+    },
+    {
+      "id": "live_9eec1b3fab6b",
+      "title": "HOD for Electrical Engineer with oil and Gas Experience",
+      "company": "LinkedIn India",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 94,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Oil & Gas"
+      ],
+      "summary": "HOD for Electrical Engineer with oil and Gas Experience LinkedIn India",
+      "description": "HOD for Electrical Engineer with oil and Gas Experience LinkedIn India",
+      "tailored_bullets": [
+        "Direct experience aligned with the HOD for Electrical Engineer with oil and Gas Experience role at LinkedIn India covering Electrical, Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn India,\n\nI am applying for the HOD for Electrical Engineer with oil and Gas Experience position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Electrical, Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn India. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNclJWdzZKd2wzajVXSW9mNWdVTFcweTlYeVAzeF9IcFhNSVRiY2VFQUZKRG9pdjZ5XzlGdjhCbDJhQkVyNU5NVkFSdGQ5WE9NanRMS0YxSHpxSkFDNUVDeW9zd2dETk5XQ3VvSS02VmliLUhHdTZTcjlSc1JQb0E3ZDdpWGNNb2tUMFM5SFlUVThkRkxzMzcwV3ljNHZicGJmOW12aDNJVGhNZFNrM1lkWjdzS253Tkt0dl91TGRSQmtrek9Na3BzdGJWb0JEQQ?oc=5",
+      "published_at": "Tue, 20 Oct 2026 07:00:00 GMT"
+    },
+    {
+      "id": "live_78299b68d6c2",
+      "title": "Electrical Technician at SBM Offshore N.V. — Georgetown, Demerara-Mahaica, Guyana | LinkedIn Jobs",
+      "company": "LinkedIn Guyana",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "LinkedInJobsRSS",
+      "match_score": 94,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore",
+        "Electrical"
+      ],
+      "summary": "Electrical Technician at SBM Offshore N.V. — Georgetown, Demerara-Mahaica, Guyana | LinkedIn Jobs LinkedIn Guyana",
+      "description": "Electrical Technician at SBM Offshore N.V. — Georgetown, Demerara-Mahaica, Guyana | LinkedIn Jobs LinkedIn Guyana",
+      "tailored_bullets": [
+        "Direct experience aligned with the Electrical Technician at SBM Offshore N.V. — Georgetown, Demerara-Mahaica, Guyana | LinkedIn Jobs role at LinkedIn Guyana covering Offshore, Electrical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn Guyana,\n\nI am applying for the Electrical Technician at SBM Offshore N.V. — Georgetown, Demerara-Mahaica, Guyana | LinkedIn Jobs position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore, Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn Guyana. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOZ1QxM05MU0ZDeWY1UlBLeTN3YzJ5YXFNNmlFVXBseW5KQ3lXZXJKVFotZWloZW9oaVpiTExnXzUyejlzNGUtNzAzc2Y4cTFkZ1d6RFdzTHhDVVFLRUZOVGYxVzk0cUpEMlZxUWMxV1hMUmNBR2ozdklyZHJwR0VDa2gtaWxUUzEyWEd5dmxkNA?oc=5",
+      "published_at": "Sat, 03 Oct 2026 08:49:56 GMT"
+    },
+    {
+      "id": "live_c7bdec674638",
+      "title": "Rig Electrician",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasJobsRSS",
+      "match_score": 92,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Rig Electrician Rigzone",
+      "description": "Rig Electrician Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Rig Electrician role at Rigzone covering Electrical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Rig Electrician position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5SNElkY29lUHZJTTRRZ28zWEhlRFJnRUtidkNVdVZfSEEtSDFqOEplWE90NU50aFJWU1h6S28zYTVjTDVERlVVVVI4WVZyUl9YOGZ3UHRPcHEyMU1McTlCN25YdjhSY3VPMTRxZlN4bWRZMmV1?oc=5",
+      "published_at": "Mon, 10 Aug 2026 07:00:00 GMT"
+    },
+    {
+      "id": "live_77e6b320ae7e",
+      "title": "Senior Instrumentation Engineer – Oil & Gas PMC – KSA",
+      "company": "LinkedIn",
+      "location": "Worldwide",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 92,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Senior Instrumentation Engineer – Oil & Gas PMC – KSA LinkedIn",
+      "description": "Senior Instrumentation Engineer – Oil & Gas PMC – KSA LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with the Senior Instrumentation Engineer – Oil & Gas PMC – KSA role at LinkedIn covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Senior Instrumentation Engineer – Oil & Gas PMC – KSA position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOQkVUREFtX3FUTzhWZUlmYVJRQ3lCVWpidUt4RjVJdnNKU0pVcm5abFZ0ZV9mM055NlpKNmN4eUhoYUliVHJBUnJrUXUtWkhjS001T1FVTVA4RDA3clBjMU1PeUQ3Y3k0YlgtR2F6OExXZTJNUkVQdjQtMzdrUDJKNlp5bGtJczBrbmdiTnVUdy00a2hDTUtOVXFMeVFkN3VqOU15SEJhbXhNUDQ1Xzh4aDNxY1VYLUdWdHY0VDZRUzBVb21EY0FOVk43ZUZZTDlrYTFSR3BON3c1Y0pXOWcyckVNN1AybVNU?oc=5",
+      "published_at": "Thu, 10 Dec 2026 19:14:49 GMT"
+    },
+    {
+      "id": "live_ec1504ed3782",
+      "title": "Instrumentation Design Engineer – Oil & Gas - Vadodara, Gujarat (Onsite)",
+      "company": "LinkedIn India",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 92,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Instrumentation Design Engineer – Oil & Gas - Vadodara, Gujarat (Onsite) LinkedIn India",
+      "description": "Instrumentation Design Engineer – Oil & Gas - Vadodara, Gujarat (Onsite) LinkedIn India",
+      "tailored_bullets": [
+        "Direct experience aligned with the Instrumentation Design Engineer – Oil & Gas - Vadodara, Gujarat (Onsite) role at LinkedIn India covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn India,\n\nI am applying for the Instrumentation Design Engineer – Oil & Gas - Vadodara, Gujarat (Onsite) position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn India. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQQXA0X1hHeVNzeFVDY1J5LXBoTWF5VG5uZWtuTkRBV0s2TDBVLU5ZZUVtQjhIaVdRY1lEcTFJRmc4bU5zYzl4Qk05Ynk4MmZkM3Q1Ynp3a1hCVzdTc1g2WHM1OUI0Y200NzdsdUtjRXh1NnFkdHNmQy1tcXI1VnEyR2xJQzBQLU5VbVB2MGpGcjVuaHRJRzhFWEMwX2h3d3JQTHV4SVZIVmJwVGFlR09QNUZ3anZwUlN3MFU3dVpTcVBHd18wbEY0aGd5eTRIaGxkd3c?oc=5",
+      "published_at": "Wed, 16 Dec 2026 18:07:42 GMT"
+    },
+    {
+      "id": "live_b9778fe9bb3e",
+      "title": "Offshore Instrumentation Jobs in Singapore",
+      "company": "LinkedIn Singapore",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "LinkedInJobsRSS",
+      "match_score": 92,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore"
+      ],
+      "summary": "Offshore Instrumentation Jobs in Singapore LinkedIn Singapore",
+      "description": "Offshore Instrumentation Jobs in Singapore LinkedIn Singapore",
+      "tailored_bullets": [
+        "Direct experience aligned with the Offshore Instrumentation Jobs in Singapore role at LinkedIn Singapore covering Offshore.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn Singapore,\n\nI am applying for the Offshore Instrumentation Jobs in Singapore position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn Singapore. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4tYzBKa3FCZDJFYTJQU19reVpsVmhQeWk4bFE2R3RnbDZjRUVYWUVBX2ZGQzJERmZzNzVYRjhnNURicTFSZ2IzRm5qTm5XeWlXd2RKRUwyU3FUQzVYclR0dm5rYTllZ0ROTWc?oc=5",
+      "published_at": "Thu, 03 Jan 2019 00:24:17 GMT"
+    },
+    {
+      "id": "live_4b9f43b0c13c",
+      "title": "Principal Designer - Offshore (Control & Instrumentation)",
+      "company": "LinkedIn India",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "LinkedInJobsRSS",
+      "match_score": 92,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore"
+      ],
+      "summary": "Principal Designer - Offshore (Control & Instrumentation) LinkedIn India",
+      "description": "Principal Designer - Offshore (Control & Instrumentation) LinkedIn India",
+      "tailored_bullets": [
+        "Direct experience aligned with the Principal Designer - Offshore (Control & Instrumentation) role at LinkedIn India covering Offshore.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn India,\n\nI am applying for the Principal Designer - Offshore (Control & Instrumentation) position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn India. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQZFR1bmlFOTExZk93LXB6eWVnUGhCb1NPOFRyQjdxeElHYVNnM0steV9ST01WdUJWRUZGOFhHU2tpVzRvUldCRXdISW05MU8yQTc5RDBoUXo4X2dHWFVjNm9YTjRBNjZvWXNZWmxlOU91dTdaS1FWRVV1NElnQ2FSeDZzMFRQWE04TUd3aDNyZ0U4a1psME40WUlXM2R6LXl3Y2wzbk1kUQ?oc=5",
+      "published_at": "Wed, 15 Jul 2026 09:11:14 GMT"
+    },
+    {
+      "id": "live_54ba524bc213",
+      "title": "Offshore Instrumentation Jobs in Aberdeen (321 Open Roles)",
+      "company": "LinkedIn",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "LinkedInJobsRSS",
+      "match_score": 92,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore"
+      ],
+      "summary": "Offshore Instrumentation Jobs in Aberdeen (321 Open Roles) LinkedIn",
+      "description": "Offshore Instrumentation Jobs in Aberdeen (321 Open Roles) LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with the Offshore Instrumentation Jobs in Aberdeen (321 Open Roles) role at LinkedIn covering Offshore.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Offshore Instrumentation Jobs in Aberdeen (321 Open Roles) position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBfdkpFOVpCYzl4UlI1RVBiS1F1ZldfVmd0SVRidU5Od0IyNjVkX0drVlBIVG9Za1c0bUVULWs3cFdkU0dGLUJNX0VzdWYwX1EzSG1NeV9HaElXcU4yVzFINE1CQlFVYlhEYWFMeUxieGxtekl2UXc?oc=5",
+      "published_at": "Mon, 15 Jun 2020 00:18:59 GMT"
+    },
+    {
+      "id": "live_cef060eaa9d9",
+      "title": "Instrumentation Designer at Oil and Gas Job Search Ltd — St Johns, German, Isle of Man | LinkedIn Jobs",
+      "company": "LinkedIn",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 92,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Instrumentation Designer at Oil and Gas Job Search Ltd — St Johns, German, Isle of Man | LinkedIn Jobs LinkedIn",
+      "description": "Instrumentation Designer at Oil and Gas Job Search Ltd — St Johns, German, Isle of Man | LinkedIn Jobs LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with the Instrumentation Designer at Oil and Gas Job Search Ltd — St Johns, German, Isle of Man | LinkedIn Jobs role at LinkedIn covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Instrumentation Designer at Oil and Gas Job Search Ltd — St Johns, German, Isle of Man | LinkedIn Jobs position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQZl9fUGZoMjFIUl9acjlmbENZMGxhUGVjRzJwQld2TnlkSEhjMkhEdzc2T0IwYXhPNmlYMzh0dHNES2xwT3FyS2txVEs0YzRPazIxN3c0TWl1WEZhM2t3Sm9hUWlicWNzaFE2M2NHMzJmdExKTld3ZVB6UTZyMGtZeUZGcExLY2tmX3NQMXJibjZ1Vko5WktDSG9iaVdTTFcz?oc=5",
+      "published_at": "Fri, 31 May 2024 00:57:41 GMT"
+    },
+    {
+      "id": "live_483851a300dc",
+      "title": "Technician E&I Offshore bij Bilfinger België & Nederland - Rotterdam | LinkedIn Vacatures",
+      "company": "LinkedIn",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "LinkedInJobsRSS",
+      "match_score": 92,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore"
+      ],
+      "summary": "Technician E&I Offshore bij Bilfinger België & Nederland - Rotterdam | LinkedIn Vacatures LinkedIn",
+      "description": "Technician E&I Offshore bij Bilfinger België & Nederland - Rotterdam | LinkedIn Vacatures LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with the Technician E&I Offshore bij Bilfinger België & Nederland - Rotterdam | LinkedIn Vacatures role at LinkedIn covering Offshore.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Technician E&I Offshore bij Bilfinger België & Nederland - Rotterdam | LinkedIn Vacatures position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPNVZPMmVhb1hfNTMxd3cwYUNHY1laOUVjQk5YTW5tbTVkS3ktM3hUZHJueWcxLUZ6YnpTeDh6dHBrSlVzcndUZVMtTHdFLVdmNWFUMkM1N3JVX0VRMEVpYUZDSzVDSGthMUczaTkzWlN2STFqTE8zNnJpbFY5N1dHWHZjRFpNdWFNS3ZKSC1YN0hYVTB1SnpEOTFzcVNfUnB0MWpIN2hB?oc=5",
+      "published_at": "Fri, 16 Oct 2026 16:10:08 GMT"
+    },
+    {
+      "id": "live_1369218c81d3",
+      "title": "Jr Electrical Technician L1-2, Gas Corrosion Control",
+      "company": "LinkedIn",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 92,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Jr Electrical Technician L1-2, Gas Corrosion Control LinkedIn",
+      "description": "Jr Electrical Technician L1-2, Gas Corrosion Control LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with the Jr Electrical Technician L1-2, Gas Corrosion Control role at LinkedIn covering Electrical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Jr Electrical Technician L1-2, Gas Corrosion Control position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNNGc4bEsyRFdiYzRZSEZJYXAteW41Z1FOa2k0Yzc4bFpoVlJlSDNScjR5a2syMVRjM3RBT254Q3FCVVBYWXNxN2VqTGlBNGpxalhxSVRoOGpLcEpxNm1FN1lYejhNOUxYNkEyUnRlQjZTdU9DdVJJNlpvM3lyS3dNYmtVRUloMDdSMklZcDFTOFdDTW5iWnRkTUVGam8wNmJ2UEpfLUtfS1A1Y3U3RnBnLQ?oc=5",
+      "published_at": "Fri, 04 Dec 2026 04:17:51 GMT"
+    },
+    {
+      "id": "live_ad2077e6b9ad",
+      "title": "Rig Electrician Jobs in Midland (519 Open Roles)",
+      "company": "LinkedIn",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 92,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Rig Electrician Jobs in Midland (519 Open Roles) LinkedIn",
+      "description": "Rig Electrician Jobs in Midland (519 Open Roles) LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with the Rig Electrician Jobs in Midland (519 Open Roles) role at LinkedIn covering Electrical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Rig Electrician Jobs in Midland (519 Open Roles) position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ackV2QS11VWhzMUd5SVpyUXNqeTJjUkVJV3lxcGZxWkNJZWx6Qkc4Y1BUN3prZUo0NFROcVFKSkdITjNsNVRDVEZJMGFGbU9wMTd4UlViQkJGS2cxWjdQdU1EaS1tRU55b0FrVWpB?oc=5",
+      "published_at": "Sat, 28 Jul 2018 06:47:12 GMT"
+    },
+    {
+      "id": "live_cec9a005005d",
+      "title": "Electrical engineer plus electronics at Pakistan Oil Mills (Pvt.) Ltd. — Hyderabad, Sindh, Pakistan | LinkedIn Jobs",
+      "company": "LinkedIn Pakistan",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 92,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Electrical engineer plus electronics at Pakistan Oil Mills (Pvt.) Ltd. — Hyderabad, Sindh, Pakistan | LinkedIn Jobs LinkedIn Pakistan",
+      "description": "Electrical engineer plus electronics at Pakistan Oil Mills (Pvt.) Ltd. — Hyderabad, Sindh, Pakistan | LinkedIn Jobs LinkedIn Pakistan",
+      "tailored_bullets": [
+        "Direct experience aligned with the Electrical engineer plus electronics at Pakistan Oil Mills (Pvt.) Ltd. — Hyderabad, Sindh, Pakistan | LinkedIn Jobs role at LinkedIn Pakistan covering Electrical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn Pakistan,\n\nI am applying for the Electrical engineer plus electronics at Pakistan Oil Mills (Pvt.) Ltd. — Hyderabad, Sindh, Pakistan | LinkedIn Jobs position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn Pakistan. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOb0xtUGtoUmk0cDFkX1hCdkwwalNNQUVmUE5SU3JkWDg0cHNXU1NBUE9iWjY1UHVlRDBBVHdqU1MyT0VkX0ZBZHJua0pQN3dzS0cwd1lJQ253cmdkX2YxMWxNTVNuaFVDVkJWcVlkX3dxSnFUMDE1SDJ5RXUxMjdwUE5EYnVNaE5OSUkyaFFJeUx1cVE4NVlTcXFMZVZ4YXlCUi00TXNQTDBvOGFZeWpBTg?oc=5",
+      "published_at": "Mon, 29 Jul 2024 14:39:48 GMT"
+    },
+    {
+      "id": "live_d512a069e46c",
+      "title": "Instrumentation & Fire and Gas (F&G) Engineering Specialist",
+      "company": "LinkedIn ‏قطر",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [],
+      "summary": "Instrumentation & Fire and Gas (F&G) Engineering Specialist LinkedIn ‏قطر",
+      "description": "Instrumentation & Fire and Gas (F&G) Engineering Specialist LinkedIn ‏قطر",
+      "tailored_bullets": [
+        "Direct experience aligned with the Instrumentation & Fire and Gas (F&G) Engineering Specialist role at LinkedIn ‏قطر supporting safe field operations and technical execution.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn ‏قطر,\n\nI am applying for the Instrumentation & Fire and Gas (F&G) Engineering Specialist position (Worldwide | Full-Time). My hands-on field background aligns well with the operational demands of this role.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn ‏قطر. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNVkwYU5SOXJONE9VWkZFeWl5SDFoRDlDTUc3ay1odEUxUFNVRExCZ2NCdk5MQklkZm9nZWs4ODNOZ09Rcm9TczVvQjljN0RLNVNSSkVsMjlYVEpUWTdVbnFLanQwSnUzaWZ1YkwzQkxHOGxiSHVrb21HSWpNMzlYVnZfaktnRnRzRnhnOUZZdjVtV1Z3clBnNWR5bFdDVjc4NnNrRFUtQmRTenpaaS1OUkFB?oc=5",
+      "published_at": "Fri, 18 Dec 2026 06:59:47 GMT"
+    },
+    {
+      "id": "live_6f2f58abf981",
+      "title": "Senior Instrumentation & Control Engineer (Oil, Gas & Chemicals)",
+      "company": "LinkedIn India",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [],
+      "summary": "Senior Instrumentation & Control Engineer (Oil, Gas & Chemicals) LinkedIn India",
+      "description": "Senior Instrumentation & Control Engineer (Oil, Gas & Chemicals) LinkedIn India",
+      "tailored_bullets": [
+        "Direct experience aligned with the Senior Instrumentation & Control Engineer (Oil, Gas & Chemicals) role at LinkedIn India supporting safe field operations and technical execution.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn India,\n\nI am applying for the Senior Instrumentation & Control Engineer (Oil, Gas & Chemicals) position (Worldwide | Full-Time). My hands-on field background aligns well with the operational demands of this role.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn India. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNNlFubEQwczdXelNlUEJfY2hRb3lOVF9pMzNxYTVpMTlfNVVzVmx2NlhvVHNrdFRfMEJpSkw5c25KaGlJaG1ramFOblpDTHpHRHRNRXJ1NkNiSjNDblYzc0s5eEtaRTA2YlVKMWJPanRFME9CWGZBSU9YTHNOaGtkUjRLVGxfZWhVUXhWbzl5UExheFBzQXp2WVFGQzc3VHdEaHNmM3ZVSkl6NXRBTVFOa20xTkhrRHBqNC1RTXh0cGwtcjNYa3c?oc=5",
+      "published_at": "Wed, 09 Dec 2026 18:44:05 GMT"
+    },
+    {
+      "id": "live_09f2cc6634d5",
+      "title": "Associate Electrical Assembler - Senior Electrical Assembler - Manufacturing",
+      "company": "Halliburton",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasJobsRSS",
+      "match_score": 87,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Associate Electrical Assembler - Senior Electrical Assembler - Manufacturing Halliburton",
+      "description": "Associate Electrical Assembler - Senior Electrical Assembler - Manufacturing Halliburton",
+      "tailored_bullets": [
+        "Direct experience aligned with the Associate Electrical Assembler - Senior Electrical Assembler - Manufacturing role at Halliburton covering Electrical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Associate Electrical Assembler - Senior Electrical Assembler - Manufacturing position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNMGRCS0JHenRseUl0Z2pXOV85LTVQZ21Zd1BhTGR5NTRJTWVCTFBDUnZmUHBqQktzdXduNjFKWG1uTGhNbDNGbHEwNGdHZUdTZm9TdWJjOUhaNXF4NjdVRHFNUFUyRGRiQV9RUFIzbGFNMlBhYU1yazU3eUJNWEZVb1gyRWNMVGFpaWZqSndEbWtBaDY4TEhIaktEZFI2SUUxNWs2el9TUWtMaXU3NkVLMUFHblBaU1JIXy1rYXJxVXozbG5jTC1rNnZXZzdSUQ?oc=5",
+      "published_at": "Mon, 18 May 2026 19:02:28 GMT"
+    },
+    {
+      "id": "live_0345d2820efa",
+      "title": "Electrical Power Systems Advisor (Data Centers) Power Generation",
+      "company": "Halliburton",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasJobsRSS",
+      "match_score": 87,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Electrical Power Systems Advisor (Data Centers) Power Generation Halliburton",
+      "description": "Electrical Power Systems Advisor (Data Centers) Power Generation Halliburton",
+      "tailored_bullets": [
+        "Direct experience aligned with the Electrical Power Systems Advisor (Data Centers) Power Generation role at Halliburton covering Electrical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Electrical Power Systems Advisor (Data Centers) Power Generation position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOQmgzMlVRbmYyaHBJU1lnWU1PTGRBdXJHZmhRaVZHVGlUc3BwMklIeWNlTlN1UEMxU1hoMVgwNTFmWnZ6RTVfT0x6TldMOXNaZmwtckgyb0JZdkFSQUdLbVlRVlZFeVZfeFZkSmVqUWJfV1BydGdHLW5JNGNsYkVseFBURzM2Z1lROE1iU3Jkamo5RG56bDdiWmUtTWV3N3F4VW9ZRjZnbS0xcG1lWXNjTmR4RlNuQ19STTVMeVJMYjBkTHpMeGVndlpB?oc=5",
+      "published_at": "Fri, 18 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "id": "live_aaf6eb875950",
+      "title": "‏Sr. E&I Inspector (Offshore)‏ في ‏SGS‏ — ‏منطقة الدوحة الحضرية‏ | وظائف LinkedIn",
+      "company": "LinkedIn ‏قطر",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "LinkedInJobsRSS",
+      "match_score": 87,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore"
+      ],
+      "summary": "‏Sr. E&I Inspector (Offshore)‏ في ‏SGS‏ — ‏منطقة الدوحة الحضرية‏ | وظائف LinkedIn LinkedIn ‏قطر",
+      "description": "‏Sr. E&I Inspector (Offshore)‏ في ‏SGS‏ — ‏منطقة الدوحة الحضرية‏ | وظائف LinkedIn LinkedIn ‏قطر",
+      "tailored_bullets": [
+        "Direct experience aligned with the ‏Sr. E&I Inspector (Offshore)‏ في ‏SGS‏ — ‏منطقة الدوحة الحضرية‏ | وظائف LinkedIn role at LinkedIn ‏قطر covering Offshore.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn ‏قطر,\n\nI am applying for the ‏Sr. E&I Inspector (Offshore)‏ في ‏SGS‏ — ‏منطقة الدوحة الحضرية‏ | وظائف LinkedIn position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn ‏قطر. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNTDlscDh4OVJXazVaT0d6SEJXRW5aVTRmN0Y1TUw2NHV4b2NCVlYzYXNud3ZUWVRKN0hhTl9DUnpSZWNtc2o2VUM4enpNczFTTkN0V2huSkhpbEREUnB4U1hiLUFRU0haWWRjSF9yVHhCd1NKUVZVaWl6U05lZzl2WmUyVQ?oc=5",
+      "published_at": "Sat, 07 Nov 2026 08:00:00 GMT"
+    },
+    {
+      "id": "live_5c5099c7e174",
+      "title": "‏INSPECTOR- E&I‏ في ‏Bureau Veritas | Marine & Offshore‏ — ‏منطقة الدوحة الحضرية‏ | وظائف LinkedIn",
+      "company": "LinkedIn ‏قطر",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "LinkedInJobsRSS",
+      "match_score": 87,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore"
+      ],
+      "summary": "‏INSPECTOR- E&I‏ في ‏Bureau Veritas | Marine & Offshore‏ — ‏منطقة الدوحة الحضرية‏ | وظائف LinkedIn LinkedIn ‏قطر",
+      "description": "‏INSPECTOR- E&I‏ في ‏Bureau Veritas | Marine & Offshore‏ — ‏منطقة الدوحة الحضرية‏ | وظائف LinkedIn LinkedIn ‏قطر",
+      "tailored_bullets": [
+        "Direct experience aligned with the ‏INSPECTOR- E&I‏ في ‏Bureau Veritas | Marine & Offshore‏ — ‏منطقة الدوحة الحضرية‏ | وظائف LinkedIn role at LinkedIn ‏قطر covering Offshore.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn ‏قطر,\n\nI am applying for the ‏INSPECTOR- E&I‏ في ‏Bureau Veritas | Marine & Offshore‏ — ‏منطقة الدوحة الحضرية‏ | وظائف LinkedIn position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn ‏قطر. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNT3J6ZGZ5X3FHRG5rUHlybmFsbzNhNzhwcGdQVEtSdHMzMkdsdlhGbF9heUxvc1pBd3RBWG8wZU5DVzMxc0dqYkI0ZVpYcUs0SHlZM1VnY3ZzS2ZCcWlEdWpZNHhrdmlJQUgyUDJIaTJwWnA0bks2WXJMeG05VUczQmxRc0ZCaDdHaGgtaUFGbU9Qc0hEczAw?oc=5",
+      "published_at": "Wed, 28 Oct 2026 07:00:00 GMT"
+    },
+    {
+      "id": "live_08d34a468f75",
+      "title": "‏E&I Inspector certified with CompEx‏ في ‏Elite Oil & Gas‏ — ‏جنوب الشرقية Ţīwī عمان‏ | وظائف LinkedIn",
+      "company": "LinkedIn",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 87,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "‏E&I Inspector certified with CompEx‏ في ‏Elite Oil & Gas‏ — ‏جنوب الشرقية Ţīwī عمان‏ | وظائف LinkedIn LinkedIn",
+      "description": "‏E&I Inspector certified with CompEx‏ في ‏Elite Oil & Gas‏ — ‏جنوب الشرقية Ţīwī عمان‏ | وظائف LinkedIn LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with the ‏E&I Inspector certified with CompEx‏ في ‏Elite Oil & Gas‏ — ‏جنوب الشرقية Ţīwī عمان‏ | وظائف LinkedIn role at LinkedIn covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the ‏E&I Inspector certified with CompEx‏ في ‏Elite Oil & Gas‏ — ‏جنوب الشرقية Ţīwī عمان‏ | وظائف LinkedIn position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQdUQzcVBPSkZzdGdwb241QjU2V3F1YUx3dF84S3JSNWl6SXdSdWZXYXRBMmRzN3NTRXN1T191X1pLR01MWEk3Q1Y3cklqUk9ickgxNVB3RzY3eTBFcjltS1FLRlh3OUtNb2FFNGt2TUFKeEhoeHAzSzRXeGNoLUM5Q3RFUVdIUDdYZjViTm9jSzB5SkVKbU5mVjBJRDNKZw?oc=5",
+      "published_at": "Tue, 14 Jul 2026 00:44:25 GMT"
+    },
+    {
+      "id": "live_8059d6dc6a70",
+      "title": "Vacancy: Procurement Manager (Oil & Gas), E&I Business Unit",
+      "company": "LinkedIn ‏الكويت",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 87,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Vacancy: Procurement Manager (Oil & Gas), E&I Business Unit LinkedIn ‏الكويت",
+      "description": "Vacancy: Procurement Manager (Oil & Gas), E&I Business Unit LinkedIn ‏الكويت",
+      "tailored_bullets": [
+        "Direct experience aligned with the Vacancy: Procurement Manager (Oil & Gas), E&I Business Unit role at LinkedIn ‏الكويت covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn ‏الكويت,\n\nI am applying for the Vacancy: Procurement Manager (Oil & Gas), E&I Business Unit position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn ‏الكويت. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOMy1KNXhUMEhUcE1oQWdzQlRrSEdrUTQ0Nl8yX3p6dmlsOWNIR05VZXNWc3hjek1Ddnc2RUJMM2tsN1FjUEllMV90ZEZaMHV2djBReDltWUZzc0xXX2ZHUk5DTnY1TWNaOGlvczQ5NnI3a0YxQ1Nlb0M2V0tsUnNVRHpDMU9vREtYSHdueGstbTNWalFDRG9vRHlsT2hybkNXNFVncmNFdDIzUjZ4UmU2T2NROTZnZXdsT2c?oc=5",
+      "published_at": "Thu, 15 Oct 2026 12:17:36 GMT"
+    },
+    {
+      "id": "live_7dca078a1e19",
+      "title": "Electrical Technician at Petrofac — Isle of Man | LinkedIn Jobs",
+      "company": "LinkedIn",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 87,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Electrical Technician at Petrofac — Isle of Man | LinkedIn Jobs LinkedIn",
+      "description": "Electrical Technician at Petrofac — Isle of Man | LinkedIn Jobs LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with the Electrical Technician at Petrofac — Isle of Man | LinkedIn Jobs role at LinkedIn covering Electrical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Electrical Technician at Petrofac — Isle of Man | LinkedIn Jobs position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOQ0lFYU1uWjNyLTZKQllDLThVeTlTM2cyNzlpZDdCbHF4OXZjcElpdWVqc1d6NTl4TnRORExoS3NYN1hhUnFNell1UDJvMEsxOHAycjJsaG9TLWtVNS1kZmJtSVplNXZGenI2Y1N2R0xkc2JrOVZvZzJnSzBibFA3V0Y4bk4?oc=5",
+      "published_at": "Fri, 15 Nov 2019 08:00:00 GMT"
+    },
+    {
+      "id": "live_2912f5e3c2ee",
+      "title": "Electrical Engineer (Manufacturing) at SLB — Stonehouse, England, United Kingdom | LinkedIn Jobs",
+      "company": "LinkedIn",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 87,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Electrical Engineer (Manufacturing) at SLB — Stonehouse, England, United Kingdom | LinkedIn Jobs LinkedIn",
+      "description": "Electrical Engineer (Manufacturing) at SLB — Stonehouse, England, United Kingdom | LinkedIn Jobs LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with the Electrical Engineer (Manufacturing) at SLB — Stonehouse, England, United Kingdom | LinkedIn Jobs role at LinkedIn covering Electrical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Electrical Engineer (Manufacturing) at SLB — Stonehouse, England, United Kingdom | LinkedIn Jobs position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQbnZDVFZvTHp4NEdvb2szX1NYbnk5ZlR3TURXU0Z5aVdibF9YYUtoMTdaTjVZdGxOU1I3RjNLQWNaZmhmVERabHdmWEg4clY5bGIwb1VtdVVyYjZPa3A4WERQeUEyazlOWl9FYXlWb3ZWaXVYRTVRdnpaTWhGNzZZZUFsR0RfOVpxTmpaVFJn?oc=5",
+      "published_at": "Sat, 11 Jul 2026 10:21:49 GMT"
+    },
+    {
+      "id": "live_12956012d282",
+      "title": "Senior Instrumentation Engineer di McDermott International, Ltd — Batam",
+      "company": "LinkedIn",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 85,
+      "salary_range": "Competitive",
+      "tags": [],
+      "summary": "Senior Instrumentation Engineer di McDermott International, Ltd — Batam LinkedIn",
+      "description": "Senior Instrumentation Engineer di McDermott International, Ltd — Batam LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with the Senior Instrumentation Engineer di McDermott International, Ltd — Batam role at LinkedIn supporting safe field operations and technical execution.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Senior Instrumentation Engineer di McDermott International, Ltd — Batam position (Worldwide | Full-Time). My hands-on field background aligns well with the operational demands of this role.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQbEx4cThGSFJ3TnNPWE1xOFVZanpmaFdsRFN4RzA3V1l0WEdQT2k3bzh4U0dmLVdRdEVObVFianJGSTVscTA2ZkYzQVlySWRMcklOYk9RRVF4cThXejBPM1JBVTdRa2ZLa3QxNGk4ejh1NGFERkdqWGNjVEg1c1dRZndWQUdVZnpFVWNvWktOQ18xcTRVZENldjlGelNLQk0xRldDSlNjcmIybW8?oc=5",
+      "published_at": "Thu, 06 Jan 2022 15:08:36 GMT"
+    },
     {
       "id": "live_cb69fd117ca7",
       "title": "Brazil - RJ Tech Center - R&D Mechanical Engineer (Wireline & Perforating)",
@@ -11,7 +920,7 @@
       "region": "Worldwide",
       "rotation": "Full-Time",
       "source": "OilGasJobsRSS",
-      "match_score": 89,
+      "match_score": 74,
       "salary_range": "Competitive",
       "tags": [
         "Wireline",
@@ -37,7 +946,7 @@
       "region": "Worldwide",
       "rotation": "Full-Time",
       "source": "OilGasJobsRSS",
-      "match_score": 89,
+      "match_score": 74,
       "salary_range": "Competitive",
       "tags": [
         "Wireline",
@@ -63,7 +972,7 @@
       "region": "Worldwide",
       "rotation": "Full-Time",
       "source": "OilGasJobsRSS",
-      "match_score": 89,
+      "match_score": 74,
       "salary_range": "Competitive",
       "tags": [
         "Wireline",
@@ -82,54 +991,30 @@
       "published_at": "Mon, 30 Nov 2026 08:00:00 GMT"
     },
     {
-      "id": "live_4bf902bbb641",
-      "title": "تقوم شركة ‏Weatherford‏ بالتوظيف لوظيفة ‏Repair & Maintenance Manager - Oil Field Services‏ في ‏قطر",
-      "company": "LinkedIn ‏قطر",
+      "id": "live_bcdcb8560050",
+      "title": "HSE Engineer - Offshore (ADNOC Approved) - Immediate Joiners‏ في ‏SGS‏ — ‏الإمارات العربية المتحدة",
+      "company": "LinkedIn",
       "location": "Worldwide",
       "region": "Worldwide",
-      "rotation": "Full-Time",
+      "rotation": "Offshore Shift",
       "source": "LinkedInJobsRSS",
-      "match_score": 86,
+      "match_score": 74,
       "salary_range": "Competitive",
       "tags": [
-        "Maintenance"
+        "Offshore",
+        "HSE"
       ],
-      "summary": "تقوم شركة ‏Weatherford‏ بالتوظيف لوظيفة ‏Repair & Maintenance Manager - Oil Field Services‏ في ‏قطر LinkedIn ‏قطر",
-      "description": "تقوم شركة ‏Weatherford‏ بالتوظيف لوظيفة ‏Repair & Maintenance Manager - Oil Field Services‏ في ‏قطر LinkedIn ‏قطر",
+      "summary": "HSE Engineer - Offshore (ADNOC Approved) - Immediate Joiners‏ في ‏SGS‏ — ‏الإمارات العربية المتحدة LinkedIn",
+      "description": "HSE Engineer - Offshore (ADNOC Approved) - Immediate Joiners‏ في ‏SGS‏ — ‏الإمارات العربية المتحدة LinkedIn",
       "tailored_bullets": [
-        "Direct experience aligned with the تقوم شركة ‏Weatherford‏ بالتوظيف لوظيفة ‏Repair & Maintenance Manager - Oil Field Services‏ في ‏قطر role at LinkedIn ‏قطر covering Maintenance.",
+        "Direct experience aligned with the HSE Engineer - Offshore (ADNOC Approved) - Immediate Joiners‏ في ‏SGS‏ — ‏الإمارات العربية المتحدة role at LinkedIn covering Offshore, HSE.",
         "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
         "Strong collaboration with multinational operations, engineering, and maintenance crews."
       ],
-      "cover_letter": "Dear Hiring Team at LinkedIn ‏قطر,\n\nI am applying for the تقوم شركة ‏Weatherford‏ بالتوظيف لوظيفة ‏Repair & Maintenance Manager - Oil Field Services‏ في ‏قطر position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Maintenance.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn ‏قطر. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPN25PcWx0UXFIaEdxSU9kUWhVWWpDajBOUWVOQmlBdU9mVC01aTU3S0xRemR3M1J3Ymh6eXB2aUJ6elE4M3h6eVZPNTJXZFVHVjZNeTdVcDgtMXZsc3M4U3ZXOUp0a3dzVkVaSlh3a1lCdWlIUGp2Nm9VVVpYVHlHWG5wUEFPNWItQnV3OHFvcWFCdklQSHpOck0yakRkVmdRSnpZdEZJeWM?oc=5",
-      "published_at": "Mon, 05 Jan 2026 09:04:37 GMT"
-    },
-    {
-      "id": "live_f6dfffb183e3",
-      "title": "Rig Mechanic - Libya Operations‏ في ‏Nabors Industries",
-      "company": "LinkedIn ‏ليبيا",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "LinkedInJobsRSS",
-      "match_score": 86,
-      "salary_range": "Competitive",
-      "tags": [
-        "Mechanical"
-      ],
-      "summary": "Rig Mechanic - Libya Operations‏ في ‏Nabors Industries LinkedIn ‏ليبيا",
-      "description": "Rig Mechanic - Libya Operations‏ في ‏Nabors Industries LinkedIn ‏ليبيا",
-      "tailored_bullets": [
-        "Direct experience aligned with the Rig Mechanic - Libya Operations‏ في ‏Nabors Industries role at LinkedIn ‏ليبيا covering Mechanical.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at LinkedIn ‏ليبيا,\n\nI am applying for the Rig Mechanic - Libya Operations‏ في ‏Nabors Industries position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Mechanical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn ‏ليبيا. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQ0tCVHBVLV91d2xlN3VEbExtNkJxbk9ZYV81am52cl9xczBaQnZqRHA5VUJYcUlwcFlDQ0NpckNxM3JObi1ZYUZXeVIyVC1jb3BBQmVERjBPZERTUzNMM0FZM1htRndtRkVHTlhCREdEdnliS0NDUkpuVjE5aGFtOGdYTzRUMktvVjZ3Q3VKNE04M3JoWGFRR3VEdw?oc=5",
-      "published_at": "Mon, 16 Dec 2024 11:08:40 GMT"
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the HSE Engineer - Offshore (ADNOC Approved) - Immediate Joiners‏ في ‏SGS‏ — ‏الإمارات العربية المتحدة position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore, HSE.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxORTdxTHYzTE05bFRmaHZWM3JaQmczUGdid1g1bDd6QXRkX2JYMWdsQVBZRVNQaktsWG0yb2JZLVFzMDFSSE05ME9SVW03Rmx3RHJXTTB3NW9YOVZzYU5oT0VNWDJuVmVyTk03eUlldGpDNHNSdFQ3TXdNQ1RLZEZNVnh4NWE4bGRHZnlQWjNHS1RxU2VPZ2E2S0JtYlBQcEhRUTdUZldlLUNSQQ?oc=5",
+      "published_at": "Fri, 11 Dec 2026 06:24:52 GMT"
     },
     {
       "id": "live_8e058307400c",
@@ -139,7 +1024,7 @@
       "region": "Worldwide",
       "rotation": "Rotational",
       "source": "LinkedInJobsRSS",
-      "match_score": 84,
+      "match_score": 71,
       "salary_range": "Competitive",
       "tags": [
         "Offshore",
@@ -159,6 +1044,33 @@
       "published_at": "Fri, 30 Oct 2026 12:29:26 GMT"
     },
     {
+      "id": "live_93ad157576e0",
+      "title": "Electrical Maintenance Engineer (Offshore Operations Support) στο Asso.subsea — Elevsís",
+      "company": "LinkedIn",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "LinkedInJobsRSS",
+      "match_score": 71,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore",
+        "Electrical",
+        "Maintenance"
+      ],
+      "summary": "Electrical Maintenance Engineer (Offshore Operations Support) στο Asso.subsea — Elevsís LinkedIn",
+      "description": "Electrical Maintenance Engineer (Offshore Operations Support) στο Asso.subsea — Elevsís LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with the Electrical Maintenance Engineer (Offshore Operations Support) στο Asso.subsea — Elevsís role at LinkedIn covering Offshore, Electrical, Maintenance.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Electrical Maintenance Engineer (Offshore Operations Support) στο Asso.subsea — Elevsís position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore, Electrical, Maintenance.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPUFJ1cG1mY1dfU2hwSGxzRXE3RDRyQW5OR0x5YkRZWmc2ZjZiOFhHUDlVZ3JBX055cVFWMnFwd0xyb0U0RXhSVkxVaXh4a0JtZE12UUtRUlRURFJaZFlZWk9aMGtYZTdjMm5UMkY1N3lla2QwRm91d054T3NZSFk5SklDb3U0UkNXZENoeTZHdnZQT2loYWF4ZEhaekdyMVVScUN5Ni1hTzNNTzRFRmgxRkxwSUVRVjZqQWJj?oc=5",
+      "published_at": "Tue, 18 Aug 2026 09:35:28 GMT"
+    },
+    {
       "id": "live_963f9fbc90b1",
       "title": "Sr HSE Representative (Workover Rig Operations) at Magnolia Oil & Gas — Giddings, TX | LinkedIn Jobs",
       "company": "LinkedIn",
@@ -166,7 +1078,7 @@
       "region": "Worldwide",
       "rotation": "Full-Time",
       "source": "LinkedInJobsRSS",
-      "match_score": 84,
+      "match_score": 71,
       "salary_range": "Competitive",
       "tags": [
         "HSE",
@@ -193,7 +1105,7 @@
       "region": "Worldwide",
       "rotation": "Full-Time",
       "source": "LinkedInJobsRSS",
-      "match_score": 84,
+      "match_score": 71,
       "salary_range": "Competitive",
       "tags": [
         "Offshore",
@@ -213,32 +1125,6 @@
       "published_at": "Wed, 15 Nov 2023 18:48:35 GMT"
     },
     {
-      "id": "live_f67721ddb8bf",
-      "title": "HSE, Drilling Jobs in Paramaribo",
-      "company": "Rigzone",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 81,
-      "salary_range": "Competitive",
-      "tags": [
-        "HSE",
-        "Drilling"
-      ],
-      "summary": "HSE, Drilling Jobs in Paramaribo Rigzone",
-      "description": "HSE, Drilling Jobs in Paramaribo Rigzone",
-      "tailored_bullets": [
-        "Direct experience aligned with the HSE, Drilling Jobs in Paramaribo role at Rigzone covering HSE, Drilling.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the HSE, Drilling Jobs in Paramaribo position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in HSE, Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5JWDVwZzJuMnpqa3BvN0VCbDRHcEM5YjBwWVNVeG1vT09Ya3RudjNJNllQM2tNaklsYnRLRlNobVVqZHhBYW1hdXZpOXozNVpiV2VXR01Uc21sOVV6b2N2aGhYWEtQYWNPZDUxUEtVaWE1TS1oUkhKMUc3MVc4UQ?oc=5",
-      "published_at": "Fri, 27 Nov 2026 08:00:00 GMT"
-    },
-    {
       "id": "live_1efe751862f4",
       "title": "Offshore Rig Mechanic (Contract/Rotational)",
       "company": "Rigzone",
@@ -246,7 +1132,7 @@
       "region": "Worldwide",
       "rotation": "Rotational",
       "source": "OilGasJobsRSS",
-      "match_score": 81,
+      "match_score": 69,
       "salary_range": "Competitive",
       "tags": [
         "Offshore",
@@ -272,7 +1158,7 @@
       "region": "Worldwide",
       "rotation": "Full-Time",
       "source": "OilGasJobsRSS",
-      "match_score": 81,
+      "match_score": 69,
       "salary_range": "Competitive",
       "tags": [
         "Wireline",
@@ -291,110 +1177,6 @@
       "published_at": "Tue, 29 Sep 2026 17:28:12 GMT"
     },
     {
-      "id": "live_60270222bef7",
-      "title": "I&E Technician – Electrical & Instrumentation (Oil & Gas)",
-      "company": "LinkedIn",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "LinkedInJobsRSS",
-      "match_score": 81,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical",
-        "Oil & Gas"
-      ],
-      "summary": "I&E Technician – Electrical & Instrumentation (Oil & Gas) LinkedIn",
-      "description": "I&E Technician – Electrical & Instrumentation (Oil & Gas) LinkedIn",
-      "tailored_bullets": [
-        "Direct experience aligned with the I&E Technician – Electrical & Instrumentation (Oil & Gas) role at LinkedIn covering Electrical, Oil & Gas.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the I&E Technician – Electrical & Instrumentation (Oil & Gas) position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Electrical, Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPN3dNdnRfTjh3VnIzWXZDOGtrelZZbmVOSElHZXpzTENpZGFyU3lycFJxS3BqSUtkeWc2dWFyLWZzNXBqYmk2NEljSXNJVE40eEFScGJUdVZrV19BOGN3eHlYX1lYcFJvLS0zX3phZEtPVVlVUWVUTHduSWVnN2ZJUTNLWFFXM2RZQUNVS2FSZ3dLckdDN2xmTDRvOGJfOTFaaUE0dVBMQlo2YnZNYU5BbEJuUzJhdGE5UHFR?oc=5",
-      "published_at": "Thu, 10 Dec 2026 19:24:19 GMT"
-    },
-    {
-      "id": "live_db0dd62a4c6f",
-      "title": "Electrical Supervisor | Italian Speaker | Oil & Gas",
-      "company": "LinkedIn ‏ليبيا",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "LinkedInJobsRSS",
-      "match_score": 81,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical",
-        "Oil & Gas"
-      ],
-      "summary": "Electrical Supervisor | Italian Speaker | Oil & Gas LinkedIn ‏ليبيا",
-      "description": "Electrical Supervisor | Italian Speaker | Oil & Gas LinkedIn ‏ليبيا",
-      "tailored_bullets": [
-        "Direct experience aligned with the Electrical Supervisor | Italian Speaker | Oil & Gas role at LinkedIn ‏ليبيا covering Electrical, Oil & Gas.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at LinkedIn ‏ليبيا,\n\nI am applying for the Electrical Supervisor | Italian Speaker | Oil & Gas position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Electrical, Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn ‏ليبيا. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOTlZReE5VTkk2TEZ4dGZHc2tOV0hZT1phb2NLakZkUWJpNkVlaHlMaC1RcHl1LUFGV19UZ1VFZDhOc1ZnZDJSMWwtX0hsZmE1RHdoM3k0dFIyX2ZZUU5PalRncF9saWxhdVloZXN3XzZjOHFRa3c4OXNEcTdXR3NhVzhUWmhKWV9GcDI5SGNWM1pjS0pReEZJdE85bUdSSWREVnozanI2MWhPRzg?oc=5",
-      "published_at": "Fri, 11 Dec 2026 14:28:39 GMT"
-    },
-    {
-      "id": "live_c8fec84a12dc",
-      "title": "Electrical Supervisor with Oil & Gas/RLIC Experience",
-      "company": "LinkedIn ‏قطر",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "LinkedInJobsRSS",
-      "match_score": 81,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical",
-        "Oil & Gas"
-      ],
-      "summary": "Electrical Supervisor with Oil & Gas/RLIC Experience LinkedIn ‏قطر",
-      "description": "Electrical Supervisor with Oil & Gas/RLIC Experience LinkedIn ‏قطر",
-      "tailored_bullets": [
-        "Direct experience aligned with the Electrical Supervisor with Oil & Gas/RLIC Experience role at LinkedIn ‏قطر covering Electrical, Oil & Gas.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at LinkedIn ‏قطر,\n\nI am applying for the Electrical Supervisor with Oil & Gas/RLIC Experience position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Electrical, Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn ‏قطر. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPU3hwVDRZOFZEa2tUQ0l4Zm5TeW90QTFMTUFnb25PbXhpNE9jbFFRSXdqRHVwWGp3ZXVpVVhPQUhORW1XVDFGY2FrZGU5VkgxMzhJbWQtdHdaM244TkQ3dWFhcXZ3UHkyZEcyS0xXdXlrNWtQeU1RLWpsbkczZHRzNG40Y0pVbXpHdl9fcEdpNlhRX3oxUTQ1NThxcmZMVDhzLVhGa1lNZE1UZw?oc=5",
-      "published_at": "Sun, 23 Aug 2026 13:31:52 GMT"
-    },
-    {
-      "id": "live_bca4363823d8",
-      "title": "Offshore Electrician Jobs in Canada (3,000+ Open Roles)",
-      "company": "LinkedIn",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Offshore Shift",
-      "source": "LinkedInJobsRSS",
-      "match_score": 81,
-      "salary_range": "Competitive",
-      "tags": [
-        "Offshore",
-        "Electrical"
-      ],
-      "summary": "Offshore Electrician Jobs in Canada (3,000+ Open Roles) LinkedIn",
-      "description": "Offshore Electrician Jobs in Canada (3,000+ Open Roles) LinkedIn",
-      "tailored_bullets": [
-        "Direct experience aligned with the Offshore Electrician Jobs in Canada (3,000+ Open Roles) role at LinkedIn covering Offshore, Electrical.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Offshore Electrician Jobs in Canada (3,000+ Open Roles) position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore, Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBoaHpUUTdDNXl0UlZaalE3azczUERvblJJYTRxYkFDTnRzTWlLM2tMLTE5Rkgxc1BPMWwwWnZvV2pfS2RmQlVqQks0RTR2YVR2V2xxekx3em9lTENPajhVYzBOeXE?oc=5",
-      "published_at": "Wed, 25 Nov 2015 03:17:44 GMT"
-    },
-    {
       "id": "live_ef2d0c87f863",
       "title": "963 Senior Engineer (electrical) (oil & Gas) Jobs in Singapore",
       "company": "LinkedIn Singapore",
@@ -402,7 +1184,7 @@
       "region": "Worldwide",
       "rotation": "Full-Time",
       "source": "LinkedInJobsRSS",
-      "match_score": 81,
+      "match_score": 69,
       "salary_range": "Competitive",
       "tags": [
         "Electrical",
@@ -421,134 +1203,56 @@
       "published_at": "Tue, 21 Jul 2026 14:08:33 GMT"
     },
     {
-      "id": "live_4f1a7287dc44",
-      "title": "235 Offshore Electrical Technician jobs in New Zealand",
-      "company": "LinkedIn New Zealand",
+      "id": "live_dfe9e2fb22e4",
+      "title": "Electrical- Offshore at Bilfinger North America — Broussard, LA | LinkedIn Jobs",
+      "company": "LinkedIn",
       "location": "Worldwide",
       "region": "Worldwide",
       "rotation": "Offshore Shift",
       "source": "LinkedInJobsRSS",
-      "match_score": 81,
+      "match_score": 69,
       "salary_range": "Competitive",
       "tags": [
         "Offshore",
         "Electrical"
       ],
-      "summary": "235 Offshore Electrical Technician jobs in New Zealand LinkedIn New Zealand",
-      "description": "235 Offshore Electrical Technician jobs in New Zealand LinkedIn New Zealand",
+      "summary": "Electrical- Offshore at Bilfinger North America — Broussard, LA | LinkedIn Jobs LinkedIn",
+      "description": "Electrical- Offshore at Bilfinger North America — Broussard, LA | LinkedIn Jobs LinkedIn",
       "tailored_bullets": [
-        "Direct experience aligned with the 235 Offshore Electrical Technician jobs in New Zealand role at LinkedIn New Zealand covering Offshore, Electrical.",
+        "Direct experience aligned with the Electrical- Offshore at Bilfinger North America — Broussard, LA | LinkedIn Jobs role at LinkedIn covering Offshore, Electrical.",
         "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
         "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
         "Strong collaboration with multinational operations, engineering, and maintenance crews."
       ],
-      "cover_letter": "Dear Hiring Team at LinkedIn New Zealand,\n\nI am applying for the 235 Offshore Electrical Technician jobs in New Zealand position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore, Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn New Zealand. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5wU0ZFeGlLMFhHLVhiczZSMkZRalJfSTlfYk5vcmJZdEtRMGRZQ1dxWlRlMGdQbXN0OE9CbzBHb1VBZkxWb0pxQkszdVNwRGhyTUpPQTlmLXFLNzNRUXB6RDdQQUpSWGVIVE9HQ2lhUXBGUQ?oc=5",
-      "published_at": "Sat, 23 Mar 2019 11:56:56 GMT"
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Electrical- Offshore at Bilfinger North America — Broussard, LA | LinkedIn Jobs position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore, Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOHlsaUYxUkI5ektzRlVnX25VUXd0OWpMWnVPa1MwUXJGQ0FncGk4ci1lR3RJTVFXaS1LZ3BRaEkyejBZR1VWOHhtTWU4NTJLT2ViQm5XNFAwNUU5ZU5SaUZXazJwZThzeWl1ODZUNWZZN2wyMlR1ZExLbjFoVUVQanlPdDd5MVg5eDRMRnJhT2J6TjY0aVhB?oc=5",
+      "published_at": "Wed, 09 Dec 2026 08:00:00 GMT"
     },
     {
-      "id": "live_aa657d31fa8a",
-      "title": "Gas Turbine Maintenance Jobs in Canada (2,000+ Open Roles)",
-      "company": "LinkedIn",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "LinkedInJobsRSS",
-      "match_score": 81,
-      "salary_range": "Competitive",
-      "tags": [
-        "Mechanical",
-        "Maintenance"
-      ],
-      "summary": "Gas Turbine Maintenance Jobs in Canada (2,000+ Open Roles) LinkedIn",
-      "description": "Gas Turbine Maintenance Jobs in Canada (2,000+ Open Roles) LinkedIn",
-      "tailored_bullets": [
-        "Direct experience aligned with the Gas Turbine Maintenance Jobs in Canada (2,000+ Open Roles) role at LinkedIn covering Mechanical, Maintenance.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Gas Turbine Maintenance Jobs in Canada (2,000+ Open Roles) position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Mechanical, Maintenance.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAzdTU4RUlfRlVsRkpDV0I3bnFYLXA3ZW9HNGI3cTdFN3BubW42VkpEUGFKb2pzQXVpMGdHV1RjNnBBZVQtVlk2d0tXUEl0TWw0b1FiWk9yMUdSS0JsbllqZWUyM2xYTDdi?oc=5",
-      "published_at": "Sun, 06 Jan 2019 06:26:20 GMT"
-    },
-    {
-      "id": "live_ab35d2bdf874",
-      "title": "Offshore Wind Turbine Technician Jobs in Greater Edinburgh Area (23 Open Roles)",
+      "id": "live_8a03be178f18",
+      "title": "Electrical Offshore Jobs in Utica-Rome Area (57 Open Roles)",
       "company": "LinkedIn",
       "location": "Worldwide",
       "region": "Worldwide",
       "rotation": "Offshore Shift",
       "source": "LinkedInJobsRSS",
-      "match_score": 81,
+      "match_score": 69,
       "salary_range": "Competitive",
       "tags": [
         "Offshore",
-        "Mechanical"
+        "Electrical"
       ],
-      "summary": "Offshore Wind Turbine Technician Jobs in Greater Edinburgh Area (23 Open Roles) LinkedIn",
-      "description": "Offshore Wind Turbine Technician Jobs in Greater Edinburgh Area (23 Open Roles) LinkedIn",
+      "summary": "Electrical Offshore Jobs in Utica-Rome Area (57 Open Roles) LinkedIn",
+      "description": "Electrical Offshore Jobs in Utica-Rome Area (57 Open Roles) LinkedIn",
       "tailored_bullets": [
-        "Direct experience aligned with the Offshore Wind Turbine Technician Jobs in Greater Edinburgh Area (23 Open Roles) role at LinkedIn covering Offshore, Mechanical.",
+        "Direct experience aligned with the Electrical Offshore Jobs in Utica-Rome Area (57 Open Roles) role at LinkedIn covering Offshore, Electrical.",
         "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
         "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
         "Strong collaboration with multinational operations, engineering, and maintenance crews."
       ],
-      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Offshore Wind Turbine Technician Jobs in Greater Edinburgh Area (23 Open Roles) position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore, Mechanical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPQnVfaWY2WG5pTXR4T29pRzd1bFVBeXdlZExYUXRfeGgxa0pWZVVJTDEwaUFycllLS3ZaeTV0QUpJeEsyaDRpTmRTWDc1U2Z4ekZLTV9wSlExRU5JRTk3TU1kUGxobHZiaGhLYzBMamZMajlKMmpHb0lkZlFQRFBjNlVPTWJjMVZ2WEF3dHk2LVQ0LXc?oc=5",
-      "published_at": "Mon, 15 Jun 2020 00:10:52 GMT"
-    },
-    {
-      "id": "live_e756ecb3be1b",
-      "title": "Mechanical Field Service Technician- Reciprocating Gas Engine/Compressor‏ في ‏CONTANGO OIL & GAS SERVICES",
-      "company": "LinkedIn ‏ليبيا",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "LinkedInJobsRSS",
-      "match_score": 81,
-      "salary_range": "Competitive",
-      "tags": [
-        "Mechanical",
-        "Oil & Gas"
-      ],
-      "summary": "Mechanical Field Service Technician- Reciprocating Gas Engine/Compressor‏ في ‏CONTANGO OIL & GAS SERVICES LinkedIn ‏ليبيا",
-      "description": "Mechanical Field Service Technician- Reciprocating Gas Engine/Compressor‏ في ‏CONTANGO OIL & GAS SERVICES LinkedIn ‏ليبيا",
-      "tailored_bullets": [
-        "Direct experience aligned with the Mechanical Field Service Technician- Reciprocating Gas Engine/Compressor‏ في ‏CONTANGO OIL & GAS SERVICES role at LinkedIn ‏ليبيا covering Mechanical, Oil & Gas.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at LinkedIn ‏ليبيا,\n\nI am applying for the Mechanical Field Service Technician- Reciprocating Gas Engine/Compressor‏ في ‏CONTANGO OIL & GAS SERVICES position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Mechanical, Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn ‏ليبيا. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPS0VzYjZxNEhkSVQ3TzczNjlLQ2tta1BFb3hDbFZ1eDlEY1VqV0NnS0Z3LXpNTVY1TE1yWTN4eV9FZkxCV29JYVIzX3BEOVgwa3ByaWxjZUZfYndMNnVDeGxxN0hoeWZQUEdVWllJOWpWVjNSS2J2Y29LQ0tvMmhVNnNoSm1TdmM1WnpNNkhtTGlNYklEZDFhOFF6VFNwaklfNk9KQmtPUGpqNDZRclU0VHE1Qk1GNmNEVGxxVnJqblZISnZnOVhZWlU5N2xkcVl4UE9DUVRJanRqX2h3Q3c?oc=5",
-      "published_at": "Tue, 17 Sep 2024 13:56:49 GMT"
-    },
-    {
-      "id": "live_cfc7051e067c",
-      "title": "Offshore Wind Turbine Technician Jobs in Delhi Cantonment (95 Open Roles)",
-      "company": "LinkedIn India",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Offshore Shift",
-      "source": "LinkedInJobsRSS",
-      "match_score": 81,
-      "salary_range": "Competitive",
-      "tags": [
-        "Offshore",
-        "Mechanical"
-      ],
-      "summary": "Offshore Wind Turbine Technician Jobs in Delhi Cantonment (95 Open Roles) LinkedIn India",
-      "description": "Offshore Wind Turbine Technician Jobs in Delhi Cantonment (95 Open Roles) LinkedIn India",
-      "tailored_bullets": [
-        "Direct experience aligned with the Offshore Wind Turbine Technician Jobs in Delhi Cantonment (95 Open Roles) role at LinkedIn India covering Offshore, Mechanical.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at LinkedIn India,\n\nI am applying for the Offshore Wind Turbine Technician Jobs in Delhi Cantonment (95 Open Roles) position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore, Mechanical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn India. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZ013TnU5a19yVFA2VVM0YmtUWU5fdGJxWFFnSW0tbzdkSTJDRUtEd1l6bW53TER2ZzNHM1NkUGY5eVRFNWN0aWJTWUdiaWFYcGlNMlZGRXJGVVE2RXlTME1wSUtOQlg4TVlMZmZKSXFIdFRIUW4tSE5pWlB1Z2NBS0xvd0pQYUduNHVj?oc=5",
-      "published_at": "Sat, 06 Jul 2024 11:46:01 GMT"
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Electrical Offshore Jobs in Utica-Rome Area (57 Open Roles) position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore, Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBFcWdkUmtEcmF4X1NMSG1XMS0wdm5HR3M2R1BHNDVHSW1fdVFnSTlLYnlvLVczVEZPaUlVUDZoank1MG5VM3ZOdlZyNUhEbjIzRkNWRENremx4YXhpRFh3WnpzTDJNVHl5Zk5tY1lJbkVUSGxwbWNKdlRn?oc=5",
+      "published_at": "Mon, 21 Dec 2026 04:48:55 GMT"
     },
     {
       "id": "live_8b65b73c16fb",
@@ -558,7 +1262,7 @@
       "region": "Worldwide",
       "rotation": "Offshore Shift",
       "source": "LinkedInJobsRSS",
-      "match_score": 81,
+      "match_score": 69,
       "salary_range": "Competitive",
       "tags": [
         "Offshore",
@@ -584,7 +1288,7 @@
       "region": "Worldwide",
       "rotation": "Offshore Shift",
       "source": "LinkedInJobsRSS",
-      "match_score": 81,
+      "match_score": 69,
       "salary_range": "Competitive",
       "tags": [
         "Offshore",
@@ -603,32 +1307,6 @@
       "published_at": "Thu, 20 Aug 2026 19:54:12 GMT"
     },
     {
-      "id": "live_b0fd763d2f41",
-      "title": "Marine and HSE Superintendent at Venture Global LNG — London Area, United Kingdom | LinkedIn Jobs",
-      "company": "LinkedIn",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "LinkedInJobsRSS",
-      "match_score": 81,
-      "salary_range": "Competitive",
-      "tags": [
-        "HSE",
-        "Oil & Gas"
-      ],
-      "summary": "Marine and HSE Superintendent at Venture Global LNG — London Area, United Kingdom | LinkedIn Jobs LinkedIn",
-      "description": "Marine and HSE Superintendent at Venture Global LNG — London Area, United Kingdom | LinkedIn Jobs LinkedIn",
-      "tailored_bullets": [
-        "Direct experience aligned with the Marine and HSE Superintendent at Venture Global LNG — London Area, United Kingdom | LinkedIn Jobs role at LinkedIn covering HSE, Oil & Gas.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Marine and HSE Superintendent at Venture Global LNG — London Area, United Kingdom | LinkedIn Jobs position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in HSE, Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPNGJBX2plVTJKZkhfMDNqVWx6NXBMdXd2NVJ3ZV94cU1LRGZoWk9ZTUd2N19iMnljWWE3UENRNC1ER1g3SkdWN0hvSlNmZTBOMmVjZDlkdDM4eUhyUFp2NXRLU05HaGlZYWRYaVN3YXc2Z3B0YzNTMmdDSXFHc0RoNzkydEFKOWtmRWZaQXdWd09POTF1aHBpbFh0WEs?oc=5",
-      "published_at": "Thu, 09 Jul 2026 01:53:37 GMT"
-    },
-    {
       "id": "live_c83eaeeb5f02",
       "title": "Kintec Global Recruitment hiring HSE Offshore Representative in Centrum, Paramaribo, Suriname",
       "company": "LinkedIn Suriname",
@@ -636,7 +1314,7 @@
       "region": "Worldwide",
       "rotation": "Offshore Shift",
       "source": "LinkedInJobsRSS",
-      "match_score": 81,
+      "match_score": 69,
       "salary_range": "Competitive",
       "tags": [
         "Offshore",
@@ -655,29 +1333,56 @@
       "published_at": "Thu, 08 Oct 2026 07:00:00 GMT"
     },
     {
-      "id": "live_9cf63b72f50e",
-      "title": "Offshore Service Technician- CFXD",
-      "company": "Rigzone",
+      "id": "live_b0fd763d2f41",
+      "title": "Marine and HSE Superintendent at Venture Global LNG — London Area, United Kingdom | LinkedIn Jobs",
+      "company": "LinkedIn",
       "location": "Worldwide",
       "region": "Worldwide",
-      "rotation": "Offshore Shift",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
+      "rotation": "Full-Time",
+      "source": "LinkedInJobsRSS",
+      "match_score": 69,
       "salary_range": "Competitive",
       "tags": [
-        "Offshore"
+        "HSE",
+        "Oil & Gas"
       ],
-      "summary": "Offshore Service Technician- CFXD Rigzone",
-      "description": "Offshore Service Technician- CFXD Rigzone",
+      "summary": "Marine and HSE Superintendent at Venture Global LNG — London Area, United Kingdom | LinkedIn Jobs LinkedIn",
+      "description": "Marine and HSE Superintendent at Venture Global LNG — London Area, United Kingdom | LinkedIn Jobs LinkedIn",
       "tailored_bullets": [
-        "Direct experience aligned with the Offshore Service Technician- CFXD role at Rigzone covering Offshore.",
+        "Direct experience aligned with the Marine and HSE Superintendent at Venture Global LNG — London Area, United Kingdom | LinkedIn Jobs role at LinkedIn covering HSE, Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Marine and HSE Superintendent at Venture Global LNG — London Area, United Kingdom | LinkedIn Jobs position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in HSE, Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPNGJBX2plVTJKZkhfMDNqVWx6NXBMdXd2NVJ3ZV94cU1LRGZoWk9ZTUd2N19iMnljWWE3UENRNC1ER1g3SkdWN0hvSlNmZTBOMmVjZDlkdDM4eUhyUFp2NXRLU05HaGlZYWRYaVN3YXc2Z3B0YzNTMmdDSXFHc0RoNzkydEFKOWtmRWZaQXdWd09POTF1aHBpbFh0WEs?oc=5",
+      "published_at": "Thu, 09 Jul 2026 01:53:37 GMT"
+    },
+    {
+      "id": "live_4cfeba30af88",
+      "title": "ADNOC offshore field awards $47 million cable supply contract",
+      "company": "Oil & Gas Middle East",
+      "location": "Algeria / MENA",
+      "region": "Algeria",
+      "rotation": "Offshore Shift",
+      "source": "OilGasJobsRSS",
+      "match_score": 69,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore",
+        "Oil & Gas"
+      ],
+      "summary": "ADNOC offshore field awards $47 million cable supply contract Oil & Gas Middle East",
+      "description": "ADNOC offshore field awards $47 million cable supply contract Oil & Gas Middle East",
+      "tailored_bullets": [
+        "Direct experience aligned with the ADNOC offshore field awards $47 million cable supply contract role at Oil & Gas Middle East covering Offshore, Oil & Gas.",
         "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
         "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
         "Strong collaboration with multinational operations, engineering, and maintenance crews."
       ],
-      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Offshore Service Technician- CFXD position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOSkNpVkM2VG1IeWVlTlFGek5oWHBvZk9mZnRyenpyUl9Db0NpOGw0LVQ0aU00b1RnT2VkbVItQ0VHbTlQYkJpRnFhYXN5NXRiTUk2NnladWJWanhxbzVVUHV1cFEzRmJnYnNlR0RWaF8tYVprZlE2TWk5VVFidExvc1pwRXM2VFRCeDkw?oc=5",
-      "published_at": "Wed, 09 Dec 2026 08:00:00 GMT"
+      "cover_letter": "Dear Hiring Team at Oil & Gas Middle East,\n\nI am applying for the ADNOC offshore field awards $47 million cable supply contract position (Algeria / MENA | Offshore Shift). My hands-on experience aligns with your requirements in Offshore, Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Oil & Gas Middle East. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTjNhdXFtSHFaYXRTaDJmTUZsbGhTbHJGV1paOS0tT3dTdUxSNlJFM05zUS16Q2tCWFhWeTAyTE9BU3Bqb3dpMGlXYkVCU19IWHpyTmlraEhkQjNlTEdWajVLbFRVbVBQQ0t5YVlTUE5qM1ktQ0dfd09RYW54SGN6N0pxbEJrLUR5VEhjNzd4aWZmUDN1SXQ5bXpJUVNwclQySDlZ?oc=5",
+      "published_at": "Tue, 09 Jun 2026 07:00:00 GMT"
     },
     {
       "id": "live_c5c6ffb9f35c",
@@ -687,7 +1392,7 @@
       "region": "Worldwide",
       "rotation": "Full-Time",
       "source": "OilGasJobsRSS",
-      "match_score": 78,
+      "match_score": 67,
       "salary_range": "Competitive",
       "tags": [
         "Mechanical"
@@ -705,56 +1410,6 @@
       "published_at": "Tue, 22 Dec 2026 21:45:02 GMT"
     },
     {
-      "id": "live_c7bdec674638",
-      "title": "Rig Electrician",
-      "company": "Rigzone",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical"
-      ],
-      "summary": "Rig Electrician Rigzone",
-      "description": "Rig Electrician Rigzone",
-      "tailored_bullets": [
-        "Direct experience aligned with the Rig Electrician role at Rigzone covering Electrical.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Rig Electrician position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5SNElkY29lUHZJTTRRZ28zWEhlRFJnRUtidkNVdVZfSEEtSDFqOEplWE90NU50aFJWU1h6S28zYTVjTDVERlVVVVI4WVZyUl9YOGZ3UHRPcHEyMU1McTlCN25YdjhSY3VPMTRxZlN4bWRZMmV1?oc=5",
-      "published_at": "Mon, 10 Aug 2026 07:00:00 GMT"
-    },
-    {
-      "id": "live_4f8b54a97d25",
-      "title": "Search Oil & Gas Jobs with ENI",
-      "company": "Rigzone",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Oil & Gas"
-      ],
-      "summary": "Search Oil & Gas Jobs with ENI Rigzone",
-      "description": "Search Oil & Gas Jobs with ENI Rigzone",
-      "tailored_bullets": [
-        "Direct experience aligned with the Search Oil & Gas Jobs with ENI role at Rigzone covering Oil & Gas.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs with ENI position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5hSlhicE9tbnZPcngxM1o1XzF6ZVhfeHJhdTBLVTdRalpJdUZ6dWVMVUhjM3hIMmNSTFhITjdjdDJUOE1HVTF2U0l3QTZ0ckxPZVNZRXZoZjctR1U?oc=5",
-      "published_at": "Tue, 15 Sep 2026 08:42:28 GMT"
-    },
-    {
       "id": "live_b59b242a17b5",
       "title": "Surface Well Testing Operator - Testing and Subsea",
       "company": "Halliburton",
@@ -762,7 +1417,7 @@
       "region": "Worldwide",
       "rotation": "Full-Time",
       "source": "OilGasJobsRSS",
-      "match_score": 78,
+      "match_score": 67,
       "salary_range": "Competitive",
       "tags": [
         "Offshore"
@@ -787,7 +1442,7 @@
       "region": "Worldwide",
       "rotation": "Full-Time",
       "source": "OilGasJobsRSS",
-      "match_score": 78,
+      "match_score": 67,
       "salary_range": "Competitive",
       "tags": [
         "Wireline"
@@ -812,7 +1467,7 @@
       "region": "Worldwide",
       "rotation": "Full-Time",
       "source": "OilGasJobsRSS",
-      "match_score": 78,
+      "match_score": 67,
       "salary_range": "Competitive",
       "tags": [
         "Drilling"
@@ -837,7 +1492,7 @@
       "region": "Worldwide",
       "rotation": "Full-Time",
       "source": "OilGasJobsRSS",
-      "match_score": 78,
+      "match_score": 67,
       "salary_range": "Competitive",
       "tags": [
         "Drilling"
@@ -862,7 +1517,7 @@
       "region": "Worldwide",
       "rotation": "Full-Time",
       "source": "OilGasJobsRSS",
-      "match_score": 78,
+      "match_score": 67,
       "salary_range": "Competitive",
       "tags": [
         "Drilling"
@@ -878,656 +1533,6 @@
       "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Brazil - RJ - Macaé: Consultor de Perfuração MLWD - Sperry Drilling position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
       "apply_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQcHVOdGRCYkk5WHI3bVg2R3hEWkIxUmU1VmFwckhDNEZNNGJZMFlMUHU4cm9hVkM5WmJ5V0ZhVzdZVDd6TURsWTFjUWZhc0ZGR0Y4dG04WER6Z3VIRzRTZWFqRkFFT2JDaFNBRkNBdVhpSFJFd0ZNaFlwUE83dHhhamZFbEE5dy00RjRZb2FvQXJkYTVhd2h5SUNxUy1WQnV4Q0NBa0UzNk9xUlo4M1FvWHl5ZXN5ckRNamQwZE5xYWVBUFhhSlNqRmE5Skl4YUplLXQ5Yml3?oc=5",
       "published_at": "Thu, 26 Nov 2026 08:00:00 GMT"
-    },
-    {
-      "id": "live_14b46d0dc43f",
-      "title": "Argentina - Neuquen: Field Professional II MWD - Sperry Drilling",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Drilling"
-      ],
-      "summary": "Argentina - Neuquen: Field Professional II MWD - Sperry Drilling Halliburton",
-      "description": "Argentina - Neuquen: Field Professional II MWD - Sperry Drilling Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the Argentina - Neuquen: Field Professional II MWD - Sperry Drilling role at Halliburton covering Drilling.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Argentina - Neuquen: Field Professional II MWD - Sperry Drilling position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTXVyTERwaWx0cWZXT3JoYkxwcXFmQ0JLOWNQTzNtZ0VKTmNmVENTODd6cDE1a21XY3V5eTNyakY3WlhvcHlHNkZ4eFFLNGRSU2hGNmpZd29OZ1d3a3RORjl6M2JETFdwRWlGUG9ObTZWZlZ4SldNQnc4cWRtRmIzejFJaTRnU2RoYU9EdkVBVWNnRkFYLXpHTzdUS0U3dThZbkthbkl0U0NyUUhiNktfRWdZQ3hiUlhidjNB?oc=5",
-      "published_at": "Tue, 01 Dec 2026 08:00:00 GMT"
-    },
-    {
-      "id": "live_cf89d6514ace",
-      "title": "Argentina - Neuquen: Field Professional I DD - Sperry Drilling",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Drilling"
-      ],
-      "summary": "Argentina - Neuquen: Field Professional I DD - Sperry Drilling Halliburton",
-      "description": "Argentina - Neuquen: Field Professional I DD - Sperry Drilling Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the Argentina - Neuquen: Field Professional I DD - Sperry Drilling role at Halliburton covering Drilling.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Argentina - Neuquen: Field Professional I DD - Sperry Drilling position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQMjAxZG03aUtqczd5TDFOQlp0eU9VVHQ5NVBtR05ESzFXVkt1RXpmcXZvSEZwOWhmaU5vV0xIcDZ5NFhJQmhaVURLeDAzWHRWa3ZLazVGdU5EZHg4dzFObERqQVhuWmlZOE9YNjJpQXhETEE0TjRUcTN4Q0szRlo1MlFudzFmaEptY1hjQmR5TGNPQjh2MWtQZjB5Sm16Mks5enFGN2NaMEYyMnJTcDBHb3NCXzVHNHpW?oc=5",
-      "published_at": "Tue, 01 Dec 2026 08:00:00 GMT"
-    },
-    {
-      "id": "live_f1f68a7edd02",
-      "title": "Brazil - RJ - Macaé: Mud Logging Specialist - Sperry Drilling",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Drilling"
-      ],
-      "summary": "Brazil - RJ - Macaé: Mud Logging Specialist - Sperry Drilling Halliburton",
-      "description": "Brazil - RJ - Macaé: Mud Logging Specialist - Sperry Drilling Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the Brazil - RJ - Macaé: Mud Logging Specialist - Sperry Drilling role at Halliburton covering Drilling.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Brazil - RJ - Macaé: Mud Logging Specialist - Sperry Drilling position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOZ0NVaTVSbms3b2M0MDRUWm1BeWdCSnpCN2dWaWs5Wnp1dW5qNUxhaUVBbTRSRHBSSlFoZ3RkQmNSaEFPZVRMdE9QLWs2QjF4cVJYX3NUVFhDOU5zR2F5Wlo0M1dYdGlqWGJoNUlsUTZtdXo0cnF2NEZScmMwWExzUTF6UTk3TkI0YlJ5QndLdzRiRkxtaWszMFRsWjJnTUhLYzBmM2xKSUFfa0NUNXFkZ1g4ZktTZnF0SDA3aFhyWFM?oc=5",
-      "published_at": "Fri, 04 Dec 2026 08:00:00 GMT"
-    },
-    {
-      "id": "live_90b47ce1b57f",
-      "title": "Cunduacán, Tabasco, Mexico - Well Planning, Drilling Engineer- Sperry Drilling Job Details",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Drilling"
-      ],
-      "summary": "Cunduacán, Tabasco, Mexico - Well Planning, Drilling Engineer- Sperry Drilling Job Details Halliburton",
-      "description": "Cunduacán, Tabasco, Mexico - Well Planning, Drilling Engineer- Sperry Drilling Job Details Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the Cunduacán, Tabasco, Mexico - Well Planning, Drilling Engineer- Sperry Drilling Job Details role at Halliburton covering Drilling.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Cunduacán, Tabasco, Mexico - Well Planning, Drilling Engineer- Sperry Drilling Job Details position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPWm4tbXhUQjJTQ2llVGIySnB6ZVNiUzgxdS1odHBJUTYtUjdHRWNPMGpGbklwbWk5LU13RDB1ZUhBR3lLNGQ2RWRIRVlWVkJUTVBpM0JzZjFMQUtsNEdGUENCaXBFWVpneWNGUHBBZGctZ3h4NGN6WE55Q3U4OHBpSTlNcmFBT25CUEliT2FRVkVPZld4emhPZS1paXhYSW1GeGhNcWNjREI2RVFneGhEUTVhUXpVRmJnUlhCM3NMNi13cXVFQ01RakZIc1EtSWF6YXphdml4WXo5SXpJc3BmTzcwaFAwbTZqVXVYNg?oc=5",
-      "published_at": "Wed, 02 Dec 2026 08:00:00 GMT"
-    },
-    {
-      "id": "live_b7717c0f84b6",
-      "title": "Brazil - RJ - Macaé: Técnico de Manutenção Júnior - Sperry Drilling",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Drilling"
-      ],
-      "summary": "Brazil - RJ - Macaé: Técnico de Manutenção Júnior - Sperry Drilling Halliburton",
-      "description": "Brazil - RJ - Macaé: Técnico de Manutenção Júnior - Sperry Drilling Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the Brazil - RJ - Macaé: Técnico de Manutenção Júnior - Sperry Drilling role at Halliburton covering Drilling.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Brazil - RJ - Macaé: Técnico de Manutenção Júnior - Sperry Drilling position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPc1hnRGRvbFFid2t5OHU1SnpGSXFRejZPQVJYUjJ4ZnBHcUZJREE1dHk3bTBMZDZJekpJYXZWUTQxYVEtZldYRHJ3ZlE2RnFhaG5rTTBoWUdSRXl6cGUwLThuc3o2eC0xN2dIazFxaXJJRDZpNy1pVDBDWEFTTS0yeWZORE81c3J0MmtWbTVwWE1XTjJZR3BMTVg2SDA4X0RaZjU0VHBBb053VS0tTW1zOUVjMFQxd05GNnY4bElkbGNnMkpEVmlYSE12eG16eFBlVnVnenJpd2NUQWVrc0NuNVNxQQ?oc=5",
-      "published_at": "Fri, 04 Dec 2026 08:00:00 GMT"
-    },
-    {
-      "id": "live_7e1adc03eda4",
-      "title": "Argentina - Neuquen: Field Professional I MWD - Sperry Drilling",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Drilling"
-      ],
-      "summary": "Argentina - Neuquen: Field Professional I MWD - Sperry Drilling Halliburton",
-      "description": "Argentina - Neuquen: Field Professional I MWD - Sperry Drilling Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the Argentina - Neuquen: Field Professional I MWD - Sperry Drilling role at Halliburton covering Drilling.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Argentina - Neuquen: Field Professional I MWD - Sperry Drilling position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNVnZwUlF0NWthOEc3aWtXMDNJMlN0MUpoLThsaGFRYUNhUllheXQ1V0NodmZUeHpQWkMyN1pBNTRrVEJQZEloc3pueGNmSW9XSW1hdWp3aFNzQ1lRN2FSdERXYVBYODFMVnJETHExVFJ3NmJPNzVPRU9va3E4MVdrSTBJU0NaaUFXSlJvNWxEakRhcEpEdjFXbUJMWU8yZ3JIc3lNa0cxVlp2YkRMQ1BZQzRKa25ZVl91bVE?oc=5",
-      "published_at": "Tue, 01 Dec 2026 08:00:00 GMT"
-    },
-    {
-      "id": "live_79667b1b144a",
-      "title": "Wireline Engineer",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Wireline"
-      ],
-      "summary": "Wireline Engineer Halliburton",
-      "description": "Wireline Engineer Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the Wireline Engineer role at Halliburton covering Wireline.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Wireline Engineer position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Wireline.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxORGZHRW1KMUtoOUQ0WTJBUWxoNVlfV2FaY012S1hjTGlPTHVGWUxZODk1SmE3WUtHTENscTJYWVl0b3ROTmN5ck1keDh1dXd5Yk1aeTI0ZWlGVEVxVkEyZDNqNzJjaHRha1AxdnRhOWNPQ3M0dDVxdFR6ajA5QTFCZEtKdTBFbEVE?oc=5",
-      "published_at": "Tue, 01 Dec 2026 08:00:00 GMT"
-    },
-    {
-      "id": "live_cc22c8c8f7b0",
-      "title": "Argentina - Neuquen - Drilling Fluids Engineer - Baroid",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Drilling"
-      ],
-      "summary": "Argentina - Neuquen - Drilling Fluids Engineer - Baroid Halliburton",
-      "description": "Argentina - Neuquen - Drilling Fluids Engineer - Baroid Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the Argentina - Neuquen - Drilling Fluids Engineer - Baroid role at Halliburton covering Drilling.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Argentina - Neuquen - Drilling Fluids Engineer - Baroid position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQOEVaWENQMC1ERE11dDRiel9Sd1Z4OTZzVVp1OU41NC1YVThLT1pWdDc4VExDeUpGWTFyRUlKWVNUUHpfNUxNZ0F3UGl3NE0xbU5jMzZsQjBrNzE2SVg1dVc1dUJjbVdocXVIeDVFVWhfOF9yOTM0ZGVBUFBGYTViemtiQk5hWEZuLU1PRGJ2LXBUdmxUYmlhbmFKcG9lMnNxWW04akhMV2NsSEZNQXc?oc=5",
-      "published_at": "Tue, 01 Dec 2026 08:00:00 GMT"
-    },
-    {
-      "id": "live_481c1e420da0",
-      "title": "Directional Drilling Supervisor - Sperry",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Drilling"
-      ],
-      "summary": "Directional Drilling Supervisor - Sperry Halliburton",
-      "description": "Directional Drilling Supervisor - Sperry Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the Directional Drilling Supervisor - Sperry role at Halliburton covering Drilling.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Directional Drilling Supervisor - Sperry position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQRXBPR0h1MUUzQzlMSEJ0VXpvVkwtSXk1dWwzUW5SU0JoSjhXOFNVRkgxaHgxSDc4TENHdzFDNlpNbEk2NDV0VFdBa0VyS09NMlg4NEIzcGF6VE52NGswUEhkcEprdTB4N3ItNHFLMkpaeU9rZlZJbjF0bEhKRDdHMWlPcXl1Q25rRlprc3NyZTlqZDVhSFJsYk5UY2g3VkJiS3c?oc=5",
-      "published_at": "Thu, 03 Sep 2026 15:04:09 GMT"
-    },
-    {
-      "id": "live_a57e6b17a7a5",
-      "title": "Brazil - RJ - Macaé: Field Engineer MLWD - Sperry Drilling Svcs",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Drilling"
-      ],
-      "summary": "Brazil - RJ - Macaé: Field Engineer MLWD - Sperry Drilling Svcs Halliburton",
-      "description": "Brazil - RJ - Macaé: Field Engineer MLWD - Sperry Drilling Svcs Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the Brazil - RJ - Macaé: Field Engineer MLWD - Sperry Drilling Svcs role at Halliburton covering Drilling.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Brazil - RJ - Macaé: Field Engineer MLWD - Sperry Drilling Svcs position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZUNBQngydDFhMEt6b0w4MkdLcXpJdXMtRXNCWExHVzluREViUGxIb2VmN0wtSnN4cXdIWXRQbmlQQ1phYzAweDZlU2ZKbXZ1cW9jZlVLTFZSTEFMa1EyUEVTblZhb3dCQVlra1kxeXNEaWxpcmo5cE9OTVdlR0VkeFp1Mms0aU9jampHSVBtb1gwdzM5TnVtUGZTb3QxTXZobkJFbFoybXRVTEhaREQxeThZb3R2bmpkbjBCQjZiVW5EdHc?oc=5",
-      "published_at": "Wed, 14 Oct 2026 12:12:18 GMT"
-    },
-    {
-      "id": "live_5969f9734693",
-      "title": "Field Engineer Sr. - Wireline and Perforating",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Wireline"
-      ],
-      "summary": "Field Engineer Sr. - Wireline and Perforating Halliburton",
-      "description": "Field Engineer Sr. - Wireline and Perforating Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the Field Engineer Sr. - Wireline and Perforating role at Halliburton covering Wireline.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Field Engineer Sr. - Wireline and Perforating position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Wireline.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQaHBDbUtMcFdJLUpVdTBDcFZKeFhLUDRBclJtNF9xLWMxREx6VmlGOG1fN0hObzBNWHgxazNhcGszc0RyVHhQelFncmFRelJCOWN1R0daaHVROGc3OWVNbzdtRkhGTDVLWWJkczgwdTVZWmlKT2xyY25fNGxUNldUR1pCSTc4TWdfRlluZzNrbGFXSjBDUDFSRTJrTGlzTFIxbWY3TUN3?oc=5",
-      "published_at": "Thu, 26 Nov 2026 08:00:00 GMT"
-    },
-    {
-      "id": "live_ac37d4c71f4a",
-      "title": "Field Professional, Associate - II (Directional Drilling)",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Drilling"
-      ],
-      "summary": "Field Professional, Associate - II (Directional Drilling) Halliburton",
-      "description": "Field Professional, Associate - II (Directional Drilling) Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the Field Professional, Associate - II (Directional Drilling) role at Halliburton covering Drilling.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Field Professional, Associate - II (Directional Drilling) position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOUXFPd0VuVm1OWTNOdGF2SEZCWGRhUy1vWjdJNVdoNmF3dTdwc3pQeThrdnFzenZUOE1RZmhYUkxyNjAyQ1hISzlQMVBVdUlGZmZ6WU1RTGtpTmcyUy1BLWdMWkhaTmJlSGlZbnEzZGVDMHJiYUJQYldOUm1oOXg4X295N3RXZWhhZ0wwQVktUXJPWm1HMnd4bGVEaW9WdWJsbGk3amlwc0NIQVZ4M2pZWDQwVldnSU9QeDhWUjduSEhMS21rbmdpRzdjckJTLVdGc2ZRbTIwNWVxRGwza3c?oc=5",
-      "published_at": "Thu, 17 Dec 2026 08:00:00 GMT"
-    },
-    {
-      "id": "live_b2df13d15e96",
-      "title": "Argentina - Neuquén - Wireline Engineer Sr - Wireline and Perforating",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Wireline"
-      ],
-      "summary": "Argentina - Neuquén - Wireline Engineer Sr - Wireline and Perforating Halliburton",
-      "description": "Argentina - Neuquén - Wireline Engineer Sr - Wireline and Perforating Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the Argentina - Neuquén - Wireline Engineer Sr - Wireline and Perforating role at Halliburton covering Wireline.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Argentina - Neuquén - Wireline Engineer Sr - Wireline and Perforating position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Wireline.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNUGQ5MjRNdWQ4R0s4bGZZY2F4Mm12d3RHektwNW1WQ0h2M2tJSnVfc0MyZTY0NkFkUWEzcGV5dldlRnN1Mm54S01VNlcxa1pEWFZ3R25mSnpyTjQ2VDIyclIwSGUxUzBtYWRmTlhsN2JPNGNjOThkd0I4bG1zSVVhT2xmYkpSQ3hwOEE2MjFUVVZGcVQ0RC14elhXUzZMdVFzYjV0NGFIYUNYMm9xZVB6ZkZLX2t3RzdRaHJZNS1kWTVLRlpuSWlv?oc=5",
-      "published_at": "Wed, 25 Nov 2026 08:00:00 GMT"
-    },
-    {
-      "id": "live_a7e149156e68",
-      "title": "Reforma, Chiapas, Mexico -Area Resource Specialist - Wireline and Perforating",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Wireline"
-      ],
-      "summary": "Reforma, Chiapas, Mexico -Area Resource Specialist - Wireline and Perforating Halliburton",
-      "description": "Reforma, Chiapas, Mexico -Area Resource Specialist - Wireline and Perforating Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the Reforma, Chiapas, Mexico -Area Resource Specialist - Wireline and Perforating role at Halliburton covering Wireline.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Reforma, Chiapas, Mexico -Area Resource Specialist - Wireline and Perforating position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Wireline.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOai1xR1pxdmpHWkpJUm1HR3gwbGc5c1Zia3I4akg2WlNubnhJRVhTNXBnVXlsMUVXaUxzMkFwMXFKcTlkTzJ2amNwSzBqLWJBd2hvTElyd2ZuWEZMcGFqVkVjSkRzajVwLVU5MWVxZHJWajd3OE1tdzZmNklMS1lfRjBJS2tLS193ODIxaU5Fa0s4Q1g1YllrNUtOWF9vWmJqZTdIM2wtUVczUl80SjhQWEVGOGthNTRHYkJRTm85UXp6UUxFYnNUZHRuTXZqUzBCQ0lWQ3hjcnM?oc=5",
-      "published_at": "Wed, 25 Nov 2026 03:21:10 GMT"
-    },
-    {
-      "id": "live_ad026626c741",
-      "title": "Cunduacán, Tabasco, Mexico - Field Engineer MWD, I - Sperry Drilling Svcs",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Drilling"
-      ],
-      "summary": "Cunduacán, Tabasco, Mexico - Field Engineer MWD, I - Sperry Drilling Svcs Halliburton",
-      "description": "Cunduacán, Tabasco, Mexico - Field Engineer MWD, I - Sperry Drilling Svcs Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the Cunduacán, Tabasco, Mexico - Field Engineer MWD, I - Sperry Drilling Svcs role at Halliburton covering Drilling.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Cunduacán, Tabasco, Mexico - Field Engineer MWD, I - Sperry Drilling Svcs position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOa3F4cWlIbWVNSFQyLXI4MnNjSUFPemI0OGNZdzJ0S2VjMi1nZWJtcndIUmlGRXlqbEhReWJYZzhuWS1RY3JFUmg5cHJTanpWdmxHSTVNdUJVeWRDSkM2TnhXd3JnajktUnppNXVpXzQ0cU5CeU1EOUNXSXdPOXd6YU11UHp3SDI2Q3pwclNza2pQWGtpV0RIdHQycGVpNzFPNEVrOFdaSTBRdFZ0R0o5RzNHV3c1b2NnXzUwNTE2SlY1SXRTRTBfc2V3bm1UaDh6Y3NpM3NFUFhHb1IySUE?oc=5",
-      "published_at": "Wed, 07 Oct 2026 03:16:54 GMT"
-    },
-    {
-      "id": "live_40ec8b1da1d4",
-      "title": "Reforma, Chiapas, Mexico - Técnico Electromecánico - Wireline and Perforating",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Wireline"
-      ],
-      "summary": "Reforma, Chiapas, Mexico - Técnico Electromecánico - Wireline and Perforating Halliburton",
-      "description": "Reforma, Chiapas, Mexico - Técnico Electromecánico - Wireline and Perforating Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the Reforma, Chiapas, Mexico - Técnico Electromecánico - Wireline and Perforating role at Halliburton covering Wireline.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Reforma, Chiapas, Mexico - Técnico Electromecánico - Wireline and Perforating position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Wireline.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPTGM5V25vNE0xTi1WZWFiV0Ftd3ZqUzMzWG02WVVZUnRpdDVnajVuLWJkeXF4ZnZndHp1T2pSa2RlVE11QVlJaUZ4cG5LekxXLUdNQmtJa3htQm1hQmNNbFF2YUI0WVoxSWp5SlZuOUZ4NFA0TzFmN0Fza004djhrcjFaMkFiZVRPS2tfOGJYS18wcWFsTEx6QnVEcXBud2dVZlhNUDlzdEpqTE42SkE5NXNNNTZjOG0yVFR4YmlGUjVYRVhYaHJTSXNOc0pCMFlfU25ReExvOGc3cGVZZFFEa0dpaUw?oc=5",
-      "published_at": "Wed, 25 Nov 2026 03:22:33 GMT"
-    },
-    {
-      "id": "live_4bddb3cc676c",
-      "title": "Brazil - RJ - Macaé: Well Planner - Sperry Drilling Svcs",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Drilling"
-      ],
-      "summary": "Brazil - RJ - Macaé: Well Planner - Sperry Drilling Svcs Halliburton",
-      "description": "Brazil - RJ - Macaé: Well Planner - Sperry Drilling Svcs Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the Brazil - RJ - Macaé: Well Planner - Sperry Drilling Svcs role at Halliburton covering Drilling.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Brazil - RJ - Macaé: Well Planner - Sperry Drilling Svcs position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOS0doZC1XSDZKMDRNZTlDa2Q4aGNqcFFxZGJEb1B2ZnRkcHpMcHhNVDY3RHRrYmVBNjZSdVowZ2RQRlJycFhXWkp4Z29zSHg5LXFRaEctR3BpOE5rNWtwNnJfcGpvaEU3RmJFbGdUTWxvM2o2YXJfdU1TcVc3SXpVZDRNSHJDbk1RVnpfSUZCZE03eVBxaVdQLU1XVjFqSWFpeXp5MlRvczZmbUFfUldjeUc3RHBVZW1BaVE?oc=5",
-      "published_at": "Wed, 09 Dec 2026 19:39:35 GMT"
-    },
-    {
-      "id": "live_1968d6e351bf",
-      "title": "R&D Pulse Power Engineer (Senior - Principal) Sperry Drilling",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Drilling"
-      ],
-      "summary": "R&D Pulse Power Engineer (Senior - Principal) Sperry Drilling Halliburton",
-      "description": "R&D Pulse Power Engineer (Senior - Principal) Sperry Drilling Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the R&D Pulse Power Engineer (Senior - Principal) Sperry Drilling role at Halliburton covering Drilling.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the R&D Pulse Power Engineer (Senior - Principal) Sperry Drilling position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMGZyUmZrNGRDYlZxX1RUbVFqVjhhbVJtLUFKdGZhdHBHV3l2Y2FuZzF2bUdYNEd2M3NNSFg0cTVPd1Nvc0N1emhDZl91clN2S1VyWDZrR2pvazlIRUM2TVF6aWR5RzBtT2M2UlN1Z2x2Qmw3eHd6T0RjR0daZmJkZXpzRTFCUXpFUG4wbWxzRzRjc0JyeEoyMV9hRXRvMjc0bUdLeF8zV2NqVUhYNC1GNU13NEZ1VGE5Q0VqTVh6QW5Oa0E?oc=5",
-      "published_at": "Fri, 04 Dec 2026 08:00:00 GMT"
-    },
-    {
-      "id": "live_a9113a7b28f0",
-      "title": "Kwait - Ahmadi: MPD Consultant Commuter - Testing and Subsea",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Offshore"
-      ],
-      "summary": "Kwait - Ahmadi: MPD Consultant Commuter - Testing and Subsea Halliburton",
-      "description": "Kwait - Ahmadi: MPD Consultant Commuter - Testing and Subsea Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the Kwait - Ahmadi: MPD Consultant Commuter - Testing and Subsea role at Halliburton covering Offshore.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Kwait - Ahmadi: MPD Consultant Commuter - Testing and Subsea position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNS0NfTlg0d3pEUXdlTERGcjVtRlV0bTByQ0xKSmlBcEw5ZmtIdEhjUXdmZjlXR0tRR1Q3SmpQQzNtamdwRFNKYVRERl9BeHdvaHZFR2RTMy1xdUNfMGV6LUFMUnNhU3JRa2JhSjE1U0x3bHRXQnR1cDhMcFBUTlk4ck5tYmVhdEVzVmVHV0JOUEVEN3h5TUlrU0YyQk9fbUxLc2FpUVRsRlhVa29JbVNGRnNvMTRfNVE?oc=5",
-      "published_at": "Fri, 20 Mar 2026 06:56:16 GMT"
-    },
-    {
-      "id": "live_77badb3ce2ee",
-      "title": "Suriname-Domburg-: Operador de Serviços - Testing and Subsea",
-      "company": "Halliburton",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Offshore"
-      ],
-      "summary": "Suriname-Domburg-: Operador de Serviços - Testing and Subsea Halliburton",
-      "description": "Suriname-Domburg-: Operador de Serviços - Testing and Subsea Halliburton",
-      "tailored_bullets": [
-        "Direct experience aligned with the Suriname-Domburg-: Operador de Serviços - Testing and Subsea role at Halliburton covering Offshore.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at Halliburton,\n\nI am applying for the Suriname-Domburg-: Operador de Serviços - Testing and Subsea position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Halliburton. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdXlsOVM0Njg2SVU4ZUhMWlhpSnJyREJfcFRseGw5ckVOd2pLanI4anBnTTZRQ2E4a3MzV1lOT1BpVVJtd1lzYUFpQU5JVlZnTmtXS3pkQjdtRXdQSzhSOUpjNTJ2LXdyNEp1NTR6OXNqNXdwUTZoVldXQjNkNmZhRkRVMkk3QUx0Um9GalBqY2lDREliaEZXNHdzRDM2VU9aMTBMdWJRdTd1WWQ3N3lCMFRGdExRUVF0?oc=5",
-      "published_at": "Thu, 17 Dec 2026 21:52:51 GMT"
-    },
-    {
-      "id": "live_77e6b320ae7e",
-      "title": "Senior Instrumentation Engineer – Oil & Gas PMC – KSA",
-      "company": "LinkedIn",
-      "location": "Worldwide",
-      "region": "Gulf",
-      "rotation": "Full-Time",
-      "source": "LinkedInJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Oil & Gas"
-      ],
-      "summary": "Senior Instrumentation Engineer – Oil & Gas PMC – KSA LinkedIn",
-      "description": "Senior Instrumentation Engineer – Oil & Gas PMC – KSA LinkedIn",
-      "tailored_bullets": [
-        "Direct experience aligned with the Senior Instrumentation Engineer – Oil & Gas PMC – KSA role at LinkedIn covering Oil & Gas.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Senior Instrumentation Engineer – Oil & Gas PMC – KSA position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOQkVUREFtX3FUTzhWZUlmYVJRQ3lCVWpidUt4RjVJdnNKU0pVcm5abFZ0ZV9mM055NlpKNmN4eUhoYUliVHJBUnJrUXUtWkhjS001T1FVTVA4RDA3clBjMU1PeUQ3Y3k0YlgtR2F6OExXZTJNUkVQdjQtMzdrUDJKNlp5bGtJczBrbmdiTnVUdy00a2hDTUtOVXFMeVFkN3VqOU15SEJhbXhNUDQ1Xzh4aDNxY1VYLUdWdHY0VDZRUzBVb21EY0FOVk43ZUZZTDlrYTFSR3BON3c1Y0pXOWcyckVNN1AybVNU?oc=5",
-      "published_at": "Thu, 10 Dec 2026 19:14:49 GMT"
-    },
-    {
-      "id": "live_ec1504ed3782",
-      "title": "Instrumentation Design Engineer – Oil & Gas - Vadodara, Gujarat (Onsite)",
-      "company": "LinkedIn India",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "LinkedInJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Oil & Gas"
-      ],
-      "summary": "Instrumentation Design Engineer – Oil & Gas - Vadodara, Gujarat (Onsite) LinkedIn India",
-      "description": "Instrumentation Design Engineer – Oil & Gas - Vadodara, Gujarat (Onsite) LinkedIn India",
-      "tailored_bullets": [
-        "Direct experience aligned with the Instrumentation Design Engineer – Oil & Gas - Vadodara, Gujarat (Onsite) role at LinkedIn India covering Oil & Gas.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at LinkedIn India,\n\nI am applying for the Instrumentation Design Engineer – Oil & Gas - Vadodara, Gujarat (Onsite) position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn India. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQQXA0X1hHeVNzeFVDY1J5LXBoTWF5VG5uZWtuTkRBV0s2TDBVLU5ZZUVtQjhIaVdRY1lEcTFJRmc4bU5zYzl4Qk05Ynk4MmZkM3Q1Ynp3a1hCVzdTc1g2WHM1OUI0Y200NzdsdUtjRXh1NnFkdHNmQy1tcXI1VnEyR2xJQzBQLU5VbVB2MGpGcjVuaHRJRzhFWEMwX2h3d3JQTHV4SVZIVmJwVGFlR09QNUZ3anZwUlN3MFU3dVpTcVBHd18wbEY0aGd5eTRIaGxkd3c?oc=5",
-      "published_at": "Wed, 16 Dec 2026 18:07:42 GMT"
-    },
-    {
-      "id": "live_b9778fe9bb3e",
-      "title": "Offshore Instrumentation Jobs in Singapore",
-      "company": "LinkedIn Singapore",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Offshore Shift",
-      "source": "LinkedInJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Offshore"
-      ],
-      "summary": "Offshore Instrumentation Jobs in Singapore LinkedIn Singapore",
-      "description": "Offshore Instrumentation Jobs in Singapore LinkedIn Singapore",
-      "tailored_bullets": [
-        "Direct experience aligned with the Offshore Instrumentation Jobs in Singapore role at LinkedIn Singapore covering Offshore.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at LinkedIn Singapore,\n\nI am applying for the Offshore Instrumentation Jobs in Singapore position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn Singapore. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4tYzBKa3FCZDJFYTJQU19reVpsVmhQeWk4bFE2R3RnbDZjRUVYWUVBX2ZGQzJERmZzNzVYRjhnNURicTFSZ2IzRm5qTm5XeWlXd2RKRUwyU3FUQzVYclR0dm5rYTllZ0ROTWc?oc=5",
-      "published_at": "Thu, 03 Jan 2019 00:24:17 GMT"
-    },
-    {
-      "id": "live_4b9f43b0c13c",
-      "title": "Principal Designer - Offshore (Control & Instrumentation)",
-      "company": "LinkedIn India",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Offshore Shift",
-      "source": "LinkedInJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Offshore"
-      ],
-      "summary": "Principal Designer - Offshore (Control & Instrumentation) LinkedIn India",
-      "description": "Principal Designer - Offshore (Control & Instrumentation) LinkedIn India",
-      "tailored_bullets": [
-        "Direct experience aligned with the Principal Designer - Offshore (Control & Instrumentation) role at LinkedIn India covering Offshore.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at LinkedIn India,\n\nI am applying for the Principal Designer - Offshore (Control & Instrumentation) position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn India. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQZFR1bmlFOTExZk93LXB6eWVnUGhCb1NPOFRyQjdxeElHYVNnM0steV9ST01WdUJWRUZGOFhHU2tpVzRvUldCRXdISW05MU8yQTc5RDBoUXo4X2dHWFVjNm9YTjRBNjZvWXNZWmxlOU91dTdaS1FWRVV1NElnQ2FSeDZzMFRQWE04TUd3aDNyZ0U4a1psME40WUlXM2R6LXl3Y2wzbk1kUQ?oc=5",
-      "published_at": "Wed, 15 Jul 2026 09:11:14 GMT"
-    },
-    {
-      "id": "live_54ba524bc213",
-      "title": "Offshore Instrumentation Jobs in Aberdeen (321 Open Roles)",
-      "company": "LinkedIn",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Offshore Shift",
-      "source": "LinkedInJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Offshore"
-      ],
-      "summary": "Offshore Instrumentation Jobs in Aberdeen (321 Open Roles) LinkedIn",
-      "description": "Offshore Instrumentation Jobs in Aberdeen (321 Open Roles) LinkedIn",
-      "tailored_bullets": [
-        "Direct experience aligned with the Offshore Instrumentation Jobs in Aberdeen (321 Open Roles) role at LinkedIn covering Offshore.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Offshore Instrumentation Jobs in Aberdeen (321 Open Roles) position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBfdkpFOVpCYzl4UlI1RVBiS1F1ZldfVmd0SVRidU5Od0IyNjVkX0drVlBIVG9Za1c0bUVULWs3cFdkU0dGLUJNX0VzdWYwX1EzSG1NeV9HaElXcU4yVzFINE1CQlFVYlhEYWFMeUxieGxtekl2UXc?oc=5",
-      "published_at": "Mon, 15 Jun 2020 00:18:59 GMT"
-    },
-    {
-      "id": "live_cef060eaa9d9",
-      "title": "Instrumentation Designer at Oil and Gas Job Search Ltd — St Johns, German, Isle of Man | LinkedIn Jobs",
-      "company": "LinkedIn",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "LinkedInJobsRSS",
-      "match_score": 78,
-      "salary_range": "Competitive",
-      "tags": [
-        "Oil & Gas"
-      ],
-      "summary": "Instrumentation Designer at Oil and Gas Job Search Ltd — St Johns, German, Isle of Man | LinkedIn Jobs LinkedIn",
-      "description": "Instrumentation Designer at Oil and Gas Job Search Ltd — St Johns, German, Isle of Man | LinkedIn Jobs LinkedIn",
-      "tailored_bullets": [
-        "Direct experience aligned with the Instrumentation Designer at Oil and Gas Job Search Ltd — St Johns, German, Isle of Man | LinkedIn Jobs role at LinkedIn covering Oil & Gas.",
-        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
-        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
-        "Strong collaboration with multinational operations, engineering, and maintenance crews."
-      ],
-      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Instrumentation Designer at Oil and Gas Job Search Ltd — St Johns, German, Isle of Man | LinkedIn Jobs position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
-      "apply_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQZl9fUGZoMjFIUl9acjlmbENZMGxhUGVjRzJwQld2TnlkSEhjMkhEdzc2T0IwYXhPNmlYMzh0dHNES2xwT3FyS2txVEs0YzRPazIxN3c0TWl1WEZhM2t3Sm9hUWlicWNzaFE2M2NHMzJmdExKTld3ZVB6UTZyMGtZeUZGcExLY2tmX3NQMXJibjZ1Vko5WktDSG9iaVdTTFcz?oc=5",
-      "published_at": "Fri, 31 May 2024 00:57:41 GMT"
     }
   ]
 }
