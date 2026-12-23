@@ -30,22 +30,77 @@ REQUEST_TIMEOUT = 15
 USER_AGENT = "OilShift28x28-JobFetcher/1.0 (+https://github.com/limanebachir/-oilshift-28x28-dz)"
 MAX_JOBS = 60
 
-KEYWORDS_PRIMARY = (
-    "oil", "gas", "drilling", "rig", "petroleum", "offshore", "onshore",
-    "subsea", "wellhead", "wireline", "slickline", "workover", "pipeline",
-    "refinery", "lng", "petrochemical", "upstream", "energy", "field service",
-    "field engineer", "toolpusher", "driller", "derrickman", "roustabout",
-    "roughneck", "mud engineer", "completions", "reservoir", "geologist",
+STRONG_OIL_GAS_TERMS = (
+    "oil", "gas", "oilfield", "oil & gas", "oil and gas", "drilling", "rig", "rigs",
+    "offshore", "onshore", "petroleum", "petrochemical", "petrochemicals",
+    "wellhead", "subsea", "pipeline", "pipelines", "refinery", "refining", "lng",
+    "upstream", "midstream", "downstream", "wireline", "slickline", "workover",
+    "completions", "reservoir", "hydrocarbon", "hydrocarbons", "fpso",
+    "jack-up", "jackup", "semi-submersible", "bop", "mud logging",
+    "directional drilling", "mud engineer", "well control",
+    "atex", "iecex", "h2s", "iwcf", "bosiet", "foet", "huet",
+    "scr", "vfd", "ross hill", "top drive", "drawworks", "mud pump", "mud pumps",
+    "toolpusher", "driller", "assistant driller", "roustabout", "roughneck",
+    "derrickman", "rig electrician", "chief electrician", "rig mechanic",
+    "chief mechanic", "camp boss", "rig medic",
+    "enafor", "entp", "ensp", "engcb", "sonatrach", "adnoc", "aramco",
+    "saudi aramco", "arabian drilling", "ades", "slb", "schlumberger",
+    "halliburton", "nabors", "kca deutag", "baker hughes", "weatherford",
+    "transocean", "valaris", "saipem", "technip", "totalenergies",
+    "chevron", "exxonmobil", "shell", "eni",
 )
 
-KEYWORDS_TECHNICAL = (
-    "electrician", "chief electrician", "electrical", "scr", "vfd", "atex",
-    "h2s", "iwcf", "bosiet", "nebosh", "plc", "scada", "automation",
-    "instrumentation", "maintenance", "mechanic", "hydraulic", "diesel",
-    "turbine", "generator", "high voltage", "switchgear", "commissioning",
-    "hse", "safety officer", "ehs", "welder", "pipefitter", "ndt",
-    "crane operator", "control engineer", "process engineer", "reliability",
+FIELD_OPS_OVERRIDE_TERMS = (
+    "oilfield", "drilling", "rig", "offshore", "onshore", "wellhead",
+    "subsea", "pipeline", "refinery", "petrochemical", "lng", "workover",
+    "wireline", "slickline", "mud engineer", "well control", "toolpusher",
+    "driller", "roustabout", "roughneck", "derrickman",
 )
+
+KEYWORDS_TECHNICAL_TERMS = (
+    "electrician", "chief electrician", "electrical", "plc", "scada", "dcs",
+    "instrumentation", "maintenance", "mechanic", "hydraulic", "hydraulics",
+    "diesel", "turbine", "generator", "high voltage", "switchgear",
+    "commissioning", "hse", "ehs", "safety officer", "welder", "pipefitter",
+    "ndt", "crane operator", "control engineer", "process engineer",
+    "reliability", "loto", "ptw", "permit to work", "nebosh", "iosh",
+)
+
+EXCLUDED_TITLE_TERMS = (
+    "robotics", "robotic", "frontend", "front-end", "front end",
+    "backend", "back-end", "back end", "full stack", "fullstack", "full-stack",
+    "web developer", "software developer", "software engineer",
+    "mobile developer", "android developer", "ios developer",
+    "react", "vue", "angular", "node.js", "python developer", "java developer",
+    "devops", "sre", "site reliability", "data scientist", "data engineer",
+    "machine learning", "ai engineer", "ux designer", "ui designer",
+    "product designer", "product manager", "scrum master", "qa engineer",
+    "cybersecurity", "cloud architect", "blockchain", "web3",
+    "it support", "helpdesk", "seo",
+    "marketing", "sales manager", "account executive", "business development",
+    "recruiter", "talent acquisition", "copywriter", "content writer",
+    "social media", "graphic designer", "accountant", "bookkeeper",
+    "auditor", "payroll", "tax", "legal counsel", "attorney", "lawyer",
+    "nurse", "doctor", "physician", "dentist", "pharmacist",
+    "teacher", "tutor", "professor", "chef", "waiter", "cashier",
+    "retail", "customer support", "customer success", "real estate",
+)
+
+
+def _compile_terms(terms: tuple[str, ...]) -> list[re.Pattern[str]]:
+    patterns: list[re.Pattern[str]] = []
+    for term in terms:
+        escaped = re.escape(term)
+        # Allow flexible hyphen/space separators inside multi-word terms
+        escaped = escaped.replace(r"\ ", r"[\s-]+")
+        patterns.append(re.compile(rf"(?<![a-z0-9]){escaped}(?![a-z0-9])", re.I))
+    return patterns
+
+
+STRONG_OIL_GAS_PATTERNS = _compile_terms(STRONG_OIL_GAS_TERMS)
+FIELD_OPS_OVERRIDE_PATTERNS = _compile_terms(FIELD_OPS_OVERRIDE_TERMS)
+TECHNICAL_PATTERNS = _compile_terms(KEYWORDS_TECHNICAL_TERMS)
+EXCLUDED_TITLE_PATTERNS = _compile_terms(EXCLUDED_TITLE_TERMS)
 
 TAG_PATTERNS: list[tuple[str, str]] = [
     ("SCR / VFD", r"\b(scr|vfd|variable frequency|ross hill|drive system)\b"),
@@ -100,13 +155,35 @@ def make_job_id(source: str, company: str, title: str, url: str) -> str:
     return f"live_{digest}"
 
 
-def compute_relevance(text: str) -> tuple[bool, int]:
-    lower = text.lower()
-    primary_hits = sum(1 for kw in KEYWORDS_PRIMARY if kw in lower)
-    tech_hits = sum(1 for kw in KEYWORDS_TECHNICAL if kw in lower)
-    if primary_hits == 0 and tech_hits < 2:
+def _count_matches(patterns: list[re.Pattern[str]], text: str) -> int:
+    return sum(1 for pattern in patterns if pattern.search(text))
+
+
+def compute_relevance(title: str, company: str, description: str) -> tuple[bool, int]:
+    header = f"{title} {company}".strip()
+    full_text = f"{header} {description}".strip()
+
+    has_excluded_title = any(p.search(title) for p in EXCLUDED_TITLE_PATTERNS)
+    has_field_ops_in_title = any(p.search(title) for p in FIELD_OPS_OVERRIDE_PATTERNS)
+    if has_excluded_title and not has_field_ops_in_title:
         return False, 0
-    score = 72 + min(primary_hits * 5, 16) + min(tech_hits * 3, 10)
+
+    strong_header_hits = _count_matches(STRONG_OIL_GAS_PATTERNS, header)
+    strong_total_hits = _count_matches(STRONG_OIL_GAS_PATTERNS, full_text)
+
+    # Require at least one strong Oil & Gas / Drilling keyword.
+    # If it only appears in the body (not title/company), require >= 2 strong hits
+    # so generic companies casually mentioning "gas" or "oil" once are filtered out.
+    if strong_header_hits == 0 and strong_total_hits < 2:
+        return False, 0
+
+    tech_hits = _count_matches(TECHNICAL_PATTERNS, full_text)
+    score = (
+        70
+        + min(strong_header_hits * 8, 16)
+        + min(strong_total_hits * 3, 9)
+        + min(tech_hits * 2, 6)
+    )
     return True, max(72, min(score, 97))
 
 
@@ -193,9 +270,12 @@ def normalize_job(
         return None
 
     combined = f"{clean_title} {clean_company} {clean_location} {clean_desc}"
-    is_relevant, score = compute_relevance(combined)
+    is_relevant, score = compute_relevance(clean_title, clean_company, clean_desc)
     if not is_relevant and not force_include:
         return None
+    if force_include and any(p.search(clean_title) for p in EXCLUDED_TITLE_PATTERNS):
+        if not any(p.search(clean_title) for p in FIELD_OPS_OVERRIDE_PATTERNS):
+            return None
     if force_include and score == 0:
         score = 82
 
@@ -226,7 +306,7 @@ def normalize_job(
 
 
 def fetch_remotive_jobs() -> list[dict[str, Any]]:
-    queries = ["oil", "energy", "electrical", "maintenance", "engineer"]
+    queries = ["oil", "drilling", "offshore", "petroleum", "gas", "electrician"]
     results: list[dict[str, Any]] = []
     for query in queries:
         try:
