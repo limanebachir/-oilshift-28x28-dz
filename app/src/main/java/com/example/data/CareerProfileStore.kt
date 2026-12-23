@@ -1,7 +1,10 @@
 package com.example.data
 
 import android.content.Context
+import com.example.model.ApplicationRecord
+import com.example.model.ApplicationStatus
 import com.example.model.CareerProfile
+import com.example.model.ShiftDate
 import com.example.model.TargetRegion
 import org.json.JSONArray
 import org.json.JSONObject
@@ -12,7 +15,7 @@ data class SavedCareerProfile(
 )
 
 /**
- * Durable local storage for the RigCareer AI profile so workers enter their details once.
+ * Durable local storage for the RigCareer AI profile AND Tracker applications.
  * Uses SharedPreferences for instant synchronous hydration with zero Welcome-screen flicker.
  */
 class CareerProfileStore(context: Context) {
@@ -43,6 +46,17 @@ class CareerProfileStore(context: Context) {
             .apply()
     }
 
+    fun loadApplications(): List<ApplicationRecord> {
+        val rawJson = prefs.getString(KEY_APPLICATIONS, null) ?: return emptyList()
+        return decodeApplicationsJson(rawJson)
+    }
+
+    fun saveApplications(applications: List<ApplicationRecord>) {
+        prefs.edit()
+            .putString(KEY_APPLICATIONS, encodeApplicationsJson(applications))
+            .apply()
+    }
+
     fun clear() {
         prefs.edit()
             .remove(KEY_PROFILE)
@@ -54,6 +68,7 @@ class CareerProfileStore(context: Context) {
         private const val PREFS_NAME = "oilshift_career_prefs"
         private const val KEY_PROFILE = "oilshift_ai_profile_v1"
         private const val KEY_COMPLETED = "oilshift_ai_profile_completed_v1"
+        private const val KEY_APPLICATIONS = "oilshift_ai_applications_v1"
 
         internal fun encodeProfileJson(profile: CareerProfile): String {
             return JSONObject().apply {
@@ -99,6 +114,51 @@ class CareerProfileStore(context: Context) {
                     notesAndPreferences = obj.optString("notes", "")
                 )
             }.getOrNull()
+        }
+
+        internal fun encodeApplicationsJson(applications: List<ApplicationRecord>): String {
+            val array = JSONArray()
+            applications.forEach { app ->
+                array.put(
+                    JSONObject().apply {
+                        put("id", app.id)
+                        put("job_id", app.jobId)
+                        put("role_title", app.roleTitle)
+                        put("company", app.company)
+                        put("location", app.location)
+                        put("sent_date", app.sentDate)
+                        put("status", app.status.name)
+                        put("reply_preview", app.replyPreview)
+                        put("ai_suggestion", app.aiSuggestion)
+                    }
+                )
+            }
+            return array.toString()
+        }
+
+        internal fun decodeApplicationsJson(raw: String): List<ApplicationRecord> {
+            return runCatching {
+                val array = JSONArray(raw)
+                val todayIso = ShiftDate.today().toIsoString()
+                buildList {
+                    for (i in 0 until array.length()) {
+                        val obj = array.optJSONObject(i) ?: continue
+                        add(
+                            ApplicationRecord(
+                                id = obj.optString("id").ifBlank { "app_local_$i" },
+                                jobId = obj.optString("job_id", ""),
+                                roleTitle = obj.optString("role_title", "Oil & Gas Role"),
+                                company = obj.optString("company", "Oil & Gas Operator"),
+                                location = obj.optString("location", ""),
+                                sentDate = obj.optString("sent_date", todayIso),
+                                status = ApplicationStatus.fromRaw(obj.optString("status")),
+                                replyPreview = obj.optString("reply_preview", ""),
+                                aiSuggestion = obj.optString("ai_suggestion", "")
+                            )
+                        )
+                    }
+                }
+            }.getOrDefault(emptyList())
         }
     }
 }
