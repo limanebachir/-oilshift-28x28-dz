@@ -3,6 +3,7 @@ package com.example.ui.screens
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -65,6 +66,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -84,6 +86,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.data.CareerProfileStore
 import com.example.i18n.AppStrings
 import com.example.model.CareerDepartment
 import com.example.model.CareerProfile
@@ -106,6 +109,11 @@ fun RigCareerScreen(
     viewModel: CareerViewModel,
     modifier: Modifier = Modifier
 ) {
+    val screenContext = LocalContext.current
+    LaunchedEffect(Unit) {
+        viewModel.attachStore(CareerProfileStore(screenContext), serverUrl)
+    }
+
     LaunchedEffect(workerFullName) {
         viewModel.prefillNameIfBlank(workerFullName)
     }
@@ -114,7 +122,7 @@ fun RigCareerScreen(
         BackHandler {
             val prev = when (careerState.step) {
                 CareerStep.COMMAND_CENTER -> CareerStep.WIZARD
-                CareerStep.WIZARD -> CareerStep.WELCOME
+                CareerStep.WIZARD -> if (careerState.isProfileSaved) CareerStep.COMMAND_CENTER else CareerStep.WELCOME
                 CareerStep.WELCOME -> CareerStep.WELCOME
             }
             viewModel.goToStep(prev)
@@ -140,8 +148,13 @@ fun RigCareerScreen(
                 CareerStep.WIZARD -> ProfileWizardStep(
                     profile = careerState.profile,
                     isLoading = careerState.isLoading,
+                    isProfileSaved = careerState.isProfileSaved,
                     strings = strings,
-                    onBack = { viewModel.goToStep(CareerStep.WELCOME) },
+                    onBack = {
+                        viewModel.goToStep(
+                            if (careerState.isProfileSaved) CareerStep.COMMAND_CENTER else CareerStep.WELCOME
+                        )
+                    },
                     onFullNameChange = viewModel::updateFullName,
                     onEmailChange = viewModel::updateEmail,
                     onSpecialtyChange = viewModel::updateSpecialty,
@@ -152,7 +165,11 @@ fun RigCareerScreen(
                     onCvImport = viewModel::updateCvImport,
                     onCvRawTextChange = viewModel::updateCvRawText,
                     onNotesChange = viewModel::updateNotes,
-                    onLaunch = { viewModel.launchSearch(serverUrl) }
+                    onLaunch = {
+                        Toast.makeText(screenContext, strings.careerProfileSavedToast, Toast.LENGTH_SHORT).show()
+                        viewModel.launchSearch(serverUrl)
+                    },
+                    onReset = viewModel::resetProfile
                 )
 
                 CareerStep.COMMAND_CENTER -> RigCareerCommandCenter(
@@ -392,6 +409,7 @@ private fun HeroFeatureRow(
 private fun ProfileWizardStep(
     profile: CareerProfile,
     isLoading: Boolean,
+    isProfileSaved: Boolean,
     strings: AppStrings,
     onBack: () -> Unit,
     onFullNameChange: (String) -> Unit,
@@ -404,7 +422,8 @@ private fun ProfileWizardStep(
     onCvImport: (String, String) -> Unit,
     onCvRawTextChange: (String) -> Unit,
     onNotesChange: (String) -> Unit,
-    onLaunch: () -> Unit
+    onLaunch: () -> Unit,
+    onReset: () -> Unit
 ) {
     val context = LocalContext.current
     val shiftColors = LocalShiftColors.current
@@ -905,6 +924,24 @@ private fun ProfileWizardStep(
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.ExtraBold
                         )
+                    }
+                }
+                if (isProfileSaved) {
+                    Spacer(Modifier.height(6.dp))
+                    Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        TextButton(
+                            onClick = onReset,
+                            enabled = !isLoading,
+                            modifier = Modifier
+                                .height(48.dp)
+                                .testTag("career_reset_profile_button")
+                        ) {
+                            Text(
+                                text = strings.careerResetProfileAction,
+                                color = MaterialTheme.colorScheme.error,
+                                style = MaterialTheme.typography.labelLarge
+                            )
+                        }
                     }
                 }
                 Spacer(Modifier.height(16.dp))

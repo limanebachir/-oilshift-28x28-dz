@@ -3,6 +3,7 @@ package com.example.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.CareerApiClient
+import com.example.data.CareerProfileStore
 import com.example.model.ApplicationRecord
 import com.example.model.ApplicationStatus
 import com.example.model.CareerInnerTab
@@ -34,7 +35,8 @@ data class CareerUiState(
     val applications: List<ApplicationRecord> = emptyList(),
     val selectedJobIdForCv: String? = null,
     val appliedJobIds: Set<String> = emptySet(),
-    val lastSyncedWithServer: Boolean = false
+    val lastSyncedWithServer: Boolean = false,
+    val isProfileSaved: Boolean = false
 ) {
     val selectedJobForCv: JobMatch?
         get() = matches.firstOrNull { it.id == selectedJobIdForCv } ?: matches.firstOrNull()
@@ -45,10 +47,56 @@ class CareerViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(CareerUiState())
     val uiState: StateFlow<CareerUiState> = _uiState.asStateFlow()
 
+    private var profileStore: CareerProfileStore? = null
+    private var storeInitialized = false
+
+    fun attachStore(store: CareerProfileStore, serverUrl: String) {
+        if (storeInitialized) return
+        storeInitialized = true
+        profileStore = store
+
+        val saved = store.load()
+        _uiState.update { state ->
+            state.copy(
+                profile = saved.profile,
+                isProfileSaved = saved.isCompleted,
+                step = if (saved.isCompleted) CareerStep.COMMAND_CENTER else state.step,
+                innerTab = if (saved.isCompleted) CareerInnerTab.MATCHES else state.innerTab
+            )
+        }
+        if (saved.isCompleted) {
+            launchSearchInternal(
+                serverUrl = serverUrl,
+                profile = saved.profile,
+                navigateToCommandCenter = false
+            )
+        }
+    }
+
+    private fun updateProfileAndPersist(transform: (CareerProfile) -> CareerProfile) {
+        var updatedProfile: CareerProfile? = null
+        _uiState.update { state ->
+            val next = transform(state.profile)
+            updatedProfile = next
+            state.copy(profile = next)
+        }
+        updatedProfile?.let { profileStore?.saveDraft(it) }
+    }
+
+    fun resetProfile() {
+        profileStore?.clear()
+        _uiState.update {
+            CareerUiState(
+                step = CareerStep.WIZARD,
+                isProfileSaved = false
+            )
+        }
+    }
+
     fun prefillNameIfBlank(workerFullName: String) {
         val current = _uiState.value.profile
-        if (current.fullName.isBlank() && workerFullName.isNotBlank()) {
-            _uiState.update { it.copy(profile = it.profile.copy(fullName = workerFullName)) }
+        if (!_uiState.value.isProfileSaved && current.fullName.isBlank() && workerFullName.isNotBlank()) {
+            updateProfileAndPersist { it.copy(fullName = workerFullName) }
         }
     }
 
@@ -61,65 +109,59 @@ class CareerViewModel : ViewModel() {
     }
 
     fun updateFullName(value: String) {
-        _uiState.update { it.copy(profile = it.profile.copy(fullName = value)) }
+        updateProfileAndPersist { it.copy(fullName = value) }
     }
 
     fun updateEmail(value: String) {
-        _uiState.update { it.copy(profile = it.profile.copy(email = value)) }
+        updateProfileAndPersist { it.copy(email = value) }
     }
 
     fun updateSpecialty(value: String) {
-        _uiState.update { it.copy(profile = it.profile.copy(specialty = value)) }
+        updateProfileAndPersist { it.copy(specialty = value) }
     }
 
     fun updateYearsExperience(value: String) {
         val digits = value.filter { it.isDigit() }.take(2)
-        _uiState.update { it.copy(profile = it.profile.copy(yearsExperience = digits)) }
+        updateProfileAndPersist { it.copy(yearsExperience = digits) }
     }
 
     fun toggleSkill(skill: String) {
-        _uiState.update { state ->
-            val updated = state.profile.selectedSkills.toMutableSet()
+        updateProfileAndPersist { profile ->
+            val updated = profile.selectedSkills.toMutableSet()
             if (!updated.add(skill)) {
                 updated.remove(skill)
             }
-            state.copy(profile = state.profile.copy(selectedSkills = updated))
+            profile.copy(selectedSkills = updated)
         }
     }
 
     fun addCustomSkill(raw: String) {
         val cleaned = raw.trim()
         if (cleaned.isEmpty()) return
-        _uiState.update { state ->
-            state.copy(
-                profile = state.profile.copy(
-                    selectedSkills = state.profile.selectedSkills + cleaned
-                )
-            )
+        updateProfileAndPersist { profile ->
+            profile.copy(selectedSkills = profile.selectedSkills + cleaned)
         }
     }
 
     fun setTargetRegion(region: TargetRegion) {
-        _uiState.update { it.copy(profile = it.profile.copy(targetRegion = region)) }
+        updateProfileAndPersist { it.copy(targetRegion = region) }
     }
 
     fun updateCvImport(fileName: String, extractedText: String) {
-        _uiState.update {
-            it.copy(
-                profile = it.profile.copy(
-                    cvFileName = fileName,
-                    cvRawText = if (extractedText.isNotBlank()) extractedText else it.profile.cvRawText
-                )
+        updateProfileAndPersist { profile ->
+            profile.copy(
+                cvFileName = fileName,
+                cvRawText = if (extractedText.isNotBlank()) extractedText else profile.cvRawText
             )
         }
     }
 
     fun updateCvRawText(value: String) {
-        _uiState.update { it.copy(profile = it.profile.copy(cvRawText = value)) }
+        updateProfileAndPersist { it.copy(cvRawText = value) }
     }
 
     fun updateNotes(value: String) {
-        _uiState.update { it.copy(profile = it.profile.copy(notesAndPreferences = value)) }
+        updateProfileAndPersist { it.copy(notesAndPreferences = value) }
     }
 
     fun openTailoredCvForJob(jobId: String) {
@@ -136,8 +178,23 @@ class CareerViewModel : ViewModel() {
     }
 
     fun launchSearch(serverUrl: String) {
-        val cleanedUrl = serverUrl.trim()
         val profile = _uiState.value.profile
+        // Save profile permanently right away so users never have to re-enter it even if offline.
+        profileStore?.markCompleted(profile)
+        _uiState.update { it.copy(isProfileSaved = true) }
+        launchSearchInternal(
+            serverUrl = serverUrl,
+            profile = profile,
+            navigateToCommandCenter = true
+        )
+    }
+
+    private fun launchSearchInternal(
+        serverUrl: String,
+        profile: CareerProfile,
+        navigateToCommandCenter: Boolean
+    ) {
+        val cleanedUrl = serverUrl.trim()
 
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
@@ -184,7 +241,7 @@ class CareerViewModel : ViewModel() {
             }
 
             // 2. Default primary source: Live GitHub Actions jobs.json feed.
-            fetchFromGitHubAndUpdateState(profile = profile, navigateToCommandCenter = true)
+            fetchFromGitHubAndUpdateState(profile = profile, navigateToCommandCenter = navigateToCommandCenter)
         }
     }
 
