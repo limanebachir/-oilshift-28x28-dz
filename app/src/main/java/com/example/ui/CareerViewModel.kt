@@ -355,7 +355,6 @@ class CareerViewModel : ViewModel() {
                 applications = nextApps
             )
         }
-        // Save Tracker permanently in SharedPreferences
         updatedApps?.let { profileStore?.saveApplications(it) }
     }
 
@@ -372,21 +371,17 @@ class CareerViewModel : ViewModel() {
             requireStrictRoleWhenBlank = true
         )
 
-        // 2. If strict matcher returns empty, fall back to flexible keyword matching so valid electrical/rig jobs stay visible.
+        // 2. If strict matcher returns empty, filter strictly by electrical / E&I / instrumentation roles (no generic "rig" or "mechanic").
         val selectedJobs = if (strictMatches.isNotEmpty()) {
             strictMatches
         } else {
-            val specialtyKeywords = profile.specialty
-                .lowercase()
-                .split(" ", "/", "-", ",", "&")
-                .map { it.trim() }
-                .filter { it.length >= 3 }
-                .toSet()
-
-            val broadElectrical = listOf("electric", "electr", "e&i", "instrument", "power", "scr", "vfd", "plc", "maintenance", "rig")
+            val broadElectrical = listOf(
+                "electric", "electr", "e&i", "instrument", "power",
+                "scr", "vfd", "plc", "automation", "electronic"
+            )
             val flexible = jobs.filter { job ->
                 val text = "${job.title} ${job.tags.joinToString(" ")} ${job.summary}".lowercase()
-                specialtyKeywords.any { text.contains(it) } || broadElectrical.any { text.contains(it) }
+                broadElectrical.any { text.contains(it) }
             }.sortedByDescending { it.matchScore }
 
             if (flexible.isNotEmpty()) flexible else jobs.sortedByDescending { it.matchScore }
