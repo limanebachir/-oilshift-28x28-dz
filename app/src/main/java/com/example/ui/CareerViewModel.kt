@@ -50,6 +50,11 @@ class CareerViewModel : ViewModel() {
     private var profileStore: CareerProfileStore? = null
     private var storeInitialized = false
 
+    companion object {
+        // الحد الأدنى لنسبة التطابق: أي وظيفة أقل من 90% لن تظهر
+        private const val MIN_MATCH_SCORE = 90
+    }
+
     fun attachStore(store: CareerProfileStore, serverUrl: String) {
         if (storeInitialized) return
         storeInitialized = true
@@ -364,14 +369,17 @@ class CareerViewModel : ViewModel() {
         val skillsText = profile.selectedSkills.ifEmpty { setOf("H2S", "Safety", "Field Operations") }
             .joinToString(", ")
 
-        // 1. Try strict matcher first.
+        // فلتر نسبة التطابق: أي وظيفة أقل من 90% لن تظهر
+        val scoreFiltered = jobs
+            .filter { it.matchScore >= MIN_MATCH_SCORE }
+            .sortedByDescending { it.matchScore }
+
         val strictMatches = JobStrictMatcher.filterAndRank(
-            jobs = jobs,
+            jobs = scoreFiltered,
             profile = profile,
             requireStrictRoleWhenBlank = true
         )
 
-        // 2. If strict matcher returns empty, filter strictly by electrical / E&I / instrumentation roles (no generic "rig" or "mechanic").
         val selectedJobs = if (strictMatches.isNotEmpty()) {
             strictMatches
         } else {
@@ -379,12 +387,10 @@ class CareerViewModel : ViewModel() {
                 "electric", "electr", "e&i", "instrument", "power",
                 "scr", "vfd", "plc", "automation", "electronic"
             )
-            val flexible = jobs.filter { job ->
+            scoreFiltered.filter { job ->
                 val text = "${job.title} ${job.tags.joinToString(" ")} ${job.summary}".lowercase()
                 broadElectrical.any { text.contains(it) }
-            }.sortedByDescending { it.matchScore }
-
-            if (flexible.isNotEmpty()) flexible else jobs.sortedByDescending { it.matchScore }
+            }
         }
 
         return selectedJobs.map { job ->
@@ -418,6 +424,7 @@ class CareerViewModel : ViewModel() {
 
     private fun loadOfflinePreview(profile: CareerProfile, errorNote: String?) {
         val rawSampleMatches = CareerSampleData.buildMatches(profile)
+            .filter { it.matchScore >= MIN_MATCH_SCORE }
         val strictlyFiltered = JobStrictMatcher.filterAndRank(
             jobs = rawSampleMatches,
             profile = profile,
