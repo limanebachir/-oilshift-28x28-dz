@@ -1,6 +1,1505 @@
 {
-  "updated_at": "2026-12-23T18:36:00Z",
+  "updated_at": "2026-12-23T18:43:12Z",
   "source": "github-actions",
-  "count": 0,
-  "jobs": []
+  "count": 60,
+  "jobs": [
+    {
+      "id": "live_e6a4e9438b78",
+      "title": "HSE, Drilling Jobs in Paramaribo",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 81,
+      "salary_range": "Competitive",
+      "tags": [
+        "HSE",
+        "Drilling"
+      ],
+      "summary": "HSE, Drilling Jobs in Paramaribo Rigzone",
+      "description": "HSE, Drilling Jobs in Paramaribo Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the HSE, Drilling Jobs in Paramaribo role at Rigzone covering HSE, Drilling.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the HSE, Drilling Jobs in Paramaribo position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in HSE, Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5JWDVwZzJuMnpqa3BvN0VCbDRHcEM5YjBwWVNVeG1vT09Ya3RudjNJNllQM2tNaklsYnRLRlNobVVqZHhBYW1hdXZpOXozNVpiV2VXR01Uc21sOVV6b2N2aGhYWEtQYWNPZDUxUEtVaWE1TS1oUkhKMUc3MVc4UQ?oc=5",
+      "published_at": "Fri, 27 Nov 2026 08:00:00 GMT"
+    },
+    {
+      "id": "live_6acf144e7314",
+      "title": "Offshore HSE Supervisor/Officer",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "OilGasRSS",
+      "match_score": 81,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore",
+        "HSE"
+      ],
+      "summary": "Offshore HSE Supervisor/Officer Rigzone",
+      "description": "Offshore HSE Supervisor/Officer Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Offshore HSE Supervisor/Officer role at Rigzone covering Offshore, HSE.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Offshore HSE Supervisor/Officer position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore, HSE.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPTE1hY3VOQmgwMXFpWXBLNENNM1djYXBCMExWYnExaUs5dEpnZmhDMU9ualpqWkIwYTBUTmtDMHJTelhGTlVSVDVJUi1adjVsWmZ2QW1PTy04QnFBTGNoMUF1bTRWRDFmN2ZKWEt3c1FzZ1I2ZXE2UFpNb2pkUkFwZkF0cUJ3VnlB?oc=5",
+      "published_at": "Wed, 16 Sep 2026 07:00:00 GMT"
+    },
+    {
+      "id": "live_a9c3876291cd",
+      "title": "Offshore Rig Mechanic (Contract/Rotational)",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Rotational",
+      "source": "OilGasRSS",
+      "match_score": 81,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore",
+        "Mechanical"
+      ],
+      "summary": "Offshore Rig Mechanic (Contract/Rotational) Rigzone",
+      "description": "Offshore Rig Mechanic (Contract/Rotational) Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Offshore Rig Mechanic (Contract/Rotational) role at Rigzone covering Offshore, Mechanical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Rotational).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Offshore Rig Mechanic (Contract/Rotational) position (Worldwide | Rotational). My hands-on experience aligns with your requirements in Offshore, Mechanical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPRXo3dmN1SG9KV2tsVmRiTm9GWGx1X2JyVDhwSTVFLXZJcHd1RGFHQ2tUQWlsYmh0YkgtUnZXeU1Ka3E2c1NYRTR3SVUxN2g2bjNjMVFOVEF0SzhGTE5tbExVWUwyVUY5TkFUYVNHdDNYZjYyUTBoM2wyUW1xWDVBandrUVdMMUpkT2pKWG5mSXk0aWxTWFE?oc=5",
+      "published_at": "Mon, 16 Feb 2026 09:39:36 GMT"
+    },
+    {
+      "id": "live_658a1ca65dba",
+      "title": "Offshore Wind Turbine Technician (m/f/d) in Hamburg",
+      "company": "Energy Jobline",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "OilGasRSS",
+      "match_score": 81,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore",
+        "Mechanical"
+      ],
+      "summary": "Offshore Wind Turbine Technician (m/f/d) in Hamburg Energy Jobline",
+      "description": "Offshore Wind Turbine Technician (m/f/d) in Hamburg Energy Jobline",
+      "tailored_bullets": [
+        "Direct experience aligned with the Offshore Wind Turbine Technician (m/f/d) in Hamburg role at Energy Jobline covering Offshore, Mechanical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Energy Jobline,\n\nI am applying for the Offshore Wind Turbine Technician (m/f/d) in Hamburg position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore, Mechanical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Energy Jobline. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOVDZZeGM1cHlXX1p5R21VWEE2a1pmQlBTSzE1VjZsUlNpMmNKZFlXRGdTMi13cEw3VEJVTWxXN3N3RlU5dU5ya0c3RFNPV25tS09lZU5HM3VkdjZZUGNDcUVSQzVpQlR5bW5mOWtqcjJidXJ4VzZCM2xHN192REY0UVRaWENEX2pzcmdER1hYWHdaZzA?oc=5",
+      "published_at": "Sun, 13 Dec 2026 04:38:05 GMT"
+    },
+    {
+      "id": "live_debed374d806",
+      "title": "Aeroderivative Gas Turbine Mechanic - LM2500 / LM6000",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 78,
+      "salary_range": "Competitive",
+      "tags": [
+        "Mechanical"
+      ],
+      "summary": "Aeroderivative Gas Turbine Mechanic - LM2500 / LM6000 Rigzone",
+      "description": "Aeroderivative Gas Turbine Mechanic - LM2500 / LM6000 Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Aeroderivative Gas Turbine Mechanic - LM2500 / LM6000 role at Rigzone covering Mechanical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Aeroderivative Gas Turbine Mechanic - LM2500 / LM6000 position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Mechanical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbXZTdDBJR3ZTVV9mR2xCMXZUNkxwM2hYOTQ0LVEzVGZ3aVJHMnJudFMxeWlXTG0tTHVmZVRyb0I0a2JLNmVnbFByVUM1a2hXTGNjcDlMcG52TThSMDVoNDNUNkZUUDBySHdUUDl0QUxqVE1jVnFDckNVVV9VakdIRWdKZ09yWW1LUmxJSDdtZVdoTGlwdmpUbUhWQ29WOS1o?oc=5",
+      "published_at": "Tue, 22 Dec 2026 21:45:02 GMT"
+    },
+    {
+      "id": "live_b7b9942b9b7d",
+      "title": "Offshore Service Technician- CFXD",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "OilGasRSS",
+      "match_score": 78,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore"
+      ],
+      "summary": "Offshore Service Technician- CFXD Rigzone",
+      "description": "Offshore Service Technician- CFXD Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Offshore Service Technician- CFXD role at Rigzone covering Offshore.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Offshore Service Technician- CFXD position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOSkNpVkM2VG1IeWVlTlFGek5oWHBvZk9mZnRyenpyUl9Db0NpOGw0LVQ0aU00b1RnT2VkbVItQ0VHbTlQYkJpRnFhYXN5NXRiTUk2NnladWJWanhxbzVVUHV1cFEzRmJnYnNlR0RWaF8tYVprZlE2TWk5VVFidExvc1pwRXM2VFRCeDkw?oc=5",
+      "published_at": "Wed, 09 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "id": "live_c3d38d537e94",
+      "title": "Rig Electrician",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 78,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Rig Electrician Rigzone",
+      "description": "Rig Electrician Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Rig Electrician role at Rigzone covering Electrical.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Rig Electrician position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Electrical.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5SNElkY29lUHZJTTRRZ28zWEhlRFJnRUtidkNVdVZfSEEtSDFqOEplWE90NU50aFJWU1h6S28zYTVjTDVERlVVVVI4WVZyUl9YOGZ3UHRPcHEyMU1McTlCN25YdjhSY3VPMTRxZlN4bWRZMmV1?oc=5",
+      "published_at": "Mon, 10 Aug 2026 07:00:00 GMT"
+    },
+    {
+      "id": "live_d86355dbe6f1",
+      "title": "Search Oil & Gas Jobs with ENI",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 78,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Search Oil & Gas Jobs with ENI Rigzone",
+      "description": "Search Oil & Gas Jobs with ENI Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Search Oil & Gas Jobs with ENI role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs with ENI position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5hSlhicE9tbnZPcngxM1o1XzF6ZVhfeHJhdTBLVTdRalpJdUZ6dWVMVUhjM3hIMmNSTFhITjdjdDJUOE1HVTF2U0l3QTZ0ckxPZVNZRXZoZjctR1U?oc=5",
+      "published_at": "Tue, 15 Sep 2026 08:42:28 GMT"
+    },
+    {
+      "id": "live_50ec98c0e610",
+      "title": "Offshore Pipefitter in , United States",
+      "company": "Energy Jobline",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "OilGasRSS",
+      "match_score": 78,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore"
+      ],
+      "summary": "Offshore Pipefitter in , United States Energy Jobline",
+      "description": "Offshore Pipefitter in , United States Energy Jobline",
+      "tailored_bullets": [
+        "Direct experience aligned with the Offshore Pipefitter in , United States role at Energy Jobline covering Offshore.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Energy Jobline,\n\nI am applying for the Offshore Pipefitter in , United States position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Energy Jobline. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQMUlmMWFFSDk2empGcW5abzI4d0s1WWZJenc5dmVwTUIzMFI3TFNfaGxTMEtVbmNUZlBxTndBVndtc2QzelJxZzgtdGhYTHN2XzF5RDgtNzBCU2pTMU9ybF9LZjM4cWI5R0hUWjI2Q183dnJJYnpzWVB0YzM3ZVczRVdn?oc=5",
+      "published_at": "Fri, 11 Dec 2026 04:41:35 GMT"
+    },
+    {
+      "id": "live_0b66cc00e63f",
+      "title": "Offshore NDT Supervisor",
+      "company": "Energy Jobline",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "OilGasRSS",
+      "match_score": 78,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore"
+      ],
+      "summary": "Offshore NDT Supervisor Energy Jobline",
+      "description": "Offshore NDT Supervisor Energy Jobline",
+      "tailored_bullets": [
+        "Direct experience aligned with the Offshore NDT Supervisor role at Energy Jobline covering Offshore.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Energy Jobline,\n\nI am applying for the Offshore NDT Supervisor position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Energy Jobline. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE02a01RUWx2TExkNzM2Tm5RU3dWcjZrQ1hFSHE2Y0JDWUN5Z0hVSVE5MHE3d0NsZ1gyc0ZpNkd0VFRWQnk1VnVtY080Y2xLTFU3ZTVHbm1zN21XT2lkTHgxZlF6ZkNGUmo3bDJCUUtsSWNZcERy?oc=5",
+      "published_at": "Tue, 15 Dec 2026 12:45:31 GMT"
+    },
+    {
+      "id": "live_a90ad5ac7954",
+      "title": "Halliburton buys Norway automated driller",
+      "company": "Upstream Online",
+      "location": "MENA / Global",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 78,
+      "salary_range": "Competitive",
+      "tags": [
+        "Drilling"
+      ],
+      "summary": "Halliburton buys Norway automated driller Upstream Online",
+      "description": "Halliburton buys Norway automated driller Upstream Online",
+      "tailored_bullets": [
+        "Direct experience aligned with the Halliburton buys Norway automated driller role at Upstream Online covering Drilling.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Upstream Online,\n\nI am applying for the Halliburton buys Norway automated driller position (MENA / Global | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Upstream Online. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOLXljamQ4d0ZJbUFuYWhnb25vNm9rdmt6SllhMDdfN1g2bHdRajF1alpSLXhRekc1MENJYjZmdFdDR0kxeVgzV0l4MWpCaml3bm5GaFhjSjgxNXJQblFaZjdxbmpPSVhXV09HU1llNm9xWEZTaVhja0l5V2ZSV2pzaHFsU1dYVndDZzI3RkVMTEp5ajlta1Q4?oc=5",
+      "published_at": "Wed, 01 Apr 2026 07:00:00 GMT"
+    },
+    {
+      "id": "live_0162174158d5",
+      "title": "Schlumberger Gets Approval to Buy Into Russia's Biggest Driller",
+      "company": "Bloomberg.com",
+      "location": "MENA / Global",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 78,
+      "salary_range": "Competitive",
+      "tags": [
+        "Drilling"
+      ],
+      "summary": "Schlumberger Gets Approval to Buy Into Russia's Biggest Driller Bloomberg.com",
+      "description": "Schlumberger Gets Approval to Buy Into Russia's Biggest Driller Bloomberg.com",
+      "tailored_bullets": [
+        "Direct experience aligned with the Schlumberger Gets Approval to Buy Into Russia's Biggest Driller role at Bloomberg.com covering Drilling.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Bloomberg.com,\n\nI am applying for the Schlumberger Gets Approval to Buy Into Russia's Biggest Driller position (MENA / Global | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Bloomberg.com. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPRGZIeEMzLUN3djZPMENzbmk3U1BLWHExcHRZV3pCTzNzMl90TGtodW5VU1hteExjNmptcTFVQ3c4NHV1QkVLaEN5WVNzY0JGWGNyV3NZZ3Z6WFBTNXBUQkZSWVpEM1M3dVB3WlRJTks1MWxiVVpUYzRPVUR4YkZteDZzVFVaMkxDV2VjVXUzVjhyNVR5YV9ZZG1DS1NJbzkzX29aUG00NTRWbzVxMTl5Q1VyX2w?oc=5",
+      "published_at": "Sat, 28 Apr 2018 07:00:00 GMT"
+    },
+    {
+      "id": "live_79bb625c6db0",
+      "title": "Oilfield service firm Halliburton is discussing commercial terms with customers for Venezuela operations",
+      "company": "BOE Report",
+      "location": "MENA / Global",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 78,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Oilfield service firm Halliburton is discussing commercial terms with customers for Venezuela operations BOE Report",
+      "description": "Oilfield service firm Halliburton is discussing commercial terms with customers for Venezuela operations BOE Report",
+      "tailored_bullets": [
+        "Direct experience aligned with the Oilfield service firm Halliburton is discussing commercial terms with customers for Venezuela operations role at BOE Report covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at BOE Report,\n\nI am applying for the Oilfield service firm Halliburton is discussing commercial terms with customers for Venezuela operations position (MENA / Global | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to BOE Report. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNU2xRREo2aVY5U1lSOUpXRS1hX0Z3aVRRRDFXSXFZZ1E4ODNEMUx6dGl1UFhVQlpsNEJ3aXp0YkZUZ196N1ZHTFdiQndsM1Rxcl9UYmNHajJLdzhOeUMza2xZVDlMTG9sR3kxRHAwaklHVkVMRktPdTFQSE1WLWVLcmw3TWMxQnA3a01xMDlmTUJLekdnRmVHRElWTlJjODJlYy1LM2dwUm91cjJndllZMTAtWWRxN2NWMXhFQkZsNXB3NWZXQnd2MEhjcEZ5eFVQUEp3OdIB2gFBVV95cUxNWnJvR2x4akFHaGM4cjlzNkwyVEdNRUhGeFZlLWVNeldGUEgzaUxLR2NLTlFxTjBpalR4TWxpR2hhRzM0Q2hGZnVqS0lRbTl1WHNmNElYanhJb0x1Z2JWMlpuaU84dG04ZjFVWTJPdl9oOEM1ME5VZ05uM0UzelZOVlZkM25IUVVCa3ZhQUhkelJGWXA0SWRLRmJZN0pDOFExY3JTd2NoVUNma01mR2UtSlRSdDZmeVpfTzJETGVwNkM5bTF1S1g0VjgyVmtxU0FOLW9IdFVtTzFsUQ?oc=5",
+      "published_at": "Tue, 21 Apr 2026 07:00:00 GMT"
+    },
+    {
+      "id": "live_72ab30145f89",
+      "title": "Oilfield services firm SLB names new chief strategy, performance officer",
+      "company": "BOE Report",
+      "location": "MENA / Global",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 78,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Oilfield services firm SLB names new chief strategy, performance officer BOE Report",
+      "description": "Oilfield services firm SLB names new chief strategy, performance officer BOE Report",
+      "tailored_bullets": [
+        "Direct experience aligned with the Oilfield services firm SLB names new chief strategy, performance officer role at BOE Report covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at BOE Report,\n\nI am applying for the Oilfield services firm SLB names new chief strategy, performance officer position (MENA / Global | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to BOE Report. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQOG91T0NZRjdJOFNxNW93N09xblV1Wk5pY0hIeW5GaDFyMFVXcUFueHRkSHFtNThsTHBTUE50MlNIeU1SRTZxbFp2b2poZlc3TThEQVJYNXc3LVhzYU1PN2xkU1ZsM1Foemlzcl9IaXVXX2hnVWprb0IyYkMyeXZsQy0wbG5MT2o3TjJfZ0ZJS2paYXBHZnBndjhGSV9RXy0xQWtTWkY5Ti3SAa4BQVVfeXFMTkNZSjBvTDQtWmhRMEptTlRaWm5mSDNmVFpMNW1LcFR0WnpleGFuQmItV2pCbWZyVTZDdF8xbFoxdGVZVTJiYm9zN1k1RFNXbHE2Q1BPQlJNTlhaMHpBU3M2UkRtTmZBbEFTZ3dZQmdrTExHOXEyLVF2c0paaUFiSlNOX2JYcmZWejVIS3MtTVB5UVh0SzljVzRIUVZiUmdPUHRWRFRDc2p3UFh6WlRn?oc=5",
+      "published_at": "Fri, 14 Feb 2025 08:00:00 GMT"
+    },
+    {
+      "id": "live_8659622c3703",
+      "title": "Tamarack Valley Sells First SLB From a North American Oil Producer",
+      "company": "Bloomberg",
+      "location": "MENA / Global",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 75,
+      "salary_range": "Competitive",
+      "tags": [],
+      "summary": "Tamarack Valley Sells First SLB From a North American Oil Producer Bloomberg",
+      "description": "Tamarack Valley Sells First SLB From a North American Oil Producer Bloomberg",
+      "tailored_bullets": [
+        "Direct experience aligned with the Tamarack Valley Sells First SLB From a North American Oil Producer role at Bloomberg supporting safe field operations and technical execution.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Bloomberg,\n\nI am applying for the Tamarack Valley Sells First SLB From a North American Oil Producer position (MENA / Global | Full-Time). My hands-on field background aligns well with the operational demands of this role.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Bloomberg. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPcG5kb2lpQnRBNmxVU0F6ZFpFd2FVQUlWWi1FOGlHa3RLbDBpUFRBb01oZTQ3M09kZ2VGZ1V4YzFzLS1zNWxaV2h6SmplQ3d5M1BNWE1rVDEyRW8zS1ZGMHc1YThQMUZKcXlEUmVtWHFEbDcyY3JOdHV3NGZQUG1qRUpUcjAzSmhkcm5ET3VTbjhfdnVEM0U4ZGNoUkVEVnkyUWs4RHNHTkNBaEVlS0NacjFxdEo?oc=5",
+      "published_at": "Wed, 02 Feb 2022 08:00:00 GMT"
+    },
+    {
+      "id": "live_3ff1d9f832df",
+      "title": "hse training Jobs with Saudi Aramco (Asc)",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 74,
+      "salary_range": "Competitive",
+      "tags": [
+        "HSE"
+      ],
+      "summary": "hse training Jobs with Saudi Aramco (Asc) Rigzone",
+      "description": "hse training Jobs with Saudi Aramco (Asc) Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the hse training Jobs with Saudi Aramco (Asc) role at Rigzone covering HSE.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the hse training Jobs with Saudi Aramco (Asc) position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in HSE.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNSFJYaXVVUGlneFhFVWw3UlZ5b1ozYk1lNldmZ2ViMXhYbHBvTURhamtYREFIRVpvQjFENnNkblR5ck1ZNmxCeW16WEpDVVExUWVCMlNVV3otSWxJZTVBaXJlMjFsajJQZzVaakFoOC1adktLdFp2dkZ1SUdvb01sbGo1dlVBdw?oc=5",
+      "published_at": "Mon, 21 Dec 2026 20:26:49 GMT"
+    },
+    {
+      "id": "live_9f14e78f7d63",
+      "title": "Offshore Jack-Up Assistant Driller - Contract",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "OilGasRSS",
+      "match_score": 73,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore",
+        "Drilling"
+      ],
+      "summary": "Offshore Jack-Up Assistant Driller - Contract Rigzone",
+      "description": "Offshore Jack-Up Assistant Driller - Contract Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Offshore Jack-Up Assistant Driller - Contract role at Rigzone covering Offshore, Drilling.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Offshore Jack-Up Assistant Driller - Contract position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore, Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQQzh5N2xfRG5PSV92YmhCWUZORDIxb2NVRjVpWWJzb1FTbkZPX3VRTDkzTV95U0gyXzJ3TG9HajJzTjFWeUtyVlRLNXhyWGFGTjBLeW1YM1h4MDZHYzFYa25EVW4yaVZqZUJQYjgzdjhnMlV2LWxuRWVqVzR1T0xrb2dYV3dzd0E0ZDZOQUdYaElrZ0VxQjk0Yw?oc=5",
+      "published_at": "Fri, 04 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "id": "live_c1965ce3cb45",
+      "title": "Featured Employer: Songa Offshore | Oil & Gas Jobs",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "OilGasRSS",
+      "match_score": 73,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore",
+        "Oil & Gas"
+      ],
+      "summary": "Featured Employer: Songa Offshore | Oil & Gas Jobs Rigzone",
+      "description": "Featured Employer: Songa Offshore | Oil & Gas Jobs Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Featured Employer: Songa Offshore | Oil & Gas Jobs role at Rigzone covering Offshore, Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Featured Employer: Songa Offshore | Oil & Gas Jobs position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore, Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBkai1yR18zb1hrMEZFaUtFRGRoeGpubVEzOFFMMUhUMDR4TC1mYkFHRzNwcFJHaFUwSEZkdzA0QmxyQnVEWTNXRUxGSWt6aWxyaElVQkd4bEtKWlZPZDQ4MGpPQXY1MUdJMF84UmV3?oc=5",
+      "published_at": "Fri, 03 Mar 2023 10:44:21 GMT"
+    },
+    {
+      "id": "live_0531255ebbd4",
+      "title": "Search Oil & Gas Jobs",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Search Oil & Gas Jobs Rigzone",
+      "description": "Search Oil & Gas Jobs Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Search Oil & Gas Jobs role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0xWnZReFpIWVJwV2huSUh3WWpMUlRlVWk4dVNqUG5idENNTEJLcjl1aklpeUpXM21LNXNWbHJSNDB2Snc0TE9tUW1EemsxZm5mLU1JVWQyMkFoWnM?oc=5",
+      "published_at": "Mon, 30 Mar 2020 08:08:35 GMT"
+    },
+    {
+      "id": "live_8c125d07fc1b",
+      "title": "offshore Jobs in Kuwait City, Kuwait",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Gulf",
+      "rotation": "Offshore Shift",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore"
+      ],
+      "summary": "offshore Jobs in Kuwait City, Kuwait Rigzone",
+      "description": "offshore Jobs in Kuwait City, Kuwait Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the offshore Jobs in Kuwait City, Kuwait role at Rigzone covering Offshore.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the offshore Jobs in Kuwait City, Kuwait position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPRW1VSG5WamFJMWFFdW1ac1pkZWtfQ2ZQTlNNc1U5Ujg1eWRlNG5OTjBIQWpDZ3E2U0NXLTREamNkT0s4QWFWY1l5dFc1SGpVSWpDaXF6MGtSSEV6LWFkWnQwRkREa1QzamFrUUh5MWpSZkFXZ293ZEZwMXpQZ3ZQUnlLX2Z5XzZ1SGNVOVNCUi1wLXNBWTFjVDRFSWs5NXRHLWdxZk1tUWJWOTM1R3Jnb1U4cVUxajQtX0NQZ1FrWGhjejFFLVFsYzlDS2tELUtH?oc=5",
+      "published_at": "Fri, 18 Dec 2026 23:52:33 GMT"
+    },
+    {
+      "id": "live_2dae711c924d",
+      "title": "offshore Jobs in Mesaieed",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore"
+      ],
+      "summary": "offshore Jobs in Mesaieed Rigzone",
+      "description": "offshore Jobs in Mesaieed Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the offshore Jobs in Mesaieed role at Rigzone covering Offshore.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the offshore Jobs in Mesaieed position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNa1RnWEltMkpXRXlPaWJsR2NLVWZIN2hIdFdJMG1LWHN1eFdPcWFiODhaZ0FzMGpkNUZSZG1CMjR6WHJmenh4R1lEY0JpeXliX2w1TVJSeDV1eFJ4bDF0QW1YREtMRzFfaTNqZlNIcTZNclo2QTNWam1EanJnQWR1bGNucjEyaVN3QjdPVHhmNVVpN1V3RVd0YzBHMDBydFNnWDhodS1jQ1g0UQ?oc=5",
+      "published_at": "Mon, 21 Dec 2026 11:34:51 GMT"
+    },
+    {
+      "id": "live_189728d681ff",
+      "title": "offshore Jobs",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore"
+      ],
+      "summary": "offshore Jobs Rigzone",
+      "description": "offshore Jobs Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the offshore Jobs role at Rigzone covering Offshore.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the offshore Jobs position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPb2NaZEQ3Z3FZMTNqdHJiSlJnSWxibVVvLWlQTnpzWWZxTW9KRGJIWW1PVGhVUDhIcjVKWVR1TFNTS1JYVW41eExzSkZIXzMtZ3doTDZyTDJ4TWFRVlZBWjgzRU96dVlVX0ZhZHp6bkk3aXNMdWVKQjlzemR0R1lEMQ?oc=5",
+      "published_at": "Fri, 18 Dec 2026 03:31:18 GMT"
+    },
+    {
+      "id": "live_1383e4bed8a8",
+      "title": "refinery Jobs in Doha",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "refinery Jobs in Doha Rigzone",
+      "description": "refinery Jobs in Doha Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the refinery Jobs in Doha role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the refinery Jobs in Doha position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE16b0VPeC1nOTQtYXpOX2dmaEFKSHdCdTZoeDVmMjVSWFIybVVrejQ0c0luZzZDTVNqNklueUhBYkk0ZktmTG85WEx6bFZIVV9tLThzUzd2U01jQm04T0dmNVAycUt4V3ZvSGlDNA?oc=5",
+      "published_at": "Wed, 20 May 2026 07:00:00 GMT"
+    },
+    {
+      "id": "live_05c617b01240",
+      "title": "Contracts Analyst- Subsea",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore"
+      ],
+      "summary": "Contracts Analyst- Subsea Rigzone",
+      "description": "Contracts Analyst- Subsea Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Contracts Analyst- Subsea role at Rigzone covering Offshore.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Contracts Analyst- Subsea position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPbHNnX3RwbjF0YzZpNkFvUjZ1NV9yMWU1X0Ixa0FVdU1uMElhVmVuUkN2QjR2TEZ0cmI1ZmhJN3FVdHA5cHBpZVJYSkxjMXBHeUZGazdtZXhqWlNnaWczbXhaVzRLNzJaUXQzX2g4dnlUOXIzalNnazQteC1YNTZfd0Fn?oc=5",
+      "published_at": "Thu, 10 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "id": "live_5309733753c9",
+      "title": "Search Oil & Gas Jobs with Dnv-Qatar",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Search Oil & Gas Jobs with Dnv-Qatar Rigzone",
+      "description": "Search Oil & Gas Jobs with Dnv-Qatar Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Search Oil & Gas Jobs with Dnv-Qatar role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs with Dnv-Qatar position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE95UzBhYzBpZjY4T25MRWJ4d1BaNW1NUkIwbG16aW56LUVNUDRORWpBMGxwMzZ6MXJIdmRzdFMxUFNmTlctWXoxV2oxaEFBeFFvd1g2Vi1RU2RHUWlqcFYwMnFqTQ?oc=5",
+      "published_at": "Wed, 25 Nov 2026 08:00:00 GMT"
+    },
+    {
+      "id": "live_192450f2c608",
+      "title": "Search Oil & Gas Jobs in New Orleans",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Search Oil & Gas Jobs in New Orleans Rigzone",
+      "description": "Search Oil & Gas Jobs in New Orleans Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Search Oil & Gas Jobs in New Orleans role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs in New Orleans position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9JMUNaRnlYQWljaDNqLV9GTjZOQmE3V2NPOGQtR19zVnNvMzIwY2tfMWZFdVBTb0VCbnhNNmRYU3Q1RmtJamZaVk9JVTdSeXMtUGhaX0M0WHJNSlJrdkNTTy1CdXQyUQ?oc=5",
+      "published_at": "Fri, 11 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "id": "live_a318d2e08ce2",
+      "title": "Search Oil & Gas Jobs in Austin",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Search Oil & Gas Jobs in Austin Rigzone",
+      "description": "Search Oil & Gas Jobs in Austin Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Search Oil & Gas Jobs in Austin role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs in Austin position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5HQUo1OW9zX3hURHdWOV80YWFRNGU1ZVk5V3BTblg2TlNHanNQSGJDdmN5M3BnR2JNTE10VUppckFfZnBFVVNDdE9LblpBTzEwWW9nZ2dTOWVzNXRQR3Ew?oc=5",
+      "published_at": "Mon, 25 May 2020 00:16:04 GMT"
+    },
+    {
+      "id": "live_69ee952a479d",
+      "title": "drilling Jobs",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Drilling"
+      ],
+      "summary": "drilling Jobs Rigzone",
+      "description": "drilling Jobs Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the drilling Jobs role at Rigzone covering Drilling.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the drilling Jobs position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE50SUhpYUU0UThHSzNTTzc4YnFFSkNpb2ppQlFEM2hUX0ZoMDdvdjdlU1hVYUNhZGdXbHdzczU4TEJjT1U5TVVlRWx0WWhuaXZCMEJCaU43T0dDTFczM0I3RA?oc=5",
+      "published_at": "Tue, 14 Jan 2020 20:56:20 GMT"
+    },
+    {
+      "id": "live_30ee14a1d25d",
+      "title": "Search Oil & Gas Jobs in Midland",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Search Oil & Gas Jobs in Midland Rigzone",
+      "description": "Search Oil & Gas Jobs in Midland Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Search Oil & Gas Jobs in Midland role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs in Midland position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5LcFBkcDlrNGgyMlBoWmZqVW1OMkVLcnhwYmd3eTh2MWZyVU8zU3A3bVRxcmNpTmc2Z180eGJGN3NfRjh4LWFLZU5LckIxWmJhX1ljU0dTRGIwUEpiblBmZw?oc=5",
+      "published_at": "Sun, 29 Mar 2020 10:37:46 GMT"
+    },
+    {
+      "id": "live_243de7a0e2e3",
+      "title": "Browse Jobs for Oil and Gas Professionals by Category",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Browse Jobs for Oil and Gas Professionals by Category Rigzone",
+      "description": "Browse Jobs for Oil and Gas Professionals by Category Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Browse Jobs for Oil and Gas Professionals by Category role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Browse Jobs for Oil and Gas Professionals by Category position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBDRWZCeWlxRWhzWGlvV2g4UXdod2lxSVFqUDZrckhwT2RST0RxbFI3M21TYW11Q1BEQk9VVUhLbnUyM2FmNm1abW4zUEJpSTR4VXRIcUlPNA?oc=5",
+      "published_at": "Sat, 17 Jun 2017 17:41:37 GMT"
+    },
+    {
+      "id": "live_6c7fd9b310be",
+      "title": "Assistant Driller - St. John's",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Drilling"
+      ],
+      "summary": "Assistant Driller - St. John's Rigzone",
+      "description": "Assistant Driller - St. John's Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Assistant Driller - St. John's role at Rigzone covering Drilling.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Assistant Driller - St. John's position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1JTGdaSlgybnBTRlJsS3RYM3pkc1VlZVNURmJGc2M2dEgxbnV6R3NOaTVXYzNabmFnUkJweVpCanhxME5idEo4LWs1OUh1d2dtTnJGTVpmNWJxVnBteFFRUjcxSHdOa01SRVFoNVFHMGs1b05lZ000?oc=5",
+      "published_at": "Mon, 10 Aug 2026 07:00:00 GMT"
+    },
+    {
+      "id": "live_eb9b249adc80",
+      "title": "Search Oil & Gas Jobs in Suriname",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Search Oil & Gas Jobs in Suriname Rigzone",
+      "description": "Search Oil & Gas Jobs in Suriname Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Search Oil & Gas Jobs in Suriname role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs in Suriname position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9hU0RTX2NuMFVMa0JyNDVzT0FLU0w1WFBEYkdsMmNmMUNuUFRiVE5HVDhZTEpoWkJ0YWtaSjhvZFJmc0cyWW1KTVZiX18xTFNvVkxiSXhuT2RVQlhRM2hKa3p3?oc=5",
+      "published_at": "Tue, 06 Oct 2020 16:28:23 GMT"
+    },
+    {
+      "id": "live_f1c4c7108f26",
+      "title": "Search Oil & Gas Jobs in Aberdeen",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Search Oil & Gas Jobs in Aberdeen Rigzone",
+      "description": "Search Oil & Gas Jobs in Aberdeen Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Search Oil & Gas Jobs in Aberdeen role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs in Aberdeen position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1ZekRGVmRGTDd4SnR6ai1nYUNFajFFVkNaSXlmQXJlWGNWcVp5NmIxdndKN21XVjJhbkNVWTh1NzJoSWpqdUlybXVFWEZGQi1GLTE4T2d2SXpIb3kySFFMUlVn?oc=5",
+      "published_at": "Wed, 08 Apr 2020 15:45:07 GMT"
+    },
+    {
+      "id": "live_7c7b64bd4f2e",
+      "title": "Drilling and Rig Job Titles and Skill List",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Drilling"
+      ],
+      "summary": "Drilling and Rig Job Titles and Skill List Rigzone",
+      "description": "Drilling and Rig Job Titles and Skill List Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Drilling and Rig Job Titles and Skill List role at Rigzone covering Drilling.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Drilling and Rig Job Titles and Skill List position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBnUU1PVndEV2s5Z0ZhOUxwWGdIaGYzS19WOWpqMVMyQkhMdFp1bWRmaV94V2JadV9lREt6WEI2aTMwMkFuVWRRLUQ0eEtqck9YYURlRU5vVVQzZFp5aUROOHZNYmNsZ2YwckhxdWh4YWpWMG5JeVpCYQ?oc=5",
+      "published_at": "Thu, 08 Aug 2019 19:07:42 GMT"
+    },
+    {
+      "id": "live_8d7415cdfee0",
+      "title": "Search Oil & Gas Jobs in Phoenix",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Search Oil & Gas Jobs in Phoenix Rigzone",
+      "description": "Search Oil & Gas Jobs in Phoenix Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Search Oil & Gas Jobs in Phoenix role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs in Phoenix position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE42Y1ZBdE15RVZXNkNueGVjTVZvT0Q2WGpBVkVUWXdkdURBZ1VMUG0zd241XzVrV3dXRE9rUngxR1ExeVdzdHFjSzhFNXVRSHdfWFRJdHl5cFVFdEVoakJIXw?oc=5",
+      "published_at": "Wed, 09 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "id": "live_435f0c789d25",
+      "title": "Search Oil & Gas Jobs in Basra",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Search Oil & Gas Jobs in Basra Rigzone",
+      "description": "Search Oil & Gas Jobs in Basra Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Search Oil & Gas Jobs in Basra role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs in Basra position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5oZjd5N3BZYTN4SnZHNjVpRUJjRXJFbjBVcmp0eXJTVHJPMEtfSGJFd3V0aFpXdHhzOUREVWVsSERfT1I1c3gzMFlfbTFwME40dFpjX0lQSmlGNkFuOXc?oc=5",
+      "published_at": "Sat, 28 Mar 2020 11:00:05 GMT"
+    },
+    {
+      "id": "live_5472cc4c10b3",
+      "title": "Search Oil & Gas Jobs in Brazil",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Search Oil & Gas Jobs in Brazil Rigzone",
+      "description": "Search Oil & Gas Jobs in Brazil Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Search Oil & Gas Jobs in Brazil role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs in Brazil position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1jc25hLVBYaHVWdlhleks2eW83ZWEzVVNjWGdmdkNuSms1S0RUcDhGYWhQUTdPRXNWamxqNEg1WjhZU2RiLVlIalZkWVdZWGdPSklOY0hRRmdKQWJyOXRR?oc=5",
+      "published_at": "Sun, 26 Apr 2020 18:21:29 GMT"
+    },
+    {
+      "id": "live_f21b2b80a620",
+      "title": "Search Oil & Gas Jobs in Mexico and 0 to 4 years Experience",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Search Oil & Gas Jobs in Mexico and 0 to 4 years Experience Rigzone",
+      "description": "Search Oil & Gas Jobs in Mexico and 0 to 4 years Experience Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Search Oil & Gas Jobs in Mexico and 0 to 4 years Experience role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs in Mexico and 0 to 4 years Experience position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9leVVaLU1VYjJKeURGSVVZXzZkSFhMOUhsNE5nMkZWLW9wSnV0VWI2bldPVjJsY1prN0IwNkxzOGhxemlKdTI3YnhEeGNtZVViYWRWbkg4RnVqbVZlWTVXeXF0TXJYSU1y?oc=5",
+      "published_at": "Sat, 27 Aug 2022 04:53:54 GMT"
+    },
+    {
+      "id": "live_036f91e045e2",
+      "title": "ROUSTABOUT, Jobs",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Drilling"
+      ],
+      "summary": "ROUSTABOUT, Jobs Rigzone",
+      "description": "ROUSTABOUT, Jobs Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the ROUSTABOUT, Jobs role at Rigzone covering Drilling.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the ROUSTABOUT, Jobs position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBLU09lQkFxb3lrQnU4LXR6OVAxeEt3aU0yTTlRSlRFdG0yaXpPeXBhalAtSy1aM0hFbzdCVWRvSmlkalRIdHhjSmlfMy1sOXA1OC1ma20wb0JzYURyZ3BkRW1WajlRRWc?oc=5",
+      "published_at": "Sat, 06 Jun 2020 19:00:41 GMT"
+    },
+    {
+      "id": "live_a770737de88f",
+      "title": "Oil & Gas Jobs and News. Rigzone Empowers Professionals in Oil and Gas",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Oil & Gas Jobs and News. Rigzone Empowers Professionals in Oil and Gas Rigzone",
+      "description": "Oil & Gas Jobs and News. Rigzone Empowers Professionals in Oil and Gas Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Oil & Gas Jobs and News. Rigzone Empowers Professionals in Oil and Gas role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Oil & Gas Jobs and News. Rigzone Empowers Professionals in Oil and Gas position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1OZU0yRk5WUDhIWWlPUExyMEFuNnhraGFndG9kaWoyU0trUXhpMnFhYmtMV1pFSkczMkhXN0xhMEttdTE0RlNSTy1KYmlaR2FJUzZNdkV6UWluRGdfQUQxTWF2RGJnaXd3bGwxOGZRbXJfWnhTdGc?oc=5",
+      "published_at": "Wed, 21 Oct 2026 22:00:18 GMT"
+    },
+    {
+      "id": "live_05de0f66bd72",
+      "title": "Search Oil & Gas Jobs in Angola",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Search Oil & Gas Jobs in Angola Rigzone",
+      "description": "Search Oil & Gas Jobs in Angola Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Search Oil & Gas Jobs in Angola role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs in Angola position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE82SkN6cGV0RE1LRElDbW55c0s1T0ZvSXNaT3NmRldvcUtvajhBZVlBVzFnRUIxaFZGX28xbkh1SnRzMVNkRDVwQ0llaFRPZWIwUVQ1OUdmOURMREhIY2NN?oc=5",
+      "published_at": "Sun, 26 Apr 2020 18:22:01 GMT"
+    },
+    {
+      "id": "live_09c87c0ba261",
+      "title": "OPERATOR (PS02) - Offshore",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore"
+      ],
+      "summary": "OPERATOR (PS02) - Offshore Rigzone",
+      "description": "OPERATOR (PS02) - Offshore Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the OPERATOR (PS02) - Offshore role at Rigzone covering Offshore.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the OPERATOR (PS02) - Offshore position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1vWVA0WExhSi0tYlB6cm5ocGZsdmp1X3RLSUhyU2ZVdVl6TTV0VmdNZHU4LVczNVVETnluRGNXOEd2MVlYemtEMFYwalpsMVVFOXMtM0RjYXIzaE1zMlA5al9QbWd4RGRlNXNBOXRmNk5QQQ?oc=5",
+      "published_at": "Thu, 23 Apr 2026 10:25:35 GMT"
+    },
+    {
+      "id": "live_1c0fb576860a",
+      "title": "Search Oil & Gas Jobs in Norway",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Search Oil & Gas Jobs in Norway Rigzone",
+      "description": "Search Oil & Gas Jobs in Norway Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Search Oil & Gas Jobs in Norway role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs in Norway position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1mZjZHQXdVc2NYalpJd0pnQVZCOTgzSk9jZWlzaWpBVFcxQ0p1X1ZoY2xRaUVaakhLYjk5UmJYZlJ4SXNvTXRTSzdNMXp3YjlyYWZ6OWpTQkNpWWtGNEM0?oc=5",
+      "published_at": "Wed, 16 Sep 2020 12:10:39 GMT"
+    },
+    {
+      "id": "live_f0b44d03fad3",
+      "title": "Search Oil & Gas Jobs in Houston",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Search Oil & Gas Jobs in Houston Rigzone",
+      "description": "Search Oil & Gas Jobs in Houston Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Search Oil & Gas Jobs in Houston role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs in Houston position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBtSG1mQWl2YjFxdm5RcFduQ3pLMG5EMElneVBZZ245QjdWb0UtUTh2Y0pOSG9scVZWbkFNd2xZTlV2dFZWWjc2eVp5QjZpYmx2cFRoV0xKdmg0QWNXU0ZQcA?oc=5",
+      "published_at": "Tue, 01 Sep 2020 21:56:02 GMT"
+    },
+    {
+      "id": "live_2f36727ece4f",
+      "title": "Search Oil & Gas Jobs in Qatar",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Search Oil & Gas Jobs in Qatar Rigzone",
+      "description": "Search Oil & Gas Jobs in Qatar Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Search Oil & Gas Jobs in Qatar role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs in Qatar position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9JeXNwSUY3QVhoN25BMk41Ul9OdExiekw4emFqdzhESm5EVjV3UENsVnFoR1dqdXliR3JhX1JnLWJzeVFzYUZfSE9MWGdTQzVXLUljVVIzVVgtak1hNFE?oc=5",
+      "published_at": "Sun, 26 Apr 2020 18:11:45 GMT"
+    },
+    {
+      "id": "live_c8ce9dd00705",
+      "title": "Search Oil & Gas Jobs in Maracaibo",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Search Oil & Gas Jobs in Maracaibo Rigzone",
+      "description": "Search Oil & Gas Jobs in Maracaibo Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Search Oil & Gas Jobs in Maracaibo role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs in Maracaibo position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBDSEhvOHJaVkd2M3dVMG9PQWhpU2I1Z0dJZVBBMTRZTFhnRHJWWThBWnVXQk1xcHNMQ0djX3V0SHJrUkRCTnRySlZ1Q3AwVWJKbTJqVUJrRHB2Yko4SUJ5clhTdw?oc=5",
+      "published_at": "Sat, 24 Oct 2026 07:00:00 GMT"
+    },
+    {
+      "id": "live_71c6c2cc7af3",
+      "title": "Search Oil & Gas Jobs in Philadelphia",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Search Oil & Gas Jobs in Philadelphia Rigzone",
+      "description": "Search Oil & Gas Jobs in Philadelphia Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Search Oil & Gas Jobs in Philadelphia role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs in Philadelphia position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5Uc1BUbWRMMEtYdUtsbU9EbFRnUm11ak1hQmxUell1cFJuWXpTY1o4a0Jmc0F2aV9RM0s3ZlhlWmxEWHdBeEZzTnN3SjN5bnVkMXF4QjRydld4UUctd0JHQjRVdmRXOVE?oc=5",
+      "published_at": "Tue, 22 Sep 2026 07:00:00 GMT"
+    },
+    {
+      "id": "live_d4012dc61d8e",
+      "title": "Search Oil & Gas Jobs in Houma",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Search Oil & Gas Jobs in Houma Rigzone",
+      "description": "Search Oil & Gas Jobs in Houma Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Search Oil & Gas Jobs in Houma role at Rigzone covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Search Oil & Gas Jobs in Houma position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE12NHF4N18tOU5uZ3ZaN0JRNE90YVJhelBaTjB4QVpkSVZ6SW1mcUZCeExCeC0wTXJPNHpNb3hCLXZSMDdtMy1GZ3pMTTd6QlVOdU9JTFJSOHpBeXVnZEE?oc=5",
+      "published_at": "Sat, 28 Mar 2020 15:14:04 GMT"
+    },
+    {
+      "id": "live_fa9cb07d592c",
+      "title": "Senior Medical Director, Early Pipeline Immunology, GPS in , United States",
+      "company": "Energy Jobline",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Senior Medical Director, Early Pipeline Immunology, GPS in , United States Energy Jobline",
+      "description": "Senior Medical Director, Early Pipeline Immunology, GPS in , United States Energy Jobline",
+      "tailored_bullets": [
+        "Direct experience aligned with the Senior Medical Director, Early Pipeline Immunology, GPS in , United States role at Energy Jobline covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Energy Jobline,\n\nI am applying for the Senior Medical Director, Early Pipeline Immunology, GPS in , United States position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Energy Jobline. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVlVzb1VzVjIxQzd5YjBHVkJnVUpTRVJKNmpQMkx6SWtFYkItblVTX2dLektQcWwxU1R6UTRZMzRSQ1BVZ1JTMGREZWNSX2YwMTcxNjU1UEltd0VkaDFqVnI4enJNLUdfYWlrVld1ellUNnRjYTdLTlVuZU1hV2w5LUE5bmMzZ3RIb005VTdsVUtKbkl1OTdCbGhRMWJxd1Y0bE45ak5FOEdXS3U3XzE0?oc=5",
+      "published_at": "Mon, 14 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "id": "live_42e3af85c4d4",
+      "title": "Pipeline CAD Specialist in Orlando",
+      "company": "Energy Jobline",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Pipeline CAD Specialist in Orlando Energy Jobline",
+      "description": "Pipeline CAD Specialist in Orlando Energy Jobline",
+      "tailored_bullets": [
+        "Direct experience aligned with the Pipeline CAD Specialist in Orlando role at Energy Jobline covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Energy Jobline,\n\nI am applying for the Pipeline CAD Specialist in Orlando position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Energy Jobline. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBiLUNQekxrR0RqaVVMSHB6N3Bid3VlY3VfUUE1Rl9XdkVtOU5GVTVaQjBsYW9fX2lJYkp3a0oxZk1JTk4zX1RUeDJVRHZsbktURlkwYUtBeWZ5ODk1c2JnbVZ3OHNsNmt0dWdQcmdHaHJvc1ZwZ1FleEZMWHlEblU?oc=5",
+      "published_at": "Thu, 17 Dec 2026 22:43:38 GMT"
+    },
+    {
+      "id": "live_a1545e5954ba",
+      "title": "Quality Inspector EDH Quality Control Offshore in , United States",
+      "company": "Energy Jobline",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore"
+      ],
+      "summary": "Quality Inspector EDH Quality Control Offshore in , United States Energy Jobline",
+      "description": "Quality Inspector EDH Quality Control Offshore in , United States Energy Jobline",
+      "tailored_bullets": [
+        "Direct experience aligned with the Quality Inspector EDH Quality Control Offshore in , United States role at Energy Jobline covering Offshore.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Energy Jobline,\n\nI am applying for the Quality Inspector EDH Quality Control Offshore in , United States position (Worldwide | Offshore Shift). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Energy Jobline. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPX2lDdlUwZFNyRXRJT3VsamVtak5aZGg4Mm9xa2Rsbk1PRVRyOUYwemI1Sm9DbjFBNDlCbUhmczdoenBfRlhwZm96WWtobWpCc0xnT19aemQ4VHEwa2ZfUElnSDZqTVhHeGxsdXgyVWYxVFhFcUsyN2V4azZCUUh2ejdyV2U4NVhfc2psQjV0SnlKVy1MMXdreElhcS1Zc2VkWGtfSjdn?oc=5",
+      "published_at": "Wed, 16 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "id": "live_232384fc74a0",
+      "title": "Helper - Geotechnical & Geothermal Drilling/Fusion in , United States",
+      "company": "Energy Jobline",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Drilling"
+      ],
+      "summary": "Helper - Geotechnical & Geothermal Drilling/Fusion in , United States Energy Jobline",
+      "description": "Helper - Geotechnical & Geothermal Drilling/Fusion in , United States Energy Jobline",
+      "tailored_bullets": [
+        "Direct experience aligned with the Helper - Geotechnical & Geothermal Drilling/Fusion in , United States role at Energy Jobline covering Drilling.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Energy Jobline,\n\nI am applying for the Helper - Geotechnical & Geothermal Drilling/Fusion in , United States position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Drilling.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Energy Jobline. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPVVBUVU5WRGFhNXZhRWFVQzV6TFJvajN5YldmdkFoSVMzLTBuZ2pRYzZaZTFuZWh4MXE3WjlRVzR3LXZ4X1ZXRTN3Y05pQmM4Rm1OUWFkdDdwaFRFaEFxVjRtbUFHTGJWMjROMm9VV19kWG1qNzdoQ2tRZ0V6cHNoTUtoUEJiWldyQkJzWEd0SE83OE9JT1BQUEk0d284OFpKTjMyUFBn?oc=5",
+      "published_at": "Thu, 12 Nov 2026 08:00:00 GMT"
+    },
+    {
+      "id": "live_66eb5cfbf464",
+      "title": "CCTV Pipeline Lead Inspector in West Palm Beach",
+      "company": "Energy Jobline",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "CCTV Pipeline Lead Inspector in West Palm Beach Energy Jobline",
+      "description": "CCTV Pipeline Lead Inspector in West Palm Beach Energy Jobline",
+      "tailored_bullets": [
+        "Direct experience aligned with the CCTV Pipeline Lead Inspector in West Palm Beach role at Energy Jobline covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Energy Jobline,\n\nI am applying for the CCTV Pipeline Lead Inspector in West Palm Beach position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Energy Jobline. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQR1BWMFJhaTRTUEFzcS1ud2taSkZLT2F2NXB4TzhzQjI0XzRkU2pidVB4SXg1ZDJZOU5TeTFsTkV2cl94bEsxXzg1aUxVV0piaVBoZE9sZ0FuaXp6RW1nZk9rN3ZnQ1NPZHRfbWExSFhsVFpjZ1RPNVNrMlA2cnhOM1JEV0dwTUlXSEFrb3JVUXQ?oc=5",
+      "published_at": "Thu, 26 Nov 2026 08:00:00 GMT"
+    },
+    {
+      "id": "live_d724a1ba2562",
+      "title": "Remote Enterprise SDR: Executive Outreach & Pipeline in , United States",
+      "company": "Energy Jobline",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Remote Enterprise SDR: Executive Outreach & Pipeline in , United States Energy Jobline",
+      "description": "Remote Enterprise SDR: Executive Outreach & Pipeline in , United States Energy Jobline",
+      "tailored_bullets": [
+        "Direct experience aligned with the Remote Enterprise SDR: Executive Outreach & Pipeline in , United States role at Energy Jobline covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Energy Jobline,\n\nI am applying for the Remote Enterprise SDR: Executive Outreach & Pipeline in , United States position (Worldwide | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Energy Jobline. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNcWhIcUR4VGtzS0ZPaXJuY3FwN2JfSUJtTHlFLUFnQm5laEh5U1RySS1acy0wSF9ELUJla1dMOEN3UU9PTmVqN01fNFM4TkZQTkNaNkF1a19IdWdrZmJMdTFqZ1NGLU90ZXdKU2IyYVM0TGFOUG0zRVBEYjdPRE54VUFTSzlpTGRxT2Y2ck53RDRVZkxid2RfZlN3SUlRS1c2Nkg1N3ZkRGxEUQ?oc=5",
+      "published_at": "Fri, 18 Dec 2026 09:51:52 GMT"
+    },
+    {
+      "id": "live_622e3ce14341",
+      "title": "RigLogix Offshore Rig News Roundup",
+      "company": "Westwood Global Energy Group",
+      "location": "MENA / Global",
+      "region": "Worldwide",
+      "rotation": "Offshore Shift",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Offshore"
+      ],
+      "summary": "RigLogix Offshore Rig News Roundup Westwood Global Energy Group",
+      "description": "RigLogix Offshore Rig News Roundup Westwood Global Energy Group",
+      "tailored_bullets": [
+        "Direct experience aligned with the RigLogix Offshore Rig News Roundup role at Westwood Global Energy Group covering Offshore.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Offshore Shift).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Westwood Global Energy Group,\n\nI am applying for the RigLogix Offshore Rig News Roundup position (MENA / Global | Offshore Shift). My hands-on experience aligns with your requirements in Offshore.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Westwood Global Energy Group. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPUEJybXl5MmVZTmxpM092UUpURVl2T3RjeUdLNDVtQzBqM1Q5SXdyMGRNNlZVOGJOZGpmYmozekRNck1mQ0gtUzRCQWdsakM5RlRGV2k0MGd0WEtuQ0tMQjNYcUhFUl96ZWR2azNfQUNlODlyRlR3Qnh6OGJHUUl5ZTE0cWRpR28ybWd1bk9B?oc=5",
+      "published_at": "Fri, 04 Dec 2026 08:00:00 GMT"
+    },
+    {
+      "id": "live_43d381c3760e",
+      "title": "Venezuela oilfield hiring picks up as first wave of investment builds",
+      "company": "Reuters",
+      "location": "MENA / Global",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Venezuela oilfield hiring picks up as first wave of investment builds Reuters",
+      "description": "Venezuela oilfield hiring picks up as first wave of investment builds Reuters",
+      "tailored_bullets": [
+        "Direct experience aligned with the Venezuela oilfield hiring picks up as first wave of investment builds role at Reuters covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Reuters,\n\nI am applying for the Venezuela oilfield hiring picks up as first wave of investment builds position (MENA / Global | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Reuters. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOa3VLcnQ0WDUxUm5NUTVUU2Frc1NtT0d1WlM2cVY5NVpnY2swR2xLN3FYZzlBb3p5U0RQQk9mcWd2eUswVXQtNk5iVFVfZF9XVDd3ZTJsS0VRaVVrZlpud2tGd0xLeGxWOEpaNUlDY3pZaEhsWXhMNklFeFpTcUhpZkNzYjBrRWs5MU5ELWxETV9xUXMxbDM3ZHZqSUc2YlpZYkRyMEtqU1Qtd2N4Y3o0Sl9IYzdOQQ?oc=5",
+      "published_at": "Wed, 21 Oct 2026 07:00:00 GMT"
+    },
+    {
+      "id": "live_271637c85db2",
+      "title": "Oil and Gas Employment Hits a 2026 Low Even as Production Sets Records",
+      "company": "Yahoo Finance",
+      "location": "MENA / Global",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "Oil and Gas Employment Hits a 2026 Low Even as Production Sets Records Yahoo Finance",
+      "description": "Oil and Gas Employment Hits a 2026 Low Even as Production Sets Records Yahoo Finance",
+      "tailored_bullets": [
+        "Direct experience aligned with the Oil and Gas Employment Hits a 2026 Low Even as Production Sets Records role at Yahoo Finance covering Oil & Gas.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Yahoo Finance,\n\nI am applying for the Oil and Gas Employment Hits a 2026 Low Even as Production Sets Records position (MENA / Global | Full-Time). My hands-on experience aligns with your requirements in Oil & Gas.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Yahoo Finance. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQnA5RzNscFdvXzdpMDhsT0dzZEdiY0dUZ2s1NXU2bHFGMEZ2eFI1VzI1VVdQaS1sXy1iOHhwMTAwQktWeFJxMGdjMU5iSkc4OUJoUVlrWVVfaks0b1d6UVdQSDlaeEVNX3kzUWpZT2V5UHMzbEotaGpLUnpHREpDaWJOSTJob2gwdUcwb0F3?oc=5",
+      "published_at": "Sat, 18 Jul 2026 07:00:00 GMT"
+    },
+    {
+      "id": "live_025e748bc131",
+      "title": "manager oil Jobs in Worldwide",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 67,
+      "salary_range": "Competitive",
+      "tags": [],
+      "summary": "manager oil Jobs in Worldwide Rigzone",
+      "description": "manager oil Jobs in Worldwide Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the manager oil Jobs in Worldwide role at Rigzone supporting safe field operations and technical execution.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the manager oil Jobs in Worldwide position (Worldwide | Full-Time). My hands-on field background aligns well with the operational demands of this role.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE14Z05mRmFrYlUzTE1MdmZZbncwNkg3Zzk5RTRYT2VObVlUcDVUXzNvaFBGejZySFUwNXMyQS1NZENiOWJORG9MZUlUc1phOHZTZFBFeWE2Nmp4NzIyaHdwSDZ6UlhCTFFkcHZvS0RWSjFTdmZCeHRNYQ?oc=5",
+      "published_at": "Mon, 21 Dec 2026 01:18:39 GMT"
+    },
+    {
+      "id": "live_eca87e82adfa",
+      "title": "mud engineer Jobs in China",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 67,
+      "salary_range": "Competitive",
+      "tags": [],
+      "summary": "mud engineer Jobs in China Rigzone",
+      "description": "mud engineer Jobs in China Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the mud engineer Jobs in China role at Rigzone supporting safe field operations and technical execution.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the mud engineer Jobs in China position (Worldwide | Full-Time). My hands-on field background aligns well with the operational demands of this role.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVGJvOTZaU1NhRWl1MmZwT1Z0d3U4UmdubnR3VEtnVVY1TWhlMzBQTkJCVHpuMFBnZmpjR1ZPQkZJN3UwVGFKRl9ad19GcTQxc0oyb3BhT1lDd1M4ckRLSjFhdDllSHNKU1VrNmc2a1hGYmNTc3hzVXBUVUJFM2tscA?oc=5",
+      "published_at": "Sun, 06 Dec 2026 23:44:10 GMT"
+    },
+    {
+      "id": "live_f2c0fba93e84",
+      "title": "Rig Manager, Super, Tool Pusher - Fort Myers",
+      "company": "Rigzone",
+      "location": "Worldwide",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "OilGasRSS",
+      "match_score": 67,
+      "salary_range": "Competitive",
+      "tags": [],
+      "summary": "Rig Manager, Super, Tool Pusher - Fort Myers Rigzone",
+      "description": "Rig Manager, Super, Tool Pusher - Fort Myers Rigzone",
+      "tailored_bullets": [
+        "Direct experience aligned with the Rig Manager, Super, Tool Pusher - Fort Myers role at Rigzone supporting safe field operations and technical execution.",
+        "Proven commitment to workplace safety, Permit-to-Work (PTW), and LOTO procedures.",
+        "Dependable shift execution, diagnostics, and clear handover reporting (Full-Time).",
+        "Strong collaboration with multinational operations, engineering, and maintenance crews."
+      ],
+      "cover_letter": "Dear Hiring Team at Rigzone,\n\nI am applying for the Rig Manager, Super, Tool Pusher - Fort Myers position (Worldwide | Full-Time). My hands-on field background aligns well with the operational demands of this role.\n\nThroughout my career, I have prioritized safe execution, reliable troubleshooting, and clear shift handovers to support operational continuity and crew safety.\n\nI would welcome the opportunity to discuss how my background can contribute to Rigzone. Thank you for your consideration.\n\nBest regards,\nOilShift Candidate",
+      "apply_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQcmdGM2JGdEt5UG1YNjFwazh6SGRVckFVcjNLcEVMSWdBVjFTXzktcjExRkNpRjhuUDFYVDlUdWtRVDBYZU9RX3RSazVpX1drRndnWV9EOWpvMk8wQ1pBR3pZYmd2R3VCbW5ZZVZsM1NCdXItX3l0d2V5X0E3eUlLc0RDZmlvdGs?oc=5",
+      "published_at": "Wed, 09 Dec 2026 08:00:00 GMT"
+    }
+  ]
 }
