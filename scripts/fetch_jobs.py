@@ -25,14 +25,69 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, urlparse
 
 import requests
 
+try:
+    from requests.adapters import HTTPAdapter
+except Exception:  # pragma: no cover - allows minimal stubbing in offline tests
+    HTTPAdapter = None  # type: ignore[assignment]
+
 OUTPUT_PATH = Path(__file__).resolve().parent.parent / "data" / "jobs.json"
-REQUEST_TIMEOUT = 15
+RSS_TIMEOUT: tuple[int, int] = (5, 6)  # (connect_timeout, read_timeout) seconds
+API_TIMEOUT: tuple[int, int] = (5, 10)
+CIRCUIT_BREAKER_THRESHOLD = 2
 USER_AGENT = "OilShift28x28-JobFetcher/2.0 (+https://github.com/limanebachir/-oilshift-28x28-dz)"
 MAX_JOBS = 60
+
+_host_failures: dict[str, int] = {}
+_tripped_hosts: set[str] = set()
+_http_session: Any | None = None
+
+
+def reset_circuit_breaker() -> None:
+    _host_failures.clear()
+    _tripped_hosts.clear()
+
+
+def _get_session() -> Any:
+    """Returns a requests.Session with max_retries=0 so timed-out hosts never hang."""
+    global _http_session
+    if _http_session is not None:
+        return _http_session
+    if hasattr(requests, "Session"):
+        session = requests.Session()
+        if HTTPAdapter is not None:
+            adapter = HTTPAdapter(max_retries=0)
+            session.mount("http://", adapter)
+            session.mount("https://", adapter)
+        _http_session = session
+        return session
+    return requests
+
+
+def _http_get(url: str, *, params: dict[str, Any] | None = None, timeout: Any = RSS_TIMEOUT) -> Any:
+    client = _get_session()
+    return client.get(url, params=params, headers=HEADERS, timeout=timeout) if params is not None else client.get(url, headers=HEADERS, timeout=timeout)
+
+
+def _http_post(url: str, *, json_body: dict[str, Any], timeout: Any = API_TIMEOUT) -> Any:
+    client = _get_session()
+    return client.post(url, json=json_body, headers=HEADERS, timeout=timeout)
+
+
+def _is_timeout_or_connection_error(exc: Exception) -> bool:
+    if isinstance(exc, (TimeoutError, ConnectionError)):
+        return True
+    exc_mod = getattr(requests, "exceptions", None)
+    if exc_mod is not None:
+        timeout_cls = getattr(exc_mod, "Timeout", None)
+        conn_cls = getattr(exc_mod, "ConnectionError", None)
+        types_to_check = tuple(t for t in (timeout_cls, conn_cls) if isinstance(t, type))
+        if types_to_check and isinstance(exc, types_to_check):
+            return True
+    return False
 
 # Every accepted job MUST match at least one of these terms inside the JOB TITLE itself.
 REQUIRED_TITLE_TERMS = (
@@ -451,13 +506,19 @@ def fetch_rss_feed(
     *,
     default_location: str = "Worldwide",
     trusted_oil_gas_source: bool = False,
-    timeout: int = REQUEST_TIMEOUT,
+    timeout: Any = RSS_TIMEOUT,
 ) -> list[dict[str, Any]]:
+    host = urlparse(feed_url).netloc.lower()
+    if host and host in _tripped_hosts:
+        return []
+
     results: list[dict[str, Any]] = []
     try:
-        resp = requests.get(feed_url, headers=HEADERS, timeout=timeout)
+        resp = _http_get(feed_url, timeout=timeout)
         resp.raise_for_status()
         root = ET.fromstring(resp.content)
+        if host:
+            _host_failures[host] = 0
         for item in root.findall(".//item"):
             raw_title = (item.findtext("title") or "").strip()
             link = (item.findtext("link") or "").strip()
@@ -481,6 +542,16 @@ def fetch_rss_feed(
             if job:
                 results.append(job)
     except Exception as exc:
+        if host and _is_timeout_or_connection_error(exc):
+            failures = _host_failures.get(host, 0) + 1
+            _host_failures[host] = failures
+            if failures >= CIRCUIT_BREAKER_THRESHOLD:
+                _tripped_hosts.add(host)
+                print(
+                    f"[warn] Host '{host}' failed {failures} times in a row (timeout/connection) — skipping remaining feeds for this host.",
+                    file=sys.stderr,
+                )
+                return results
         print(f"[warn] RSS feed '{feed_name}' ({feed_url}) failed: {exc}", file=sys.stderr)
     return results
 
@@ -574,7 +645,7 @@ def fetch_optioncarriere_algeria() -> list[dict[str, Any]]:
                 feed_url=url,
                 default_location=label,
                 trusted_oil_gas_source=False,
-                timeout=10,
+                timeout=RSS_TIMEOUT,
             )
         )
     return results
@@ -593,7 +664,7 @@ def fetch_adzuna_optional() -> list[dict[str, Any]]:
     for country, default_loc in countries:
         for kw in keywords:
             try:
-                resp = requests.get(
+                resp = _http_get(
                     f"https://api.adzuna.com/v1/api/jobs/{country}/search/1",
                     params={
                         "app_id": app_id,
@@ -602,8 +673,7 @@ def fetch_adzuna_optional() -> list[dict[str, Any]]:
                         "what": kw,
                         "content-type": "application/json",
                     },
-                    headers=HEADERS,
-                    timeout=REQUEST_TIMEOUT,
+                    timeout=API_TIMEOUT,
                 )
                 resp.raise_for_status()
                 payload = resp.json()
@@ -635,6 +705,7 @@ def fetch_jooble_optional() -> list[dict[str, Any]]:
     """Optional free Jooble API — runs only if JOOBLE_API_KEY env var is set."""
     api_key = os.environ.get("JOOBLE_API_KEY", "").strip()
     if not api_key:
+        print("[info] Jooble skipped (JOOBLE_API_KEY not set)")
         return []
 
     results: list[dict[str, Any]] = []
@@ -644,17 +715,19 @@ def fetch_jooble_optional() -> list[dict[str, Any]]:
         ("offshore HSE officer", ""),
         ("drilling mechanic", ""),
     ]
+    raw_total = 0
     for kw, loc in queries:
         try:
-            resp = requests.post(
+            resp = _http_post(
                 f"https://jooble.org/api/{api_key}",
-                json={"keywords": kw, "location": loc},
-                headers=HEADERS,
-                timeout=REQUEST_TIMEOUT,
+                json_body={"keywords": kw, "location": loc},
+                timeout=API_TIMEOUT,
             )
             resp.raise_for_status()
             payload = resp.json()
-            for item in payload.get("jobs", []):
+            items = payload.get("jobs") or []
+            raw_total += len(items)
+            for item in items:
                 job = normalize_job(
                     title=item.get("title", ""),
                     company=item.get("company", "Oil & Gas Operator"),
@@ -670,6 +743,7 @@ def fetch_jooble_optional() -> list[dict[str, Any]]:
                     results.append(job)
         except Exception as exc:
             print(f"[warn] Jooble ({kw}) failed: {exc}", file=sys.stderr)
+    print(f"[info] Jooble returned {raw_total} raw items -> {len(results)} verified jobs")
     return results
 
 
@@ -731,28 +805,45 @@ def write_json_atomic(payload: dict[str, Any]) -> None:
 
 
 def main() -> int:
+    reset_circuit_breaker()
+
+    careerjet_jobs = fetch_careerjet_oil_gas()
+    rigzone_jobs = fetch_rss_feed(
+        feed_name="Rigzone",
+        feed_url="https://www.rigzone.com/jobs/rss/",
+        default_location="Middle East / Global",
+        trusted_oil_gas_source=True,
+    )
+    energyjobline_jobs = fetch_rss_feed(
+        feed_name="EnergyJobline",
+        feed_url="https://www.energyjobline.com/jobs/rss/",
+        default_location="Global Energy",
+        trusted_oil_gas_source=True,
+    )
+    google_jobs = fetch_google_oil_gas_jobs_rss()
+    optioncarriere_jobs = fetch_optioncarriere_algeria()
+    adzuna_jobs = fetch_adzuna_optional()
+    jooble_jobs = fetch_jooble_optional()
+
+    print(
+        "[info] Source counts — "
+        f"Careerjet: {len(careerjet_jobs)} | "
+        f"Rigzone: {len(rigzone_jobs)} | "
+        f"EnergyJobline: {len(energyjobline_jobs)} | "
+        f"Google RSS: {len(google_jobs)} | "
+        f"Optioncarriere DZ: {len(optioncarriere_jobs)} | "
+        f"Adzuna: {len(adzuna_jobs)} | "
+        f"Jooble: {len(jooble_jobs)}"
+    )
+
     collected: list[dict[str, Any]] = []
-    collected.extend(fetch_careerjet_oil_gas())
-    collected.extend(
-        fetch_rss_feed(
-            feed_name="Rigzone",
-            feed_url="https://www.rigzone.com/jobs/rss/",
-            default_location="Middle East / Global",
-            trusted_oil_gas_source=True,
-        )
-    )
-    collected.extend(
-        fetch_rss_feed(
-            feed_name="EnergyJobline",
-            feed_url="https://www.energyjobline.com/jobs/rss/",
-            default_location="Global Energy",
-            trusted_oil_gas_source=True,
-        )
-    )
-    collected.extend(fetch_google_oil_gas_jobs_rss())
-    collected.extend(fetch_optioncarriere_algeria())
-    collected.extend(fetch_adzuna_optional())
-    collected.extend(fetch_jooble_optional())
+    collected.extend(careerjet_jobs)
+    collected.extend(rigzone_jobs)
+    collected.extend(energyjobline_jobs)
+    collected.extend(google_jobs)
+    collected.extend(optioncarriere_jobs)
+    collected.extend(adzuna_jobs)
+    collected.extend(jooble_jobs)
 
     jobs = deduplicate_and_rank(collected)
     if not jobs:
