@@ -75,20 +75,6 @@ RSS_QUERIES = [
     'site:energyjobline.com ("Electrical" OR "E&I") ("Middle East" OR "UAE" OR "Saudi" OR "Kuwait" OR "Qatar" OR "Oman" OR "Bahrain")',
     '(site:careers.aramco.com OR site:jobs.slb.com OR site:jobs.halliburton.com OR site:careers.bakerhughes.com) ("Electrical" OR "Electrician" OR "E&I")',
 ]
-
-    # LinkedIn Jobs
-    'site:linkedin.com/jobs ("Electrical" OR "Electrician" OR "E&I" OR "PLC") ("UAE" OR "Saudi Arabia" OR "Qatar" OR "Kuwait" OR "Oman" OR "Bahrain")',
-    # LinkedIn Posts (English)
-    'site:linkedin.com/posts ("Electrical Supervisor" OR "Chief Electrician" OR "Rig Electrician") ("Kuwait" OR "UAE" OR "Saudi" OR "Qatar" OR "Oman" OR "GCC") ("hiring" OR "vacancy" OR "job")',
-    # LinkedIn Posts (Arabic)
-    'site:linkedin.com/posts ("مشرف كهرباء" OR "مشرف صيانة كهربائي" OR "كهربائي منصات" OR "الحفر الأرضي" OR "الحفر البري") ("الكويت" OR "السعودية" OR "الإمارات" OR "قطر" OR "عمان")',
-    # Specialized Oil & Gas + Gulf Job Boards
-    'site:rigzone.com ("Electrical" OR "Electrician" OR "E&I") ("Middle East" OR "UAE" OR "Saudi" OR "Qatar" OR "Kuwait" OR "Oman")',
-    'site:gulftalent.com ("Electrical Supervisor" OR "Chief Electrician" OR "Rig Electrician" OR "E&I")',
-    'site:naukrigulf.com ("Electrical" OR "E&I" OR "Drilling") ("Oil" OR "Gas")',
-    'site:energyjobline.com ("Electrical" OR "E&I") ("Middle East" OR "UAE" OR "Saudi" OR "Qatar")',
-]
-
 # دول ومسميات البحث في Jooble API
 JOOBLE_LOCATIONS = ["UAE", "Saudi Arabia", "Qatar", "Kuwait", "Oman", "Bahrain"]
 JOOBLE_KEYWORDS = ["Electrical Supervisor", "Chief Electrician", "Rig Electrician", "E&I Supervisor"]
