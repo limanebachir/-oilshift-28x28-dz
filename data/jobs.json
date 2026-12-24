@@ -1,32 +1,1541 @@
 {
-  "updated_at": "2026-12-24T15:38:22Z",
+  "updated_at": "2026-12-24T15:46:31Z",
   "source": "github-actions",
-  "count": 1,
+  "count": 60,
   "jobs": [
     {
-      "id": "live_05c810568e96",
-      "title": "Hunting PLC (LSE:HTG) cuts 2026 EBITDA outlook to $128m-$133m as Middle East conflict weighs",
-      "company": "kalkine.co.uk",
-      "location": "Middle East",
+      "id": "live_6672aab5bb",
+      "title": "Sales Manager – Electrical Projects‏ في ‏The Bahri & Mazroei Group‏ — ‏أبو ظبي, الإمارات العربية المتحدة - LinkedIn",
+      "company": "LinkedIn",
+      "location": "UAE",
       "region": "Gulf",
       "rotation": "Full-Time",
-      "source": "OilGasJobsRSS",
+      "source": "LinkedIn",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Sales Manager – Electrical Projects‏ في ‏The Bahri & Mazroei Group‏ — ‏أبو ظبي, الإمارات العربية المتحدة &nbsp;&nbsp; LinkedIn",
+      "description": "Sales Manager – Electrical Projects‏ في ‏The Bahri & Mazroei Group‏ — ‏أبو ظبي, الإمارات العربية المتحدة &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with Sales Manager – Electrical Projects‏ في ‏The Bahri & Mazroei Group‏ — ‏أبو ظبي, .",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the Sales Manager – Electrical Projects‏ في ‏The Bahri & Mazroei Group‏ — ‏أبو ظبي, الإمارات العربية المتحدة - LinkedIn position in UAE. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxORFR4cm16U2Q3Rnd4YllabnRycXlBZkR2QmJQbjF5RUlXOElHYUZGdzJxUFdrb1pOMndDRm4zVTJZLUFVb0sxMml3OXFjSmxGUEh1SFptTVlSM3haYklpT1diYWM2ZFNXaWpaMFowOUJXaEU3bjBiVFpvZDRvWkdpdlVWSkFKbW5ZZUhiTjJZMnA5OE83LXBLZF9nMmJTLWZkUnlyalJVdGd2dTF6QzJsWlZybkppUQ?oc=5",
+      "published_at": "2026-12-24T11:31:17Z"
+    },
+    {
+      "id": "live_ea605787bf",
+      "title": "Electrical Jobs in Qatar - 276 Vacancies Dec 2026 - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Qatar",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling Rig"
+      ],
+      "summary": "Electrical Jobs in Qatar - 276 Vacancies Dec 2026 &nbsp;&nbsp; Naukrigulf",
+      "description": "Electrical Jobs in Qatar - 276 Vacancies Dec 2026 &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Jobs in Qatar - 276 Vacancies Dec 2026 - Naukrigulf.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Electrical Jobs in Qatar - 276 Vacancies Dec 2026 - Naukrigulf position in Qatar. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE44LURBLVUwUEd0ajJ5TXJSNl9ieFhNd0h6LVlhMGxWS1pDbWxJSGRGQmJVRFRnTHUydUg2QkNRNE1INjNrOWNSaWlIc2hiWVRWUVpPSFVhS0pCbXNUV0F3Vw?oc=5",
+      "published_at": "2026-12-24T05:47:29Z"
+    },
+    {
+      "id": "live_038134f0c3",
+      "title": "Kuwaiti Danish Dairy Company (KDD) is hiring for 9 verified technical, retail & operations positions in Kuwait. Apply directly: https://lnkd.in/eu_RKgUj Opening",
+      "company": "LinkedIn",
+      "location": "Kuwait",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedInPost",
+      "match_score": 80,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Kuwaiti Danish Dairy Company (KDD) is hiring for 9 verified technical, retail & operations positions in Kuwait. Apply directly: https://lnkd.in/eu_RKgUj Openings cover Electrical Supervisors, Electrical & Mechanical Technicians, and DUKKAN retail staff across o &nbsp;&nbsp; LinkedIn",
+      "description": "Kuwaiti Danish Dairy Company (KDD) is hiring for 9 verified technical, retail & operations positions in Kuwait. Apply directly: https://lnkd.in/eu_RKgUj Openings cover Electrical Supervisors, Electrical & Mechanical Technicians, and DUKKAN retail staff across o &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with Kuwaiti Danish Dairy Company (KDD) is hiring for 9 verified technical, retail & .",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the Kuwaiti Danish Dairy Company (KDD) is hiring for 9 verified technical, retail & operations positions in Kuwait. Apply directly: https://lnkd.in/eu_RKgUj Openings cover Electrical Supervisors, Electrical & Mechanical Technicians, and DUKKAN retail staff across o - LinkedIn position in Kuwait. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNczU2dDY0QXVGMGhGN01yWkc2cElQNGZlQVVxUm9Wckw0eFh2YW1ZVnprY2RoSHVBM09jQ2pBUE1NYV9uY2hwUXJCRUI0RHdWYUhWSW05STZKTlFrcWE0d09hZTJqNHBvMzFFeEJEbGxmZDFEeDAwNDZrR2lfeFVEVGszb0ZwenBqZGdNMC0wNnlFZW5PaWlXaW1pN0U3cUtVOXRRTjdsb2FEbksyZ3YzUk43RjdEX3ZOYkZHVWNjNEE0QQ?oc=5",
+      "published_at": "2026-12-22T09:15:05Z"
+    },
+    {
+      "id": "live_c6b9bacbf4",
+      "title": "📢 Immediate Requirement - ELECTRICAL SUPERVISOR - ADNOC Approved Location: Abu Dhabi, UAE Industry: Oil & Gas / ADNOC Projects Need to Join immediately Requirem",
+      "company": "LinkedIn",
+      "location": "UAE",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedInPost",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "📢 Immediate Requirement - ELECTRICAL SUPERVISOR - ADNOC Approved Location: Abu Dhabi, UAE Industry: Oil & Gas / ADNOC Projects Need to Join immediately Requirements: ADNOC-approved Electrical Supervisor. Diploma in Electrical Engineering &nbsp;&nbsp; LinkedIn",
+      "description": "📢 Immediate Requirement - ELECTRICAL SUPERVISOR - ADNOC Approved Location: Abu Dhabi, UAE Industry: Oil & Gas / ADNOC Projects Need to Join immediately Requirements: ADNOC-approved Electrical Supervisor. Diploma in Electrical Engineering &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with 📢 Immediate Requirement - ELECTRICAL SUPERVISOR - ADNOC Approved Location: Abu D.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the 📢 Immediate Requirement - ELECTRICAL SUPERVISOR - ADNOC Approved Location: Abu Dhabi, UAE Industry: Oil & Gas / ADNOC Projects Need to Join immediately Requirements: ADNOC-approved Electrical Supervisor. Diploma in Electrical Engineering - LinkedIn position in UAE. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNSGpPa0kyVkI3VWdRODFTZzZUdkJoeHRTQzNmX2VNMWxvMXJybDVHV1FmZnlmcHFqcnRTS19kTmNYV2JtU1dRVHpzRHBMYzZnWWM4QVZLaEx0Y3c5aWVfNll3ZW1vcnJCbW9WQVpwSDRpQ0VKMjhpSGtQVkdkdzFKNi1ReDhWbmtuYlRvZ3g5WERiWElMSmtGZE5zcEpTOTVwaEpreEdWNXJEUWdHazMwLVBJVV91MFh0bVdxV211ZU9pbS1sQzk1MXBTRUZ5dVVx?oc=5",
+      "published_at": "2026-12-22T06:39:58Z"
+    },
+    {
+      "id": "live_c6d3f477a4",
+      "title": "mohammad Saddam ansari currently working as Electrical Supervisor at First Gulf Company in Saudi Arabia - GulfTalent",
+      "company": "GulfTalent",
+      "location": "Saudi Arabia",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "GulfTalent",
+      "match_score": 80,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "mohammad Saddam ansari currently working as Electrical Supervisor at First Gulf Company in Saudi Arabia &nbsp;&nbsp; GulfTalent",
+      "description": "mohammad Saddam ansari currently working as Electrical Supervisor at First Gulf Company in Saudi Arabia &nbsp;&nbsp; GulfTalent",
+      "tailored_bullets": [
+        "Direct experience aligned with mohammad Saddam ansari currently working as Electrical Supervisor at First Gulf .",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at GulfTalent,\n\nI am writing to express my strong interest in the mohammad Saddam ansari currently working as Electrical Supervisor at First Gulf Company in Saudi Arabia - GulfTalent position in Saudi Arabia. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9ueUtKWjRhWEtxOUFLcXRkeWNTemU1VERrOWoxdVV3enh6X0lJWGJOV1ZadVp5Y25xOF92c0lMUmIzNDRTS2FiSVUxU3pvbDlPcXp4clM5ZGk3YnU2TU5KcTZxNHVraUlZb2NZeXR3ZWNuQQ?oc=5",
+      "published_at": "2026-12-21T04:27:56Z"
+    },
+    {
+      "id": "live_187d8d9cd8",
+      "title": "Electrical Capital Planner (Relocation to Saudi Arabia is Required) - LinkedIn India",
+      "company": "LinkedIn India",
+      "location": "Saudi Arabia",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedIn India",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Electrical Capital Planner (Relocation to Saudi Arabia is Required) &nbsp;&nbsp; LinkedIn India",
+      "description": "Electrical Capital Planner (Relocation to Saudi Arabia is Required) &nbsp;&nbsp; LinkedIn India",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Capital Planner (Relocation to Saudi Arabia is Required) - LinkedIn I.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn India,\n\nI am writing to express my strong interest in the Electrical Capital Planner (Relocation to Saudi Arabia is Required) - LinkedIn India position in Saudi Arabia. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPN3VJdFhsTGhSRlNFOGptdzE1TDdqdUcxcV9mcEFzOEt4SS05b3NVc05MR19YZFJYeDVMVEstTTMtVUxueFMzdElmejNoRXZidUdocjNpQW05VG1Ebm1WaWl1RGQyMTE5cnJTWE5oMThPQWRsc0stWUMtOGJzTkhIUWFnbDFZVXhXbmF2enl6bDNRZ2JvdkkydVRoUnpJWTF4RXB0Y0NqanlPVW1JNFNXc0wwbE9NdE5EYjJIbQ?oc=5",
+      "published_at": "2026-12-21T04:14:06Z"
+    },
+    {
+      "id": "live_c7dc100dfa",
+      "title": "🚨 WE ARE HIRING! | Electrical Supervisor 📍 Location: Saudi Arabia 🏭 Industry: Oil & Gas / Industrial Maintenance 💼 Experience: 8–10+ Years 🎓 Qualification & Exp",
+      "company": "LinkedIn",
+      "location": "Saudi Arabia",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedInPost",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "🚨 WE ARE HIRING! | Electrical Supervisor 📍 Location: Saudi Arabia 🏭 Industry: Oil & Gas / Industrial Maintenance 💼 Experience: 8–10+ Years 🎓 Qualification & Experience Requirements: High School: Minimum 10 years of experience in Oil & Gas Maintenanc &nbsp;&nbsp; LinkedIn",
+      "description": "🚨 WE ARE HIRING! | Electrical Supervisor 📍 Location: Saudi Arabia 🏭 Industry: Oil & Gas / Industrial Maintenance 💼 Experience: 8–10+ Years 🎓 Qualification & Experience Requirements: High School: Minimum 10 years of experience in Oil & Gas Maintenanc &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with 🚨 WE ARE HIRING! | Electrical Supervisor 📍 Location: Saudi Arabia 🏭 Industry: Oi.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the 🚨 WE ARE HIRING! | Electrical Supervisor 📍 Location: Saudi Arabia 🏭 Industry: Oil & Gas / Industrial Maintenance 💼 Experience: 8–10+ Years 🎓 Qualification & Experience Requirements: High School: Minimum 10 years of experience in Oil & Gas Maintenanc - LinkedIn position in Saudi Arabia. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQeExaRGVuanFyMUp2NUxmZ3FyeFB4RzE5YjNPMkNDeG03VG9JSDF4ZEJUUlNsMVhtclFCcGRkbWdBS2UtOElaWERIazlZVENmd3ZWb1JYUzRKbXhnckc5dk42eGU1b0ZSaHhJUVNTX29KVFB4LUEwZml3ZVIyR0ZDRUt1VU5Gb3VKa19iazk1RzFkUGpibDVTZTUtVXA5RndmOWc?oc=5",
+      "published_at": "2026-12-20T07:36:27Z"
+    },
+    {
+      "id": "live_3e99c410a5",
+      "title": "‏Electrical Technician‏ في ‏Qatar Airways‏ — ‏منطقة الدوحة الحضرية‏ | وظائف LinkedIn - LinkedIn ‏قطر",
+      "company": "LinkedIn ‏قطر",
+      "location": "Qatar",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedIn ‏قطر",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "‏Electrical Technician‏ في ‏Qatar Airways‏ — ‏منطقة الدوحة الحضرية‏ | وظائف LinkedIn &nbsp;&nbsp; LinkedIn ‏قطر",
+      "description": "‏Electrical Technician‏ في ‏Qatar Airways‏ — ‏منطقة الدوحة الحضرية‏ | وظائف LinkedIn &nbsp;&nbsp; LinkedIn ‏قطر",
+      "tailored_bullets": [
+        "Direct experience aligned with ‏Electrical Technician‏ في ‏Qatar Airways‏ — ‏منطقة الدوحة الحضرية‏ | وظائف Link.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn ‏قطر,\n\nI am writing to express my strong interest in the ‏Electrical Technician‏ في ‏Qatar Airways‏ — ‏منطقة الدوحة الحضرية‏ | وظائف LinkedIn - LinkedIn ‏قطر position in Qatar. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNWVlDQjI0Q3h1d2VrVGh5RzhzWER6bEZXS2g1eUMtTEFoVlQ4dnc0MjNKdXhHVFRmUU1jdHltcUFjUVd2ZTJJbTBONUNJcjN4Z3h0YjFfbXJyaUtrMDVhQW84akNtRzEtc0dTRDZOMFZia0k5OWxzLS05QUQwdng3UlRRZEp0WnJadnVnNnlVMDFWNHNqMmF2dlhVejFZN0E5Rmg1UkF0Q2duMmtBVVNOZk1zdDFVQ1RGNnNRUG54NGxyeTZFYUZEWGdKNHdtTjZDQWJEQmRfbE1FekhrYVRaUmNZcEpPNjlseWo3VlJYZUZCRW5BdXVwQzgxcUZvenc2bVdzU21CMmVIanZ2dzVz?oc=5",
+      "published_at": "2026-12-19T18:32:44Z"
+    },
+    {
+      "id": "live_e43468a582",
+      "title": "Abdullah Kaid currently working as Electrical Supervisor at NADFOOD Company HSA in Yemen - GulfTalent",
+      "company": "GulfTalent",
+      "location": "Middle East / GCC",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "GulfTalent",
+      "match_score": 80,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Abdullah Kaid currently working as Electrical Supervisor at NADFOOD Company HSA in Yemen &nbsp;&nbsp; GulfTalent",
+      "description": "Abdullah Kaid currently working as Electrical Supervisor at NADFOOD Company HSA in Yemen &nbsp;&nbsp; GulfTalent",
+      "tailored_bullets": [
+        "Direct experience aligned with Abdullah Kaid currently working as Electrical Supervisor at NADFOOD Company HSA .",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at GulfTalent,\n\nI am writing to express my strong interest in the Abdullah Kaid currently working as Electrical Supervisor at NADFOOD Company HSA in Yemen - GulfTalent position in Middle East / GCC. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1sQzd6ZHdoNXdKYTBzRTRyZVNBdHF2bXR5TnI0V3p4SDVweERORl9KbndZeERqWnQwcExraGtvNFFKak0wUkdPazVjb3kxbThEZnNDUFlINUVfOGFWWE5EZWtLX0Y5X0k?oc=5",
+      "published_at": "2026-12-19T05:30:52Z"
+    },
+    {
+      "id": "live_b24df454ea",
+      "title": "Electrical Supervisor, SATORP (Saudi Aramco And Total Refinary Company) - GulfTalent",
+      "company": "GulfTalent",
+      "location": "Saudi Arabia",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "GulfTalent",
+      "match_score": 80,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Electrical Supervisor, SATORP (Saudi Aramco And Total Refinary Company) &nbsp;&nbsp; GulfTalent",
+      "description": "Electrical Supervisor, SATORP (Saudi Aramco And Total Refinary Company) &nbsp;&nbsp; GulfTalent",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor, SATORP (Saudi Aramco And Total Refinary Company) - GulfTa.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at GulfTalent,\n\nI am writing to express my strong interest in the Electrical Supervisor, SATORP (Saudi Aramco And Total Refinary Company) - GulfTalent position in Saudi Arabia. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9LTWM3RDZCUTRhWkRhZ3pnUXRvb295RW9wNEhIMmhSTENrdko3QTUta3V2X0owRlNWYTkxMFNqcmRrc3VxRUFKd3ZaeXItU28wWU1tcXNtU29KUHNDeHdwUDJOalZQY2FuUmhZ?oc=5",
+      "published_at": "2026-12-19T04:32:11Z"
+    },
+    {
+      "id": "live_7fa9ffaea0",
+      "title": "URGENT HIRING – IMMEDIATE REQUIREMENT Engineer job listings Electrical Supervisor Electrical Engineer Experience in construction projects. Immediate availabilit",
+      "company": "LinkedIn",
+      "location": "Saudi Arabia",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedInPost",
+      "match_score": 80,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "URGENT HIRING – IMMEDIATE REQUIREMENT Engineer job listings Electrical Supervisor Electrical Engineer Experience in construction projects. Immediate availability preferred. Apply- https://lnkd.in/dg3ctfUv #saudi #saudiarabia #saudijobs #saudiarabiaj &nbsp;&nbsp; LinkedIn",
+      "description": "URGENT HIRING – IMMEDIATE REQUIREMENT Engineer job listings Electrical Supervisor Electrical Engineer Experience in construction projects. Immediate availability preferred. Apply- https://lnkd.in/dg3ctfUv #saudi #saudiarabia #saudijobs #saudiarabiaj &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with URGENT HIRING – IMMEDIATE REQUIREMENT Engineer job listings Electrical Superviso.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the URGENT HIRING – IMMEDIATE REQUIREMENT Engineer job listings Electrical Supervisor Electrical Engineer Experience in construction projects. Immediate availability preferred. Apply- https://lnkd.in/dg3ctfUv #saudi #saudiarabia #saudijobs #saudiarabiaj - LinkedIn position in Saudi Arabia. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZDV3MkNFY083T3ZJcTBORWd0b28taDBLdDVzWmJOVzZJYU8wMDdZRjF6cTRLRVd1RkZvdU9YVlRVNl9RdHhqTUhiVjlkZkhhTHgtamVVYVJULXJzbFl4dURVel95VXlQekZCbGF3bU1DWTdMUHRHLW5LSmN5OUxHQV81Qm1KcWx3TVRiWUhMM3dtRzFUeUhMQndkOTFaMmc4WXFaVWEyeVVJdw?oc=5",
+      "published_at": "2026-12-18T04:30:22Z"
+    },
+    {
+      "id": "live_87159ce7d2",
+      "title": "Electrical Technician jobs in Mecton Training And Technical Services in Doha - Qatar - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Qatar",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling Rig"
+      ],
+      "summary": "Electrical Technician jobs in Mecton Training And Technical Services in Doha - Qatar &nbsp;&nbsp; Naukrigulf",
+      "description": "Electrical Technician jobs in Mecton Training And Technical Services in Doha - Qatar &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Technician jobs in Mecton Training And Technical Services in Doha - Q.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Electrical Technician jobs in Mecton Training And Technical Services in Doha - Qatar - Naukrigulf position in Qatar. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNekxxT2FWOWpFN1R0TFBsX3prS2Q1UXB4SlZ0SnUzNzhhcjhOc01GSGprN0RtRk05X2Jwc1RUc1d6Q2pxR2pTMlZMZWpSSW5YZlpLUkNhNDl0RDhtOVFWQ0kzRkRCM3JIUEVRSjJLd1NNZ0x2S0M4ZEQybVpWQlp0VjNfaGF1SE5uTXhkbzJBeXhOWlZFM0M1YURWbDNhbHAwWmdMUEtsQUUtSVVfWDYwX0xHZHVFanhyUTVCX0pjRHIzc3h2OHNoTndYNGJkZW4xSnVMTXBkQmNJcFRoTDNfbVR6dDRtOTgw?oc=5",
+      "published_at": "2026-12-18T01:33:38Z"
+    },
+    {
+      "id": "live_f4d70b7296",
+      "title": "URGENT REQUIREMENT - PDO OMAN 🚨 A Leading Engineering Company in Oman 🖥️ Online Interview - Direct Client Interview ✅ Eligibility: Sirf PDO-approved candidates ",
+      "company": "LinkedIn",
+      "location": "Oman",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedInPost",
+      "match_score": 80,
+      "salary_range": "Competitive",
+      "tags": [
+        "Oil & Gas"
+      ],
+      "summary": "URGENT REQUIREMENT - PDO OMAN 🚨 A Leading Engineering Company in Oman 🖥️ Online Interview - Direct Client Interview ✅ Eligibility: Sirf PDO-approved candidates hi apply kar sakte hain. 🛢️ Project: Maintenance Projects - Oil & Gas Sector Open P &nbsp;&nbsp; LinkedIn",
+      "description": "URGENT REQUIREMENT - PDO OMAN 🚨 A Leading Engineering Company in Oman 🖥️ Online Interview - Direct Client Interview ✅ Eligibility: Sirf PDO-approved candidates hi apply kar sakte hain. 🛢️ Project: Maintenance Projects - Oil & Gas Sector Open P &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with URGENT REQUIREMENT - PDO OMAN 🚨 A Leading Engineering Company in Oman 🖥️ Online .",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the URGENT REQUIREMENT - PDO OMAN 🚨 A Leading Engineering Company in Oman 🖥️ Online Interview - Direct Client Interview ✅ Eligibility: Sirf PDO-approved candidates hi apply kar sakte hain. 🛢️ Project: Maintenance Projects - Oil & Gas Sector Open P - LinkedIn position in Oman. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQVXRzWUJQeUVtM3lPUk5kQXNSSXhHaUVJN1hVSHFoclg4TEZDZURmY09ORC1Cc01LX1pza2E4T0hrUHZQN3VKSHJHWGRGWXVUX1dIOXg0ZER1M182SE1aTnVjVDlmLXpTZjBiRXo3WmxVRXYtTmoyZmlYNDRWU0FYMl8xb2RJaHQ3Wl9HbExhMnV0ZlIwUXRQQWo2TlltZWtJaC1PcmZLVVJTSlpTcGkxbTJMSml5Y2pEWW5YLTJObVZNaWl5UzRoNm1HT1R0bkU?oc=5",
+      "published_at": "2026-12-17T18:07:09Z"
+    },
+    {
+      "id": "live_7a5e06aa10",
+      "title": "Electrical Technician jobs in MUQAWLAT KUWAIT in Qatar - Qatar - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Kuwait",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling Rig"
+      ],
+      "summary": "Electrical Technician jobs in MUQAWLAT KUWAIT in Qatar - Qatar &nbsp;&nbsp; Naukrigulf",
+      "description": "Electrical Technician jobs in MUQAWLAT KUWAIT in Qatar - Qatar &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Technician jobs in MUQAWLAT KUWAIT in Qatar - Qatar - Naukrigulf.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Electrical Technician jobs in MUQAWLAT KUWAIT in Qatar - Qatar - Naukrigulf position in Kuwait. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOM2gxMExRVHJGMkZuUlFVd280ejQ2dF9UYW5Ea3h2T0Rrb1J4dnlieEFnRnFaX3Fkd0ltZ2JZVGlSTXVwWUlUZjlHNzBTREJ1SXM1bndpQ0dTVlE2andWYjBCWjJaZlBzTzRXNjJPbnR6bFR2T2dST1U0dTREb1RiLUltazJqWEw4ZlVDUWY1bjhNLUYzWlV1eENhUTR4YlhtdDlWaVJpYjRwZ0ctekZWQmZSWktOYnZyTV82UXFtcmViZDZPdnc?oc=5",
+      "published_at": "2026-12-15T08:00:00Z"
+    },
+    {
+      "id": "live_555fb94aa8",
+      "title": "📢 We're hiring: Project Manager & QA/QC Electrical Engineer | Kuwait 🇰🇼 Rakan Engineering General Trading & Contracting L.L.C. has the following open positions ",
+      "company": "LinkedIn",
+      "location": "Kuwait",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedInPost",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "📢 We're hiring: Project Manager & QA/QC Electrical Engineer | Kuwait 🇰🇼 Rakan Engineering General Trading & Contracting L.L.C. has the following open positions in Kuwait: 1️⃣ Project Manager (1 vacancy) ✅ Bachelor's Degree in Electrical Engineering ✅ &nbsp;&nbsp; LinkedIn",
+      "description": "📢 We're hiring: Project Manager & QA/QC Electrical Engineer | Kuwait 🇰🇼 Rakan Engineering General Trading & Contracting L.L.C. has the following open positions in Kuwait: 1️⃣ Project Manager (1 vacancy) ✅ Bachelor's Degree in Electrical Engineering ✅ &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with 📢 We're hiring: Project Manager & QA/QC Electrical Engineer | Kuwait 🇰🇼 Rakan En.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the 📢 We're hiring: Project Manager & QA/QC Electrical Engineer | Kuwait 🇰🇼 Rakan Engineering General Trading & Contracting L.L.C. has the following open positions in Kuwait: 1️⃣ Project Manager (1 vacancy) ✅ Bachelor's Degree in Electrical Engineering ✅ - LinkedIn position in Kuwait. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNejZTZUhGdXFaZk5RQWRzcU01LThSSEl4OUJkSV9McHZ2ODVsakxRZHJFbW43ZVNORVhoN2xpLXI2a2FSYUdESFBEN0lRLTZ2R0t5eGJaaGUtOFdseEhQY3ZCZ1Fjdl8tX2l1TmNOYk9IR0w3aWtZZUg2SlBkdS14T1pTYXRfQVAyemk1VGNvTkFyRFp1WnpDS3NyT0ZLWGRfX1N4a0hUcGtHSUV3SV8ya1lIWGZreVZ1WV90T0x5bHgyUXV5eERKN21jdWpDVEdXUGVpdkdUQQ?oc=5",
+      "published_at": "2026-12-14T08:00:00Z"
+    },
+    {
+      "id": "live_2e6bbf53f6",
+      "title": "Project Manager Electrical - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Middle East / GCC",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling Rig"
+      ],
+      "summary": "Project Manager Electrical &nbsp;&nbsp; Naukrigulf",
+      "description": "Project Manager Electrical &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Project Manager Electrical - Naukrigulf.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Project Manager Electrical - Naukrigulf position in Middle East / GCC. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOdk5ySEozNldzQkM3TGJ5M3Q2NzY3NnhwVHNTWEdyZ2JsLTkxZ0Fvbl9GYTMzN1JHN25HcWppOUNuZkdmVk9ER29IbFV1cEVSZ2hGZ1ZQWFRHMXlYN3h1YVV6eUVxTl8xc19pWklOSlJiVU9MTE5ONTdIb19LamE1cFAxNnVUSFpQa1NHZXkwVVpVNzFQck96QW9OdUJBT3hfZXBxRGtzclhXc1JqRXBlQnJNeGgtZmNfQ0dfVHBJWm1qM09VTXhETnZIWC1uU3pBMHJWVzVYTk9UQUM5REJKc0tSVjRWSmRxeW1tQk81cEFiMEFOQVE?oc=5",
+      "published_at": "2026-12-12T08:00:00Z"
+    },
+    {
+      "id": "live_356d974c07",
+      "title": "Full-time On-site Electrical Technician jobs in Heman Oil and Gas Services WLL in Doha - Qatar - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Qatar",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 80,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling Rig"
+      ],
+      "summary": "Full-time On-site Electrical Technician jobs in Heman Oil and Gas Services WLL in Doha - Qatar &nbsp;&nbsp; Naukrigulf",
+      "description": "Full-time On-site Electrical Technician jobs in Heman Oil and Gas Services WLL in Doha - Qatar &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Full-time On-site Electrical Technician jobs in Heman Oil and Gas Services WLL i.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Full-time On-site Electrical Technician jobs in Heman Oil and Gas Services WLL in Doha - Qatar - Naukrigulf position in Qatar. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPOE8ydGVSODBfUnRvUEVEQVJXV3RRTkNOYkdoN1E4NFBzd1Q4U2FGSUVtekJGQk5PRllUd3NBcjNDanVNV05hdjEtNXl3U2JxSExPRktJdjA1eUpzTmNQVmxsa1B6WDhYMU1Ydld5WW9reXdhd1Jjb28yOXlVOWxUc2dhMkUtWkVVNkxVQlNtVzFHM29HaTFyN1VneVFFYnUwZjZSYnVXazMwUU5xeEo0c1lHamZmalFpN09MdTdVckxuOUdZTTFkSk5VdEx5R3BJMlVHdmZEdVgwRU0?oc=5",
+      "published_at": "2026-12-12T08:00:00Z"
+    },
+    {
+      "id": "live_8df1b94a92",
+      "title": "Electrical Design Engineer jobs in Client of MM Management Consultant in Al Madina Al Munawarah - Saudi Arabia - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Saudi Arabia",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling Rig"
+      ],
+      "summary": "Electrical Design Engineer jobs in Client of MM Management Consultant in Al Madina Al Munawarah - Saudi Arabia &nbsp;&nbsp; Naukrigulf",
+      "description": "Electrical Design Engineer jobs in Client of MM Management Consultant in Al Madina Al Munawarah - Saudi Arabia &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Design Engineer jobs in Client of MM Management Consultant in Al Madi.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Electrical Design Engineer jobs in Client of MM Management Consultant in Al Madina Al Munawarah - Saudi Arabia - Naukrigulf position in Saudi Arabia. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNSTFhQ2RMRExFRU1fbFY0c1hSV2VmdXpNa3o3bGpSUVo1TjFseW9WVjk4ZE5YTnk3MGk3d0E5RERUQlN6YkxQWU5vX241RzAxRnlPdTNvdUlXU0pzV2lVWTN2THpzX2ZwVEpPUnBzMDNsTEtsWXpJcC1tVlNFWnFTZVZfMmVRZG91QTRCdU9QQzc4S1Z4RHZoOTFPaXFzRDVHZlBYT3dSNGlhc0FZY0dxT3lnZUVuajd1clVBRUMwNUFsUjdKdXBKWWpkTUJTaEpBV3o4aDI3djNwRVZDWmJUOE4yTXI3UkpFZHZmSk1QT2Q1OGFnb0U1Qjdnc2I5VFNDc2drdHExX01zQllw?oc=5",
+      "published_at": "2026-12-11T08:00:00Z"
+    },
+    {
+      "id": "live_a8a1ccd532",
+      "title": "Electrical Engineer – Oil & Gas PMC – UAE‏ في ‏INTERNATIONAL ENGINEERING CONSULTANCY‏ — ‏أبو ظبي - LinkedIn",
+      "company": "LinkedIn",
+      "location": "UAE",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedIn",
+      "match_score": 80,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Electrical Engineer – Oil & Gas PMC – UAE‏ في ‏INTERNATIONAL ENGINEERING CONSULTANCY‏ — ‏أبو ظبي &nbsp;&nbsp; LinkedIn",
+      "description": "Electrical Engineer – Oil & Gas PMC – UAE‏ في ‏INTERNATIONAL ENGINEERING CONSULTANCY‏ — ‏أبو ظبي &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Engineer – Oil & Gas PMC – UAE‏ في ‏INTERNATIONAL ENGINEERING CONSULT.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the Electrical Engineer – Oil & Gas PMC – UAE‏ في ‏INTERNATIONAL ENGINEERING CONSULTANCY‏ — ‏أبو ظبي - LinkedIn position in UAE. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPSENYYzEwNEM0d0t4RG9xMkF2ellocmlSaHdEMEhQQVJ5OFhJSmtrMjJOb3hRNnFSaF9aSFpKRWNfVHZoZDBGNVpJQ1pOWmI5VzhzUmpBMWJma1ZJQVN6dnc5Yk1DbGFEbExhWHU1eGJPUzhkS2hhQjBKZU1ZSlFOYlcxam5HeE05emp2eW5USjh0ZXRCVkxMVS1NanRwLVlnbF9rckh6RUJOOW9XRUUxc3hxNG9RSU9kYndMMVZldXRVLXRRd284NGFEeTVidVp1M3NlS0pURGo?oc=5",
+      "published_at": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "live_ff3159891b",
+      "title": "Electrical Supervisor Cume E&I Foreman jobs in Falcon Services in Al Kuwait - Kuwait - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Kuwait",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
       "match_score": 85,
       "salary_range": "Competitive",
       "tags": [
-        "PLC/SCADA"
+        "Electrical",
+        "PLC/E&I",
+        "Drilling Rig"
       ],
-      "summary": "Hunting PLC (LSE:HTG) cuts 2026 EBITDA outlook to $128m-$133m as Middle East conflict weighs kalkine.co.uk",
-      "description": "Hunting PLC (LSE:HTG) cuts 2026 EBITDA outlook to $128m-$133m as Middle East conflict weighs kalkine.co.uk",
+      "summary": "Electrical Supervisor Cume E&I Foreman jobs in Falcon Services in Al Kuwait - Kuwait &nbsp;&nbsp; Naukrigulf",
+      "description": "Electrical Supervisor Cume E&I Foreman jobs in Falcon Services in Al Kuwait - Kuwait &nbsp;&nbsp; Naukrigulf",
       "tailored_bullets": [
-        "Direct experience aligned with the Hunting PLC (LSE:HTG) cuts 2026 EBITDA outlook to $128m-$133m as Middle East conflict weighs role at kalkine.co.uk covering PLC/SCADA.",
-        "19+ years of onshore drilling rig electrical maintenance, Ross Hill/NOV SCR & VFD, CAT 3512 generators, and PLC troubleshooting.",
-        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Electrical Habilitation, and HSE/PTW/LOTO procedures.",
-        "Proven rotational shift execution and clear handover reporting (Full-Time)."
+        "Direct experience aligned with Electrical Supervisor Cume E&I Foreman jobs in Falcon Services in Al Kuwait - Ku.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
       ],
-      "cover_letter": "Dear Hiring Team at kalkine.co.uk,\n\nI am applying for the Hunting PLC (LSE:HTG) cuts 2026 EBITDA outlook to $128m-$133m as Middle East conflict weighs position (Middle East | Full-Time). With 19+ years of field experience on onshore drilling rigs—currently serving as Electrical Supervisor—my background directly aligns with your requirements in PLC/SCADA.\n\nMy expertise includes troubleshooting Ross Hill and NOV SCR/VFD drilling drives, Caterpillar 3512 diesel generators, Kato alternators, Allen-Bradley PLCs, and Woodward governors under strict PTW, LOTO, and Ism-ATEX Level 2 standards.\n\nI would welcome the opportunity to discuss how I can contribute to kalkine.co.uk. Thank you for your consideration.\n\nBest regards,\nLimane Bachir",
-      "apply_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOVm1YMjRMZXA4bjM5Q3ZUTHhHQXZrcHV3UHA2N3FhRkgweEVDNVhBV0JhS1FiU3NaRkkyUUVlQVI1XzBQTl9UMTZadjBFYU54UFZwZ3E3ZTVHUnI0ZGF2am1qNVVoOTdRdnlEbWowbVRRa0o1YzIxVWdCUnNIcENnWHdfVFBvUWozU3Eta0NDN0FhNmQ5dWdnWXI0bFNWZGhnamVGZGJneW9hVXFzdlhpdG9KUWVqeUxMaW8tbjdn?oc=5",
-      "published_at": "Mon, 21 Dec 2026 10:37:00 GMT"
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Electrical Supervisor Cume E&I Foreman jobs in Falcon Services in Al Kuwait - Kuwait - Naukrigulf position in Kuwait. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNcmd3UnJrbUNNNUJjc0gxSWhnajlDeDBsaENOeVBxOU43ZzJ5TzBTUnlzMVNhWERNS24zanNvUE9Ra1FlZnRyY0s0VllieU9sZTZsUmR1UGw1YUVqSTZmS1pSV1VxeTkxQzVBUDdmUm5sYng1TnpaRVJwVXpRemg2ZTJWYkljNUpxTWpFTW1JeXBXaXAwcGZfckRVelVVQWZUdGRMSXFLbDhFc0RsY1Nza0dEdkhLaXJaX1VHZkFQcmI0cXhPMExpOXAyOGVOQmdNZ3F2S1liNFRndXVBMUhPWDZwSnZOUGxi?oc=5",
+      "published_at": "2026-12-10T02:19:22Z"
+    },
+    {
+      "id": "live_3bb5c95689",
+      "title": "Assistant Resident Engineer - Electrical at Bilfinger Middle East — Greater Prescott, AZ Area | LinkedIn Jobs - LinkedIn",
+      "company": "LinkedIn",
+      "location": "Middle East / GCC",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedIn",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Assistant Resident Engineer - Electrical at Bilfinger Middle East — Greater Prescott, AZ Area | LinkedIn Jobs &nbsp;&nbsp; LinkedIn",
+      "description": "Assistant Resident Engineer - Electrical at Bilfinger Middle East — Greater Prescott, AZ Area | LinkedIn Jobs &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with Assistant Resident Engineer - Electrical at Bilfinger Middle East — Greater Pres.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the Assistant Resident Engineer - Electrical at Bilfinger Middle East — Greater Prescott, AZ Area | LinkedIn Jobs - LinkedIn position in Middle East / GCC. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPSHEwQS05MUF4bXVfUk5nc1VrenRHRnIzR0l2ZF9iSjlYR1F5QllJNUI4elNpczhPQk1wNGU5UF85ZW9McGZtNFYtZFRXZFpic0V3VmdJYkJWQ25oTjJtMEQ3cXdWZllENWw0VTBnanV5bEx6STdlSmh4Y1FtWUotN2liUU1ZVWxjd3E3dVU0YzNVYTk0cHhZd3FwNGlNUkN4dFI1UzFZdXdiOEZoMmc?oc=5",
+      "published_at": "2026-12-09T08:00:00Z"
+    },
+    {
+      "id": "live_996db49997",
+      "title": "Instrument & Electrical Reliability Engineer jobs in MUQAWLAT KUWAIT in Qatar - Qatar - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Kuwait",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling Rig"
+      ],
+      "summary": "Instrument & Electrical Reliability Engineer jobs in MUQAWLAT KUWAIT in Qatar - Qatar &nbsp;&nbsp; Naukrigulf",
+      "description": "Instrument & Electrical Reliability Engineer jobs in MUQAWLAT KUWAIT in Qatar - Qatar &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Instrument & Electrical Reliability Engineer jobs in MUQAWLAT KUWAIT in Qatar - .",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Instrument & Electrical Reliability Engineer jobs in MUQAWLAT KUWAIT in Qatar - Qatar - Naukrigulf position in Kuwait. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNR1VJRHZQNlJIR2g2TUdiY2d4eUN2VEl1QVZ3WjVBb1NjeW85dHFRZkJkWGlmV2RBWDJiNDhIVlRrQjVaRk9rSWlXaldPdVRFNDdpaXpCUmxRVmNnZWVrTV8yWXdaM0V4U19pNThjMU9aYWNyNTRZQnJKVk9WT3BPMkl3d3VoS1FsSmRtM2lLMG4tb05oTGFuaDRlUUpFYkRtSUlab0xKdkFYRXJpbGFDZzItM3d6anFpaTlMQlY3Y2tSNlZMTjQ4SVdLVUM5OWRkaG5MdXd3OU44QVRCWFRN?oc=5",
+      "published_at": "2026-12-07T08:00:00Z"
+    },
+    {
+      "id": "live_ce09a02357",
+      "title": "Senior Electrical and Instrumentation Engineer (Relocation to Saudi Arabia is required.) - LinkedIn",
+      "company": "LinkedIn",
+      "location": "Saudi Arabia",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedIn",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "PLC/E&I"
+      ],
+      "summary": "Senior Electrical and Instrumentation Engineer (Relocation to Saudi Arabia is required.) &nbsp;&nbsp; LinkedIn",
+      "description": "Senior Electrical and Instrumentation Engineer (Relocation to Saudi Arabia is required.) &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with Senior Electrical and Instrumentation Engineer (Relocation to Saudi Arabia is re.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the Senior Electrical and Instrumentation Engineer (Relocation to Saudi Arabia is required.) - LinkedIn position in Saudi Arabia. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxOWG54Unl6aHQyQXVCQ2YwRzZRTFkzbk13X2VzV0pSUUthNUpQWDBDSkxqVlQzdTNGN2xvTnpVclRmamNrMjAtZy1UTlZ6bmdtbHdjQjFsdGJyUHlnTmJhcTRuN3Nob0JzTTNwYWU2NFl0YUR1VHZub2p1LUJrdEdxdGxuVGdQNVFEZVFpNHpTaFdobmRGaTVDcTlUQmFPUjRkaGRrR2dYMk5rekxTaU0waFd6dzB5c1NoSmpJXzlLQmNES0U1S3Q0U21qb1hVLUQ3N1lmSkpMMVRpSXdsMnYzcnlVTFRsMG1XWjVQZmY2MXFzdERDMnNtLWFaS0x0MFF6aElGMUplOXBQcGlIbWVnOXdzcnl0VDRBaEJtSUI0V1FZUG5BQTNibHVIWlJJT3FNNG1qckRmRVBnVVU0Y2JsMFln?oc=5",
+      "published_at": "2026-12-02T08:00:00Z"
+    },
+    {
+      "id": "live_ab0529d5a5",
+      "title": "Planning Engineer - Electrical & Instrumentation (Turnaround) jobs in Client of Brunel in Doha - Qatar - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Qatar",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "PLC/E&I",
+        "Drilling Rig"
+      ],
+      "summary": "Planning Engineer - Electrical & Instrumentation (Turnaround) jobs in Client of Brunel in Doha - Qatar &nbsp;&nbsp; Naukrigulf",
+      "description": "Planning Engineer - Electrical & Instrumentation (Turnaround) jobs in Client of Brunel in Doha - Qatar &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Planning Engineer - Electrical & Instrumentation (Turnaround) jobs in Client of .",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Planning Engineer - Electrical & Instrumentation (Turnaround) jobs in Client of Brunel in Doha - Qatar - Naukrigulf position in Qatar. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNQUVuU3VfOWRNWTZLTlM3MWRRcUhfbXk5TEx2ZmNQR2xJZVdNX2dKMGpMdnlFbFNLVVB2OE12THd1ZXlwSkZiV2hudU5oWUZBMHJLbkhqaGcwOGdoUnNtcG1QcTk2Z2JUcm5qMXJuVDVDWDlDVENaNDdpTS1DX25DMkNOOXRRdHJNeE00UXl4N2VqQWtfbjgxUjhmalFKejA5QTJ1dHZtMVUzd3prUDdqWnhRYlVXZEt3VEx6SUg0TksxRFNmNVF0UXdtOXhtMUNjV09zZ1l2WVpLR1hsQ3Q3RTJQbFhvM0l4QWdB?oc=5",
+      "published_at": "2026-12-02T08:00:00Z"
+    },
+    {
+      "id": "live_14ad5dbed2",
+      "title": "🚀 Jigsaw HR Consultants is HIRING | ELECTRICAL ENGINEER – FRESHER Ready to kick-start your engineering career in Dubai? An exciting opportunity awaits fresh Ele",
+      "company": "LinkedIn",
+      "location": "UAE",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedInPost",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "🚀 Jigsaw HR Consultants is HIRING | ELECTRICAL ENGINEER – FRESHER Ready to kick-start your engineering career in Dubai? An exciting opportunity awaits fresh Electrical and Electronics Engineering graduates to join an established company in the Ho &nbsp;&nbsp; LinkedIn",
+      "description": "🚀 Jigsaw HR Consultants is HIRING | ELECTRICAL ENGINEER – FRESHER Ready to kick-start your engineering career in Dubai? An exciting opportunity awaits fresh Electrical and Electronics Engineering graduates to join an established company in the Ho &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with 🚀 Jigsaw HR Consultants is HIRING | ELECTRICAL ENGINEER – FRESHER Ready to kick-.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the 🚀 Jigsaw HR Consultants is HIRING | ELECTRICAL ENGINEER – FRESHER Ready to kick-start your engineering career in Dubai? An exciting opportunity awaits fresh Electrical and Electronics Engineering graduates to join an established company in the Ho - LinkedIn position in UAE. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPdzFJRHpYbVNSdEpubVJPXzJVdXBMMUhibVpFNlFWSURudW9kT2ZQTlN4TWFtbnZ5allZbnhoM1ZsSHk3T3d0SGhoVUc2SG4zOHFtLWRmbWpjSWJkNThFdEhJZmVUY3hjNlkxSVBPUndhbjgzckh4Q1BSTjVZelNUNjJKdVFBTmJ3VmNaV1ROSzJjYndqcG9na1VjYVJOR0VQc0dyMktENVhCUEtoclNnWkNwTTFzZm1RZXJCeHlxX0FLa3Ezcmc?oc=5",
+      "published_at": "2026-12-01T08:00:00Z"
+    },
+    {
+      "id": "live_609475fdae",
+      "title": "Walkin Interview-ELECTRICAL & INSTRUMENTATION- 04 DEC - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Middle East / GCC",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "PLC/E&I",
+        "Drilling Rig"
+      ],
+      "summary": "Walkin Interview-ELECTRICAL & INSTRUMENTATION- 04 DEC &nbsp;&nbsp; Naukrigulf",
+      "description": "Walkin Interview-ELECTRICAL & INSTRUMENTATION- 04 DEC &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Walkin Interview-ELECTRICAL & INSTRUMENTATION- 04 DEC - Naukrigulf.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Walkin Interview-ELECTRICAL & INSTRUMENTATION- 04 DEC - Naukrigulf position in Middle East / GCC. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMingJBVV95cUxQOWZqX2hPQkVxbURxS3R2bGpITWVCbnU3Q2R0TVJya0hRTVl5UUM3Z0czWlljVk4wRlhxTzJCWmxVZ2hIMXNkbDU5MVZSVkJ0dzRibUc0NWRYR0ZXaUphaUI5TVhfcnBfT1dDamdKMkszcmViWWFHUk5wSDZuYnhvdmtDRGlKMTFWOEFfX013R0x2aVhiUHdvX2ljMVNnTTdJV3dCUWlBU3VGTmtQVmc2UzBIR1llc1Bac3h3TmxkYjF6OW9iUHlDRkJFU2NDZ2xQSVRmbHY5NXdOdGRiOFZQV3RkdS15SW5VZDBXU0ZTdzc5U2poZ0xoc2F1YVBoSU13YVM0UlJUVUJtYnYyMDk3TGg3WEtXV0dNUERieEZ3?oc=5",
+      "published_at": "2026-12-01T08:00:00Z"
+    },
+    {
+      "id": "live_7cb8a03143",
+      "title": "Electrical Maintenance Engineer jobs in Dynamic Staffing Services in Misurata - Libya - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Middle East / GCC",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling Rig"
+      ],
+      "summary": "Electrical Maintenance Engineer jobs in Dynamic Staffing Services in Misurata - Libya &nbsp;&nbsp; Naukrigulf",
+      "description": "Electrical Maintenance Engineer jobs in Dynamic Staffing Services in Misurata - Libya &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Maintenance Engineer jobs in Dynamic Staffing Services in Misurata - .",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Electrical Maintenance Engineer jobs in Dynamic Staffing Services in Misurata - Libya - Naukrigulf position in Middle East / GCC. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNZWNiUjJTcTBFZWFOUTVEbjItTjZOSmhhdXlLS0xRbl9ZZy1hUHhSdkh4aGdaN2FoZi1HTGxFNlN2Wkc1VG84ektUUzlQMXFwX3BjczU0X21lVFVKTUNHQ1Z6bUJZZ21qT3R5eF9nZDBkN3l0VU9iN25FWjJ5ZGNmUmJ4ZDV5VG1wc1k0c1dnQWxZaWhxR1REcGc4RnYwV0s5X3l2X0R2VHJnazU1ekEtRWVmc0Nfby1kZG5WTEp5d3Q3UGgtMUVMek9hUFgwQjgtSzA2cFJkOGtzSVlxaS1odjNfeC03ZUJmcndv?oc=5",
+      "published_at": "2026-12-01T08:00:00Z"
+    },
+    {
+      "id": "live_bc8cd463f8",
+      "title": "Repair and Maintenance Specialist I - Drilling Services - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Middle East / GCC",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 75,
+      "salary_range": "Competitive",
+      "tags": [
+        "Drilling Rig"
+      ],
+      "summary": "Repair and Maintenance Specialist I - Drilling Services &nbsp;&nbsp; Naukrigulf",
+      "description": "Repair and Maintenance Specialist I - Drilling Services &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Repair and Maintenance Specialist I - Drilling Services - Naukrigulf.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Repair and Maintenance Specialist I - Drilling Services - Naukrigulf position in Middle East / GCC. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxNUnRkOHRndHNTaHNhbFYxUEVCUUpkMGZEaUQwVG5CY3M0UV9HMXVqRTNmZTdEbnlIM1pzQVJKeF9TbDg4UHl1OHc0a2RFbW9fOWJldnRycXVaTGQtZk5nZXNWaEVndW5UMWRXVDVWZklqaS1qUnlINlhQVTlKR2dPQlB5V2RLRmViTFNCRmVoSTlMa1E3dHZ3UFdWVU0tb0MzOEFST21YUnlKMzNhQTBOLXI0TE14VV9tMEVqdW9pdXhVMHJjNDdWTV9BMHdDb0JlQ2FyNFlISDhwVk8yT1pLeV9UUHlidlNFbS1QU1E5cVFFdTdNNmtnT1Rwenp5R290ZzhvTVhyZEQyY1VoS0ExemR5RDJJM0NJd3ZxdzBmcw?oc=5",
+      "published_at": "2026-12-01T08:00:00Z"
+    },
+    {
+      "id": "live_691ba39056",
+      "title": "🚨 WE ARE HIRING | SAUDI ARABIA (NSH) Exciting Career Opportunities in Oil & Gas Projects! Nasser Saeed Al-Hajri Corporation W.L.L. is conducting a WALK-IN INTER",
+      "company": "LinkedIn",
+      "location": "Saudi Arabia",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedInPost",
+      "match_score": 80,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "🚨 WE ARE HIRING | SAUDI ARABIA (NSH) Exciting Career Opportunities in Oil & Gas Projects! Nasser Saeed Al-Hajri Corporation W.L.L. is conducting a WALK-IN INTERVIEW IN BAHRAIN for the following positions: 🔹 Electrician – Industrial 🔹 Instrument Tec &nbsp;&nbsp; LinkedIn",
+      "description": "🚨 WE ARE HIRING | SAUDI ARABIA (NSH) Exciting Career Opportunities in Oil & Gas Projects! Nasser Saeed Al-Hajri Corporation W.L.L. is conducting a WALK-IN INTERVIEW IN BAHRAIN for the following positions: 🔹 Electrician – Industrial 🔹 Instrument Tec &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with 🚨 WE ARE HIRING | SAUDI ARABIA (NSH) Exciting Career Opportunities in Oil & Gas .",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the 🚨 WE ARE HIRING | SAUDI ARABIA (NSH) Exciting Career Opportunities in Oil & Gas Projects! Nasser Saeed Al-Hajri Corporation W.L.L. is conducting a WALK-IN INTERVIEW IN BAHRAIN for the following positions: 🔹 Electrician – Industrial 🔹 Instrument Tec - LinkedIn position in Saudi Arabia. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVk8zX3Q3RGg4aGZpOEZmb0FsSnRpci1WaG83NWFMMUpNT3FDcDI0NFdSWGczS19zMEk5M3l4alBJamc1anVHX25ZV1FBdmNQcVdsbTBrT1QzWlRmanJTZXo3X1g4ZXlMZ19GSnluOGRnSFdLTGdhSExmbGt6NzVubWd4RGZPRzhqcEpGSWJhWlhEMXQya2FWdVNxX0hTOGx4OTFsMUFUdWUzdw?oc=5",
+      "published_at": "2026-11-29T08:00:00Z"
+    },
+    {
+      "id": "live_f81019be63",
+      "title": "Project Manager – E&I (Oil & Gas) - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Middle East / GCC",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "PLC/E&I",
+        "Drilling Rig"
+      ],
+      "summary": "Project Manager – E&I (Oil & Gas) &nbsp;&nbsp; Naukrigulf",
+      "description": "Project Manager – E&I (Oil & Gas) &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Project Manager – E&I (Oil & Gas) - Naukrigulf.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Project Manager – E&I (Oil & Gas) - Naukrigulf position in Middle East / GCC. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeENfYTZuanJsSHhucmJqVHFzN25icFE0WldtOW8wZVRrdG1SLXZvd2x1OWt1dHhpR2FNUEdFTHp6T0pMejRqTHhkNW9FMkRGZHBNb1BfNjcwRm1XQ1BrTzkzMDIxM1h4aG9sb3lYeEF6ZjJSNGFXZDhVeFhIanlhYU5LUldEU0NDbkhrWWdJUlRzSlNTYXJuMFJLbkpKUUgtekcyYVYtTmg0akxIMWR5YTRGTW5VVnVSUkE?oc=5",
+      "published_at": "2026-11-28T08:00:00Z"
+    },
+    {
+      "id": "live_fcce6aea46",
+      "title": "Full-time On-site Electrical & Instrumentation Engineer jobs in Bin Quraya Company Limited in Dhahran - Saudi Arabia - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Saudi Arabia",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "PLC/E&I",
+        "Drilling Rig"
+      ],
+      "summary": "Full-time On-site Electrical & Instrumentation Engineer jobs in Bin Quraya Company Limited in Dhahran - Saudi Arabia &nbsp;&nbsp; Naukrigulf",
+      "description": "Full-time On-site Electrical & Instrumentation Engineer jobs in Bin Quraya Company Limited in Dhahran - Saudi Arabia &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Full-time On-site Electrical & Instrumentation Engineer jobs in Bin Quraya Compa.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Full-time On-site Electrical & Instrumentation Engineer jobs in Bin Quraya Company Limited in Dhahran - Saudi Arabia - Naukrigulf position in Saudi Arabia. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOXzZEQVMzTUNVV1VpS0JTWlRpVnItS2JCUHFIMEdneFluUXVJRzgzMlYzQndvdUVLZzlMNXVtLXlwZjk5dGpRV1ZIaGdVdXVfWTJYczU3T1VvMmktY1ZUNGZ2NXB6R2Qya3djVFJ3bjFrbzFvbjVXSy1QNUNiRTFyNHQ2UUQyR2xkU3NHWlJIazNIaXN1d1VaSE9YcXJvU05nR3VMNVZCVGlUVWttSlRzSnFpakFERWpKZHlLV3FSLThsM0U0cHR4WGdkT0J6ZU11SVpVZlpCLUxZU2ZMUEdNUUJPMU1KWC1WR2dWbEVoMWRhaG9RY0xJ?oc=5",
+      "published_at": "2026-11-26T08:00:00Z"
+    },
+    {
+      "id": "live_69371681b4",
+      "title": "Electrical Engineers / Designers / Senior / Lead - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Middle East / GCC",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling Rig"
+      ],
+      "summary": "Electrical Engineers / Designers / Senior / Lead &nbsp;&nbsp; Naukrigulf",
+      "description": "Electrical Engineers / Designers / Senior / Lead &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Engineers / Designers / Senior / Lead - Naukrigulf.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Electrical Engineers / Designers / Senior / Lead - Naukrigulf position in Middle East / GCC. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQcjA0VDRDVGtHVVpaT1dvaXR2ZzJXSkU4NjJIQ2NWYnN4TVNFa2xWbE9EUGp4T2pKVFk3N1pCenVxUWdWajNUQ0RjeGx0aDFKd0c3RVdnX0J5dHNGM3FxR0IwV3VOMGgwUG5TZThpdDRRaG1pR2JMYWxvbkdrUXh3VDl2ZjRPYVpUeV9PaEt6SnpDMXc1LWlLSi0yMmxmd09FcFZXQU9EY21pdDR5aXdYQVl1TEQ1Y2JoSFAxSWt5Mklyc0FmQm55bnY2R1kwamg5dkItTURQbXBsRi15TkE3RF80d0twYkVaYXhkUWVmdlZfaWFJN1UxZjQ2SEtiWVZiM2NTcA?oc=5",
+      "published_at": "2026-11-25T08:00:00Z"
+    },
+    {
+      "id": "live_80be607e7d",
+      "title": "Project Manager - Electrical (Substation) - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Middle East / GCC",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling Rig"
+      ],
+      "summary": "Project Manager - Electrical (Substation) &nbsp;&nbsp; Naukrigulf",
+      "description": "Project Manager - Electrical (Substation) &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Project Manager - Electrical (Substation) - Naukrigulf.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Project Manager - Electrical (Substation) - Naukrigulf position in Middle East / GCC. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOWDhXQ1ZLd3NPbXhQamoyQS1aVG5hbWhJLWZwSTY4R0I1N3hUYlctZFpZR21sdHVHWVl3dWhEN0YzSEJKM094SEQzUTlRXzc2TnVVUEpvcVpFbnR6Q2JzUVRiTTBOMmR6NVB4Q2NwQmhGMVZzVzR2WmtWbVlHQ2tQX0Ntempma1F5YUx0Vzd5UmJ1dUJHS05XS1dYNEdRV1pCWUMxM09HTU5ZU1o4TDl1b291cVhwMmNnT2ZyNWdiZTBYa0lHZmt4VnprRzhwRmlrZEs4SGUzTkJIdzVNTGt1bENRaTJ6QmtrS3JLMlFFZFVtQjgy?oc=5",
+      "published_at": "2026-11-25T08:00:00Z"
+    },
+    {
+      "id": "live_bad849eab9",
+      "title": "Asst. Manager - Electrical (Qa/Qc) jobs in L&T Hydrocarbon Engineering in Abu Dhabi - United Arab Emirates - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "UAE",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling Rig"
+      ],
+      "summary": "Asst. Manager - Electrical (Qa/Qc) jobs in L&T Hydrocarbon Engineering in Abu Dhabi - United Arab Emirates &nbsp;&nbsp; Naukrigulf",
+      "description": "Asst. Manager - Electrical (Qa/Qc) jobs in L&T Hydrocarbon Engineering in Abu Dhabi - United Arab Emirates &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Asst. Manager - Electrical (Qa/Qc) jobs in L&T Hydrocarbon Engineering in Abu Dh.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Asst. Manager - Electrical (Qa/Qc) jobs in L&T Hydrocarbon Engineering in Abu Dhabi - United Arab Emirates - Naukrigulf position in UAE. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOODBwb0tSX1BhXzdFS1VhdzVDTjl5eGxvYlJRM3owdVNoMGlYd1VJOFZuWlh2M1ZhRmd1Wm1pTGFtbmZab29yTExVMVBzYS1zaWxUQU1YdmRMSHN1N29VV3dwTXJKWU1XWTlnRWd1b0V3RFBYYkxWYnI4cF91WHhCUmx5RlJJX2xQU2pLU3FjYlhrZ21HN19RZjZHRGhqMFJhanVWby16S0o3Z1RxVXRLaGExWnVlTk1FM3JqQXQzRTlLR3MzVzFJV21wanBWQkFraU5mMjdCa29iZHIzblNFeUFn?oc=5",
+      "published_at": "2026-11-25T08:00:00Z"
+    },
+    {
+      "id": "live_3b1a68fb93",
+      "title": "Electrical Procurement Engineer/Expeditor - Oil & Gas - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Middle East / GCC",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 80,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling Rig"
+      ],
+      "summary": "Electrical Procurement Engineer/Expeditor - Oil & Gas &nbsp;&nbsp; Naukrigulf",
+      "description": "Electrical Procurement Engineer/Expeditor - Oil & Gas &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Procurement Engineer/Expeditor - Oil & Gas - Naukrigulf.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Electrical Procurement Engineer/Expeditor - Oil & Gas - Naukrigulf position in Middle East / GCC. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPVDk5YzNlY1BkNElMWVNxdkk5VlNTbmpTbl9vYlBrcG5RR01uOFM2aTFyNDZKVmdmR19jY3Byb2pMeEo3bnNMZEQzalNFaHRKajEyajZ0MUtMLXFseTBCSmZtNXBwZFhGWlA3dko2VU93czRMY3BsTXUtbHlsRGxZMVpNRTNWRkFha3R4X25QbjZVZUEwODQ0OWVhODFVVnFmM3UtX19lLUlodEVWZ1lsS2k0cGNxaWJjVHBPRlI3NWk3NnBIQmEwZEFjWFhvdGhUenpMZFVaRnA5aUhTcFhN?oc=5",
+      "published_at": "2026-11-24T18:02:39Z"
+    },
+    {
+      "id": "live_0c5a3f37c8",
+      "title": "BAHRAIN INDIA ELECTRICAL المحافظة الجنوبية البحرين - LinkedIn",
+      "company": "LinkedIn",
+      "location": "Bahrain",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedIn",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "BAHRAIN INDIA ELECTRICAL المحافظة الجنوبية البحرين &nbsp;&nbsp; LinkedIn",
+      "description": "BAHRAIN INDIA ELECTRICAL المحافظة الجنوبية البحرين &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with BAHRAIN INDIA ELECTRICAL المحافظة الجنوبية البحرين - LinkedIn.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the BAHRAIN INDIA ELECTRICAL المحافظة الجنوبية البحرين - LinkedIn position in Bahrain. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOMTcwdHlmWlBqeXRZYnhqTFBFaVVQcGhNRFViUnlhUHhPbXg5eUY0YnlMYXdPVzY5eW9FVVlnNlktRG9yYVRVSVZGQVdqekFZSTFkV0pGenFpenBjc3laRHYzdTZNcmF2eEJRSTNDeElPSHhoc3dsNUdjbXd2VUllSHhUTVJxZnpnSXQ1Tw?oc=5",
+      "published_at": "2026-11-23T21:18:47Z"
+    },
+    {
+      "id": "live_9ce3ee5147",
+      "title": "URGENT HIRING: MEP SUPERVISOR (ELECTRICAL AND PLUMBING) | Oman | ONLINE INTERVIEW We are hiring an MEP Supervisor for a leading electro-mechanical and construct",
+      "company": "LinkedIn",
+      "location": "Oman",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedInPost",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "URGENT HIRING: MEP SUPERVISOR (ELECTRICAL AND PLUMBING) | Oman | ONLINE INTERVIEW We are hiring an MEP Supervisor for a leading electro-mechanical and construction company in Oman. Interviews are online, so you can attend from home. &nbsp;&nbsp; LinkedIn",
+      "description": "URGENT HIRING: MEP SUPERVISOR (ELECTRICAL AND PLUMBING) | Oman | ONLINE INTERVIEW We are hiring an MEP Supervisor for a leading electro-mechanical and construction company in Oman. Interviews are online, so you can attend from home. &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with URGENT HIRING: MEP SUPERVISOR (ELECTRICAL AND PLUMBING) | Oman | ONLINE INTERVIE.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the URGENT HIRING: MEP SUPERVISOR (ELECTRICAL AND PLUMBING) | Oman | ONLINE INTERVIEW We are hiring an MEP Supervisor for a leading electro-mechanical and construction company in Oman. Interviews are online, so you can attend from home. - LinkedIn position in Oman. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPS2czT2dWNmdlZmNHbS15dU9OUm9jUVg0ZThmZXNGSGhRcnpvMGpqdjRNcXpWQWhXUnpFN3cxYzI5NG5WWUZRcWxZVkxpclUwTWFuLUdWU1NJUzJKb1ExRkRDM2NLak9CQzZqSElfUEtMdnpVU081R1BER05ySG9WTFhfMk5SYVlsdDd2dE84QWxWMHY0NW91cW9wU1dLcnhEZGRycklRYjFTYWJXR1lQYlBDdTUwbWNJNXR1YVZscFNFZw?oc=5",
+      "published_at": "2026-11-20T08:00:00Z"
+    },
+    {
+      "id": "live_548eca823b",
+      "title": "Electrical Supervisor (CAT A) | Jobs in Doha, Qatar by KBR | Apply Now - GulfTalent",
+      "company": "GulfTalent",
+      "location": "Qatar",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "GulfTalent",
+      "match_score": 80,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Electrical Supervisor (CAT A) | Jobs in Doha, Qatar by KBR | Apply Now &nbsp;&nbsp; GulfTalent",
+      "description": "Electrical Supervisor (CAT A) | Jobs in Doha, Qatar by KBR | Apply Now &nbsp;&nbsp; GulfTalent",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor (CAT A) | Jobs in Doha, Qatar by KBR | Apply Now - GulfTal.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at GulfTalent,\n\nI am writing to express my strong interest in the Electrical Supervisor (CAT A) | Jobs in Doha, Qatar by KBR | Apply Now - GulfTalent position in Qatar. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1CQmZIVXFsM3Nac245RURyeWVid3p0TkU5aVBtMXEyazh2X2NkOUZKZUJaTFdYeHFwcndBTUlJOFNrWkdGVmVuWXNONk9LT3lGb2VFeVNtaFVVZHJxMkNFVlRyV0tvYU5CRU5rcWhFRjZydUdQQmpiOHI5LS0?oc=5",
+      "published_at": "2026-11-18T08:00:00Z"
+    },
+    {
+      "id": "live_75f7672fc1",
+      "title": "Full-time On-site Electrical Technician (Oil & Gas) jobs in Al Mousawi in Abu Dhabi - United Arab Emirates (UAE) - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "UAE",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 80,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling Rig"
+      ],
+      "summary": "Full-time On-site Electrical Technician (Oil & Gas) jobs in Al Mousawi in Abu Dhabi - United Arab Emirates (UAE) &nbsp;&nbsp; Naukrigulf",
+      "description": "Full-time On-site Electrical Technician (Oil & Gas) jobs in Al Mousawi in Abu Dhabi - United Arab Emirates (UAE) &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Full-time On-site Electrical Technician (Oil & Gas) jobs in Al Mousawi in Abu Dh.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Full-time On-site Electrical Technician (Oil & Gas) jobs in Al Mousawi in Abu Dhabi - United Arab Emirates (UAE) - Naukrigulf position in UAE. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOXzZCQ21hUy1JZElVeE9ycGNsM2FPRDNyVnR3M09tZ1VvdVhMb25LNVVNaGVXb2FaN1cyMGJiY0lQR095XzVpSFFlR1JBUU1QeWJPMmU0ZGZLbVdhM0pHWk5BaEpCSDE2RFVfVTF1WF9LN2hYQjVNdUdjblRFU1BOeGJ6cjZ2d0ZfWUdZMDJlc1VOUm41Qld1bXhzbnMtOHpNem5qcVUtdnM2RFR6SFdZUGRmV25lWGJTU1ljamItcEw0aUt2?oc=5",
+      "published_at": "2026-11-17T08:54:33Z"
+    },
+    {
+      "id": "live_359abb5d52",
+      "title": "📢 WE ARE HIRING – MEP FOREMAN Dubai Dawn Distinguished Construction (DDDC) is looking for an experienced MEP Foreman to join our team in Dubai. Required Experie",
+      "company": "LinkedIn",
+      "location": "UAE",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedInPost",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "📢 WE ARE HIRING – MEP FOREMAN Dubai Dawn Distinguished Construction (DDDC) is looking for an experienced MEP Foreman to join our team in Dubai. Required Experience: Mechanical Electrical Plumbing (MEP) Candidates with relevant MEP contract &nbsp;&nbsp; LinkedIn",
+      "description": "📢 WE ARE HIRING – MEP FOREMAN Dubai Dawn Distinguished Construction (DDDC) is looking for an experienced MEP Foreman to join our team in Dubai. Required Experience: Mechanical Electrical Plumbing (MEP) Candidates with relevant MEP contract &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with 📢 WE ARE HIRING – MEP FOREMAN Dubai Dawn Distinguished Construction (DDDC) is lo.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the 📢 WE ARE HIRING – MEP FOREMAN Dubai Dawn Distinguished Construction (DDDC) is looking for an experienced MEP Foreman to join our team in Dubai. Required Experience: Mechanical Electrical Plumbing (MEP) Candidates with relevant MEP contract - LinkedIn position in UAE. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNeHlya3ZpeGxRWHp5c0tZaGFlVHVtNkZBbjVsLUUwX1NZMjZsWEpkMjRrUENNa0JhdFkxbHpBczdHaTdMa0N0T2Y4Q3dUTkFwcDJZRVNBX3daUHJKb0hjd2NfdERZMVNPXzVYN3gxdUxoZjFYdjF4X0tkampwQ3RnLWhuWUt4Z2Fld2RzZ0x3Z0F6bTllZXNYY3RLY2F1TUtnczdhVW5Ka1RweHRwU0JyWTNlOUV3QkdI?oc=5",
+      "published_at": "2026-11-17T08:00:00Z"
+    },
+    {
+      "id": "live_fa4459ae92",
+      "title": "Sales Engineer – Mechanical & Electrical Products (Oil & Gas) - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Middle East / GCC",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 80,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling Rig"
+      ],
+      "summary": "Sales Engineer – Mechanical & Electrical Products (Oil & Gas) &nbsp;&nbsp; Naukrigulf",
+      "description": "Sales Engineer – Mechanical & Electrical Products (Oil & Gas) &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Sales Engineer – Mechanical & Electrical Products (Oil & Gas) - Naukrigulf.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Sales Engineer – Mechanical & Electrical Products (Oil & Gas) - Naukrigulf position in Middle East / GCC. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNTmtKLWFuOHNSYVFWbHFzNUhsaUV2ZE5VU084MGg2aHRkcHBNcDhsaTNYajE4S0VHTHpkMVRpYW9aMnlWNXhNSWZCN3JoMDFYNUplUXl0Rzdtejd1UGJhdzhpRmtNR1JjQ1k4VWdmNUQzcEE2Q3JMNXZ1SnpMWWtpUUF5YTQ4R0oyQmZBS18xZi1UU1d1MndMLUk4eHhpMHY1eW5PUGxrRzFjTmdnZWJ0dTB2RUs2N2hDTFRXVmJESlduendFaEhQaEEycVpLQjVqRTdFbkpzY1RxUjBVcVFVbE9kV3I?oc=5",
+      "published_at": "2026-11-17T08:00:00Z"
+    },
+    {
+      "id": "live_5f5a744056",
+      "title": "Electrical and Instrumentation Construction Supervisor jobs in Client of Brunel in Dubai - United Arab Emirates - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "UAE",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "PLC/E&I",
+        "Drilling Rig"
+      ],
+      "summary": "Electrical and Instrumentation Construction Supervisor jobs in Client of Brunel in Dubai - United Arab Emirates &nbsp;&nbsp; Naukrigulf",
+      "description": "Electrical and Instrumentation Construction Supervisor jobs in Client of Brunel in Dubai - United Arab Emirates &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical and Instrumentation Construction Supervisor jobs in Client of Brunel .",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Electrical and Instrumentation Construction Supervisor jobs in Client of Brunel in Dubai - United Arab Emirates - Naukrigulf position in UAE. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNcWQ4ekM2WWxWb3djNVhZMWI5djFjZ1hwMms1YXpENkQ5N09yM1hkVVAxZHR1bFNleVZNdm16cHV1OEw5aUdqeS0xWmNQd3h6bF9FNnlfN29UX2lqMllHUkJ5Q1BnZWVFenBIVnUweGsxNVA4UUpjY1g5MVI3T3Z3QklHYXg3Z0kxcFl6RjZ4M3E5U0pwSzZ6M0tMRUdaRVZVLS1jWVNJOGxtaXdfaXdsRjlUakhURFo4SkV5U0w4Z2hjX3NXWlR5QkVSSEd6dTl3TFk1RkltdnUxaEhxcjhVQmJiYWlyT2ctY3FHM0xOeUhPa3YteWlKNg?oc=5",
+      "published_at": "2026-11-16T08:00:00Z"
+    },
+    {
+      "id": "live_b510a29c21",
+      "title": "‏Manager FM Electrical Design Assurance & Standards‏ في ‏Qatar Airways‏ — ‏منطقة الدوحة الحضرية‏ | وظائف LinkedIn - LinkedIn ‏قطر",
+      "company": "LinkedIn ‏قطر",
+      "location": "Qatar",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedIn ‏قطر",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "‏Manager FM Electrical Design Assurance & Standards‏ في ‏Qatar Airways‏ — ‏منطقة الدوحة الحضرية‏ | وظائف LinkedIn &nbsp;&nbsp; LinkedIn ‏قطر",
+      "description": "‏Manager FM Electrical Design Assurance & Standards‏ في ‏Qatar Airways‏ — ‏منطقة الدوحة الحضرية‏ | وظائف LinkedIn &nbsp;&nbsp; LinkedIn ‏قطر",
+      "tailored_bullets": [
+        "Direct experience aligned with ‏Manager FM Electrical Design Assurance & Standards‏ في ‏Qatar Airways‏ — ‏منطقة.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn ‏قطر,\n\nI am writing to express my strong interest in the ‏Manager FM Electrical Design Assurance & Standards‏ في ‏Qatar Airways‏ — ‏منطقة الدوحة الحضرية‏ | وظائف LinkedIn - LinkedIn ‏قطر position in Qatar. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQblpBb0ZLdW5vc0JhM1FoOVNDZjVpNjRqY3M1U1oyMXJuNHdpdDgwUmxGcmtiLUtHNzRwRmFQc1otcl9zNUxEM3N4SnJRd3kyaGxyTGdFMzYyM2gwXzlVeHc1OEd6WHdrQ2lCM19FejB4MDRpTDBrMG1NSE8wOUdRZVgybjhRck12UktzQ2FUZXdicnJBWmNOVUVpOE1zajZsZ0YyX3hxOHNwSlRONUFR?oc=5",
+      "published_at": "2026-11-14T14:23:17Z"
+    },
+    {
+      "id": "live_fe082ffb31",
+      "title": "E&I Foreman ( Oil & Gas, Marine ) - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Middle East / GCC",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "PLC/E&I",
+        "Drilling Rig"
+      ],
+      "summary": "E&I Foreman ( Oil & Gas, Marine ) &nbsp;&nbsp; Naukrigulf",
+      "description": "E&I Foreman ( Oil & Gas, Marine ) &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with E&I Foreman ( Oil & Gas, Marine ) - Naukrigulf.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the E&I Foreman ( Oil & Gas, Marine ) - Naukrigulf position in Middle East / GCC. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQQUpneVdaNHB3QVROcHdlMnhoQVR6RHQ2V0RsNmo1VjFOVlp4emZCR2dTaXhGQ2pCYi10YjZLVHptXzhmMXpvLVB2ZUt6LTBrZUEwell2bmg4VFZxQmZhOUxIN3lJX18wWUxFeUJ1MWRicVJtb0lPd1JXUmpZd3l4OVoyWDh3TXlwaG1VLXV0WndlOXprU1BhUS1LVWNsMnBELVUyUGVlVWZnb3FXWDdDQ0FZYTRsM0xkTGgwaHpxLW9aQlBxN3c?oc=5",
+      "published_at": "2026-11-13T12:14:03Z"
+    },
+    {
+      "id": "live_e0e23f5238",
+      "title": "Multiple Design & Engg Positions Electrical GIS Substation Design ( Qatar) - LinkedIn ‏قطر",
+      "company": "LinkedIn ‏قطر",
+      "location": "Qatar",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedIn ‏قطر",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Multiple Design & Engg Positions Electrical GIS Substation Design ( Qatar) &nbsp;&nbsp; LinkedIn ‏قطر",
+      "description": "Multiple Design & Engg Positions Electrical GIS Substation Design ( Qatar) &nbsp;&nbsp; LinkedIn ‏قطر",
+      "tailored_bullets": [
+        "Direct experience aligned with Multiple Design & Engg Positions Electrical GIS Substation Design ( Qatar) - Lin.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn ‏قطر,\n\nI am writing to express my strong interest in the Multiple Design & Engg Positions Electrical GIS Substation Design ( Qatar) - LinkedIn ‏قطر position in Qatar. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxONDg5emp4QUpaTTJjeEhBdUhteFZjaWN3UGJqbmhodVdVLVRZRnJwY0VxTWsxRUFXUzZhZnFSZ2MzMlF5ekhoU2hOZzRUUGg2VHlMakk0QVI5OG9UVW1SSUdoWXgzejhtQkNkdFNsWHlCUEJIYm1MMlJZdHBING53WXFScVZwUzYwRl9hckduMmZMY2x0TzJuMXU0MEprYUZMVnFsVHRuOWZURzlWTXNmUzhnQ1JQanZ4bmZXOHQ2UmlndWtyY1ZMWUE3aHFvckp4MFZkREV2cHVFS0E3NkV5N1F1cDEwbHI0SFVSU0pnTjNoeFdYcUFqTm5GNEFXZ2NjX2lBRlVHQmJuWGN0bzA0anZibVFMWlFOcUtaeE1kbXhaODhIR05PWmpjUGR4OVUxUUxoMlRaUlFSQ01EWmRNV3h4RG40Q0VLWDhBbldiRUM?oc=5",
+      "published_at": "2026-11-13T10:52:18Z"
+    },
+    {
+      "id": "live_9ffc670b2c",
+      "title": "First choice electrical plumbing contracting Llc UAE DUBAI Baliapal, Odisha, India - LinkedIn India",
+      "company": "LinkedIn India",
+      "location": "UAE",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedIn India",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "First choice electrical plumbing contracting Llc UAE DUBAI Baliapal, Odisha, India &nbsp;&nbsp; LinkedIn India",
+      "description": "First choice electrical plumbing contracting Llc UAE DUBAI Baliapal, Odisha, India &nbsp;&nbsp; LinkedIn India",
+      "tailored_bullets": [
+        "Direct experience aligned with First choice electrical plumbing contracting Llc UAE DUBAI Baliapal, Odisha, Ind.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn India,\n\nI am writing to express my strong interest in the First choice electrical plumbing contracting Llc UAE DUBAI Baliapal, Odisha, India - LinkedIn India position in UAE. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQaXJuTmxNYVZEXzBUOGhyalNzenlyYnNqb3EzRGZhdTUtWVR1REsxcVlDbDJEc194dzlpTFpiOUFJTXJvV3hKTV9EYXdJMmRfZzYzWDFyYm9yeUdSVnJzU1ZmbVZJM1BPaTBGZVpZWS1JLXQtWXJiZkdha3J1S2lzdUFGTnhlUWdjUkZaMmdNY1EzeHRNR3BmS1ZNN3FLMG5tS2Y2NndLRnBmYTNFV1JMR19NZHl6SjJOMmc?oc=5",
+      "published_at": "2026-11-12T14:06:31Z"
+    },
+    {
+      "id": "live_17f16db576",
+      "title": "Electrical Estimation Engineer - Oil & Gas/EPC Projects - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Middle East / GCC",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 80,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling Rig"
+      ],
+      "summary": "Electrical Estimation Engineer - Oil & Gas/EPC Projects &nbsp;&nbsp; Naukrigulf",
+      "description": "Electrical Estimation Engineer - Oil & Gas/EPC Projects &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Estimation Engineer - Oil & Gas/EPC Projects - Naukrigulf.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Electrical Estimation Engineer - Oil & Gas/EPC Projects - Naukrigulf position in Middle East / GCC. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNRWQtNnVQWmQ0RWx0cEtXYmVPWEw1YzA3c0hDb1lPLVZyeW9HMGRkcldXUWRjVkpCQlV2Ny1LRWRPTUpSSEgwOFdfRDd6V1Yyb0NsYVdlUWRPNVlmUEM3azhnMFRBdDJGWTBCX1hYVlJvUDB0SE14R2JlU25pUThTNmFnVTFSajEwcVRFcWdOc0h3Z1gzdmNhRGszU3J1S1phRFJXYy1WWlpUaDhwOXo4dF8yUjE1YjMyczc5RHNxckdfTXNla3ZVbDN0ZzVBSFVOczFrZXZVVUlBRzE1NXlKaWNiVQ?oc=5",
+      "published_at": "2026-11-11T12:51:12Z"
+    },
+    {
+      "id": "live_2e6ae4de8b",
+      "title": "WE ARE HIRING – SENIOR PROJECT ELECTRICAL ENGINEER CCME – Contrive Construction Maintenance Electromechanical LLC 📍 Abu Dhabi, UAE Requirements: TAQA approval i",
+      "company": "LinkedIn",
+      "location": "UAE",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedInPost",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "WE ARE HIRING – SENIOR PROJECT ELECTRICAL ENGINEER CCME – Contrive Construction Maintenance Electromechanical LLC 📍 Abu Dhabi, UAE Requirements: TAQA approval is mandatory. More than 5 years of relevant UAE experience. Experience &nbsp;&nbsp; LinkedIn",
+      "description": "WE ARE HIRING – SENIOR PROJECT ELECTRICAL ENGINEER CCME – Contrive Construction Maintenance Electromechanical LLC 📍 Abu Dhabi, UAE Requirements: TAQA approval is mandatory. More than 5 years of relevant UAE experience. Experience &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with WE ARE HIRING – SENIOR PROJECT ELECTRICAL ENGINEER CCME – Contrive Construction .",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the WE ARE HIRING – SENIOR PROJECT ELECTRICAL ENGINEER CCME – Contrive Construction Maintenance Electromechanical LLC 📍 Abu Dhabi, UAE Requirements: TAQA approval is mandatory. More than 5 years of relevant UAE experience. Experience - LinkedIn position in UAE. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNYXJRaVlRNE1IOGxSY2ZCb3JQY1BCWV9TSlhsU3VRM3dHaEk5Ym5keGhQeEUyN2lUVlNsemdDb0djQml6VTRPdVY3Ukt2blFZU0lQVVhwOVVtWlF0TExUd0pxRTd3UG9VLVVTTHZIQmxQVFhfMjZJc2JReEhtQi1UWGtzS2ZrNDdiWE5BdGo2NWtDMXp1OTByc1pJY2g4TWVJa0JXTVNaWnFZOHdyNk1TOE5TUEV4dEM5X2psQg?oc=5",
+      "published_at": "2026-11-08T08:00:00Z"
+    },
+    {
+      "id": "live_a4b0bb4f3e",
+      "title": "Project Manager for the Electrical and Automation Team - Doha, Qatar - LinkedIn ‏قطر",
+      "company": "LinkedIn ‏قطر",
+      "location": "Qatar",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedIn ‏قطر",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Project Manager for the Electrical and Automation Team - Doha, Qatar &nbsp;&nbsp; LinkedIn ‏قطر",
+      "description": "Project Manager for the Electrical and Automation Team - Doha, Qatar &nbsp;&nbsp; LinkedIn ‏قطر",
+      "tailored_bullets": [
+        "Direct experience aligned with Project Manager for the Electrical and Automation Team - Doha, Qatar - LinkedIn .",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn ‏قطر,\n\nI am writing to express my strong interest in the Project Manager for the Electrical and Automation Team - Doha, Qatar - LinkedIn ‏قطر position in Qatar. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPcTllQzM3ZHpRcmswX0UzaUNPMF9YdjNicVM1VUcwRTYyWDFtcElzTEpOUHVNU2Q4TlUzSVlKd0FFNGwwWVAzOVRyUll4cDQyajlGMWduUjQ4c3BMekxOSlNnOVNTaTE3anh2U3QxS3F5ZGctTmJ2eDZXRUllZXhMaEZUd3ZSaERodENxUlp1b3BKZWJxSS1VZFpJYlBXMGQwOEtfYW9TQmxCdTNsRjNXeVJONE5wam55VG82Y3F3?oc=5",
+      "published_at": "2026-11-08T01:16:50Z"
+    },
+    {
+      "id": "live_74659ea3fb",
+      "title": "Associate Electrical Engineer at AESG — Dubai, Dubai, United Arab Emirates | LinkedIn Jobs - LinkedIn",
+      "company": "LinkedIn",
+      "location": "UAE",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedIn",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Associate Electrical Engineer at AESG — Dubai, Dubai, United Arab Emirates | LinkedIn Jobs &nbsp;&nbsp; LinkedIn",
+      "description": "Associate Electrical Engineer at AESG — Dubai, Dubai, United Arab Emirates | LinkedIn Jobs &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with Associate Electrical Engineer at AESG — Dubai, Dubai, United Arab Emirates | Lin.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the Associate Electrical Engineer at AESG — Dubai, Dubai, United Arab Emirates | LinkedIn Jobs - LinkedIn position in UAE. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNUDFhdDFVa19QS2VQb1hXOWYxcVJ4WjU2ZHJUR3VIV3FWNXltTkhMYmd2cW00ZUNNQVJubDUzZWR4cC15WUV6UmJBQlFOTnRPek5TeDRZNkZGbDVOWnZhelloQ1VIdmtsVndOczVYY01XWlRPOU1NWFVDN0NoNTMzM2tPOXNMenkxZGlJ?oc=5",
+      "published_at": "2026-11-07T02:17:03Z"
+    },
+    {
+      "id": "live_2d620f560e",
+      "title": "Project Manager E&I- Oil&Gas/Onshore/Offshore/Brownfield - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Middle East / GCC",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 73,
+      "salary_range": "Competitive",
+      "tags": [
+        "PLC/E&I",
+        "Drilling Rig"
+      ],
+      "summary": "Project Manager E&I- Oil&Gas/Onshore/Offshore/Brownfield &nbsp;&nbsp; Naukrigulf",
+      "description": "Project Manager E&I- Oil&Gas/Onshore/Offshore/Brownfield &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Project Manager E&I- Oil&Gas/Onshore/Offshore/Brownfield - Naukrigulf.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Project Manager E&I- Oil&Gas/Onshore/Offshore/Brownfield - Naukrigulf position in Middle East / GCC. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxONlNuclBQQ2dmR2RacHVpM2w2ckhJZS1yMEhoVGNEOFBlNGFlTnlnazNYRGMtdXd0SXhXUGxGbnlnQXRCdHdUSkJXSUNNZnJiWEttOU5vNnJHSkJUdVdNQ1VOREd5NHIzQ0hYMEh0VVV4b3NRdE9ZQXFyN1VNaEpKblRxM1RCVHY2cDl1YWR1NDEyamJYQ2ZjcDVOMzNtMU5GY2Y2bjVEODZ0M0tqSUNOZTJPVmlUODRiUF81UGxXbmljSVdDRnVNcEstWEFVdXhtSFhDVFpOTUhrUXRoaUYxcnd0RVdiVGVQSkE?oc=5",
+      "published_at": "2026-11-04T13:41:26Z"
+    },
+    {
+      "id": "live_fd557c506d",
+      "title": "Electrical Protection Engineer/Tamayuz Program – Jeddah, Saudi Arabia‏ في ‏Siemens‏ — ‏مكة مكة السعودية - LinkedIn",
+      "company": "LinkedIn",
+      "location": "Saudi Arabia",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedIn",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Electrical Protection Engineer/Tamayuz Program – Jeddah, Saudi Arabia‏ في ‏Siemens‏ — ‏مكة مكة السعودية &nbsp;&nbsp; LinkedIn",
+      "description": "Electrical Protection Engineer/Tamayuz Program – Jeddah, Saudi Arabia‏ في ‏Siemens‏ — ‏مكة مكة السعودية &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Protection Engineer/Tamayuz Program – Jeddah, Saudi Arabia‏ في ‏Sieme.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the Electrical Protection Engineer/Tamayuz Program – Jeddah, Saudi Arabia‏ في ‏Siemens‏ — ‏مكة مكة السعودية - LinkedIn position in Saudi Arabia. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOUDdEOTV5ZmQxc1NfTmlGRkwxOUt5NkpNWU9lemtnRnlpQ19Zbm1lWTZwa3B4LW9iblZIaHJTd1B1QWx1RHhzRGJFT0VTVFM4UFhSaHdoS3lnc29WVlN1OE1vSjlJUEFXaHdUeG5BMWFmM3Q3VG1kY3dCckgzdFNveVlsWlJHcDd5NFRXdmVKZGQzWU5Sa3V2TDRpOWZOdUJNWlo5UVlEcktacmx0ZDR3U2pVT1JST1FKQTY1ZF9fU0hMRC05QTVZTzczeEs?oc=5",
+      "published_at": "2026-11-03T17:36:40Z"
+    },
+    {
+      "id": "live_0691f5d02e",
+      "title": "Senior Electrical Engineer - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Middle East / GCC",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling Rig"
+      ],
+      "summary": "Senior Electrical Engineer &nbsp;&nbsp; Naukrigulf",
+      "description": "Senior Electrical Engineer &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Senior Electrical Engineer - Naukrigulf.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Senior Electrical Engineer - Naukrigulf position in Middle East / GCC. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPZWlPdHhkWW5XTUZZOURGSzlYWXdaZDBJSmhhemVTWmJXWmxCVV8yLXFyQ19iWHdxNEwtX0hZVXlyWjRSUXRrZU1pa3ozOXFwbHp5NnRBTFpZVE9pejZEQi0zczFzbXhLalF5REdFUkI3dmRITG5JNkMtcUlxYUdrVEhKSHV1RXNSaUtPQ0N3a2poNzRnTGwxc3lGLWVzMjcwRjhxRS1JbDRSZ0FBTjFSbUVtM05xcDg1Ri1RUXN6Nnp2UHdXRjFlWHZJbFBJeldMRmcwZFF1YTJuT0lab29EaWVSTWNULWhFZFlES24yTTRkbDNkQ2Jv?oc=5",
+      "published_at": "2026-11-02T06:36:36Z"
+    },
+    {
+      "id": "live_d9b0b72db5",
+      "title": "Full-time On-site Compex certified electrical inspector jobs in TQ CERT SERVICES PRIVATE LIMITED in Sohar - Oman - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Oman",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling Rig"
+      ],
+      "summary": "Full-time On-site Compex certified electrical inspector jobs in TQ CERT SERVICES PRIVATE LIMITED in Sohar - Oman &nbsp;&nbsp; Naukrigulf",
+      "description": "Full-time On-site Compex certified electrical inspector jobs in TQ CERT SERVICES PRIVATE LIMITED in Sohar - Oman &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Full-time On-site Compex certified electrical inspector jobs in TQ CERT SERVICES.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Full-time On-site Compex certified electrical inspector jobs in TQ CERT SERVICES PRIVATE LIMITED in Sohar - Oman - Naukrigulf position in Oman. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxObllkMGktd1Q1NFl3RlJIMW85M0ZUTTRzZHRETXhGVzU4UFFCR1Y4ZElZMlpKUVJHLVl4N3gyS3hsTUVYNllWeGp1enkxcVJlSWhLY2FoMDFOMVZRSldNU1k5VDhVakJPb3gwdXQzNFJCXzBYNy0tZmdtdlhfMXhCeGdkdDVZdzFZZXVSWDRIZ0djRUFab3dvLTloZkRPQ2hfUXI3THM4bWo1LV9JaENOWE1WcXJiZzJmM2JFVVFVeGZVeWVnVWpWNW1TSzBERFRabnFFUFBRZGFOZTQzQUwxZFB6d0E1RGhjWVR5ODk2aFliUlhK?oc=5",
+      "published_at": "2026-11-01T09:57:29Z"
+    },
+    {
+      "id": "live_82529e5e93",
+      "title": "fire alarm & electrical Technician‏ في ‏NASCO (Dammam) Saudi Arabia‏ — ‏الشرقية الخبر السعودية - LinkedIn",
+      "company": "LinkedIn",
+      "location": "Saudi Arabia",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedIn",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "fire alarm & electrical Technician‏ في ‏NASCO (Dammam) Saudi Arabia‏ — ‏الشرقية الخبر السعودية &nbsp;&nbsp; LinkedIn",
+      "description": "fire alarm & electrical Technician‏ في ‏NASCO (Dammam) Saudi Arabia‏ — ‏الشرقية الخبر السعودية &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with fire alarm & electrical Technician‏ في ‏NASCO (Dammam) Saudi Arabia‏ — ‏الشرقية .",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the fire alarm & electrical Technician‏ في ‏NASCO (Dammam) Saudi Arabia‏ — ‏الشرقية الخبر السعودية - LinkedIn position in Saudi Arabia. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQcU96VDZNQW5kNi14R0M3cFVNUVoxWkRqOHFsdlpKSS13RVFvVGxVZTB3enNwbTdVMGxod1hQYXQzc3lJLUxKbVRERWtnWWJ4REEyejNOM0FzNm5vTzB3Z0dmX1RFNGxwSFZ0ajliTUJRUHF5Y0owSTg2b19HUENaQ3BDOWY4bmhVaTdCa1NQMHc2UTlha0tuUUNSUmxzMS1uRlBPc0NoU1V3dw?oc=5",
+      "published_at": "2026-10-30T06:11:53Z"
+    },
+    {
+      "id": "live_6168c4936b",
+      "title": "Outside Sales Representative - Electrical Supply Products in Dubai‏ في ‏Solaria - LinkedIn",
+      "company": "LinkedIn",
+      "location": "UAE",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedIn",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Outside Sales Representative - Electrical Supply Products in Dubai‏ في ‏Solaria &nbsp;&nbsp; LinkedIn",
+      "description": "Outside Sales Representative - Electrical Supply Products in Dubai‏ في ‏Solaria &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with Outside Sales Representative - Electrical Supply Products in Dubai‏ في ‏Solaria .",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the Outside Sales Representative - Electrical Supply Products in Dubai‏ في ‏Solaria - LinkedIn position in UAE. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMzJDb1Ntd0dGby1ua01aRS1UdTU5WU9MQUQ0N1NsQ0liNjU4TEwyQ2pxMDRkU0pKcFgxY3dMUXJZWjUxdXZ2RFB4bHFwSUU0Rkd5TzJpa1E0YkVLZkg4eDZ3d0UxN1VXdTE5ZmgyQU5xZ0IwMGhFejk5OUtzZkF2NTZCcHNqQW5DRG54cXV4MjZKRW5PaUtJU0FEU21lY3FrVWg2LUlnLVNOVk5JTHdXcmR3TVVqSUpzVDVaeQ?oc=5",
+      "published_at": "2026-10-26T18:42:34Z"
+    },
+    {
+      "id": "live_494fec70f1",
+      "title": "🚨 URGENT HIRING | ELECTRICAL ENGINEER & ELECTRICAL SUPERVISOR 🇸🇦 🏢 Company: Al Quresh Company 📍 Project Location: Turaif, Saudi Arabia ⚡ Open Positions 💕 Electr",
+      "company": "LinkedIn",
+      "location": "Saudi Arabia",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "LinkedInPost",
+      "match_score": 80,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "🚨 URGENT HIRING | ELECTRICAL ENGINEER & ELECTRICAL SUPERVISOR 🇸🇦 🏢 Company: Al Quresh Company 📍 Project Location: Turaif, Saudi Arabia ⚡ Open Positions 💕 Electrical Engineer 💕 Electrical Supervisor 🛠️ Scope of Work - Electrical substat &nbsp;&nbsp; LinkedIn",
+      "description": "🚨 URGENT HIRING | ELECTRICAL ENGINEER & ELECTRICAL SUPERVISOR 🇸🇦 🏢 Company: Al Quresh Company 📍 Project Location: Turaif, Saudi Arabia ⚡ Open Positions 💕 Electrical Engineer 💕 Electrical Supervisor 🛠️ Scope of Work - Electrical substat &nbsp;&nbsp; LinkedIn",
+      "tailored_bullets": [
+        "Direct experience aligned with 🚨 URGENT HIRING | ELECTRICAL ENGINEER & ELECTRICAL SUPERVISOR 🇸🇦 🏢 Company: Al Q.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am writing to express my strong interest in the 🚨 URGENT HIRING | ELECTRICAL ENGINEER & ELECTRICAL SUPERVISOR 🇸🇦 🏢 Company: Al Quresh Company 📍 Project Location: Turaif, Saudi Arabia ⚡ Open Positions 💕 Electrical Engineer 💕 Electrical Supervisor 🛠️ Scope of Work - Electrical substat - LinkedIn position in Saudi Arabia. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZVhXQ2E1WFZ4T09xX0dodlFSRFpoOHZweHlSUG9oN0Zwc1F2WUVPWEZBTUhzdWpZUjlhNjZMWUt5VGlNYzhIcnJXWGdTT2d2UFNERFlycFNpWGNNd2NiUXIzUjdsVF9fTmlHWU9UemRQYnJNbjFIU3djSG1UNFAtZGxOTGxpdVU1dGN4WXQ4VVAxM0NEb2kyaW1yRU9QVEh0SENFSA?oc=5",
+      "published_at": "2026-10-23T07:00:00Z"
+    },
+    {
+      "id": "live_321fc22ee7",
+      "title": "Full-time On-site Electrical Superintendent jobs in Confidential Company in Abu Dhabi - United Arab Emirates (UAE) - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "UAE",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling Rig"
+      ],
+      "summary": "Full-time On-site Electrical Superintendent jobs in Confidential Company in Abu Dhabi - United Arab Emirates (UAE) &nbsp;&nbsp; Naukrigulf",
+      "description": "Full-time On-site Electrical Superintendent jobs in Confidential Company in Abu Dhabi - United Arab Emirates (UAE) &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Full-time On-site Electrical Superintendent jobs in Confidential Company in Abu .",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Full-time On-site Electrical Superintendent jobs in Confidential Company in Abu Dhabi - United Arab Emirates (UAE) - Naukrigulf position in UAE. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQbnNlTkM1ZzJwa1Awdk1VLTBxTXllREcxOHZlX1ZMWWpRc2FvYlhWSjRjVGhzUzBTVGdMSG9rTHFOTHdUNVdyXy1JWjZZQzhIYmhhWVA0S0NPcExMbTFrZy11REtadXQzem80eFp0dUZaS0txdGVjTFZUY3F0M3BXTHh5RHFzeWZObWlZS2dCdi0yYjVFNFdUU1daOHhBX2F0cldTczAzaFJ1TkIxODdqbHc4MUpObU12SlpTaVZWRUt2dw?oc=5",
+      "published_at": "2026-10-19T13:39:19Z"
+    },
+    {
+      "id": "live_c5bc24daf4",
+      "title": "Project Engineer – E&I (Oil & Gas, Industrial Services,& EPC), - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Middle East / GCC",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "PLC/E&I",
+        "Drilling Rig"
+      ],
+      "summary": "Project Engineer – E&I (Oil & Gas, Industrial Services,& EPC), &nbsp;&nbsp; Naukrigulf",
+      "description": "Project Engineer – E&I (Oil & Gas, Industrial Services,& EPC), &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Project Engineer – E&I (Oil & Gas, Industrial Services,& EPC), - Naukrigulf.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Project Engineer – E&I (Oil & Gas, Industrial Services,& EPC), - Naukrigulf position in Middle East / GCC. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQelhlOHZjQ2F5M0NZc055d3dpSERFcVo0bWdRd2NWd0lQYXUyN3ktSU9kSjJES2ZTRzFxMUR5QzR0YTlVVW5KQ0pycU5DZndsN0VHZDhETllyV3g4SE1IWDBtT0ZYeXhTcnROa0NLbTQzLUdMMlByTm9TNnRTVGZGZm55bW8tclRKa0RKc0RZRkw3ZDRHVXREdi1ZX0ppUEp3OS1JQ3BqMDdzWHRhMUg2R0VScTJXeEp5dGc?oc=5",
+      "published_at": "2026-10-17T20:37:57Z"
+    },
+    {
+      "id": "live_40ba996280",
+      "title": "Project Manager - Electrical - Naukrigulf",
+      "company": "Naukrigulf",
+      "location": "Middle East / GCC",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Naukrigulf",
+      "match_score": 70,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling Rig"
+      ],
+      "summary": "Project Manager - Electrical &nbsp;&nbsp; Naukrigulf",
+      "description": "Project Manager - Electrical &nbsp;&nbsp; Naukrigulf",
+      "tailored_bullets": [
+        "Direct experience aligned with Project Manager - Electrical - Naukrigulf.",
+        "19+ years of onshore drilling rig electrical maintenance (ENAFOR, 1500HP/2000HP SCR/VFD).",
+        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Habilitation, and strong PLC/E&I troubleshooting.",
+        "Proven rotational shift execution (28x28) and leadership as Electrical Supervisor."
+      ],
+      "cover_letter": "Dear Hiring Team at Naukrigulf,\n\nI am writing to express my strong interest in the Project Manager - Electrical - Naukrigulf position in Middle East / GCC. With nearly 20 years of continuous onshore drilling rig experience at ENAFOR (up to Electrical Supervisor on 1500HP/2000HP SCR/VFD rigs) and Ism-ATEX Level 2 certification, I am confident I can add immediate value to your operations.\n\nBest regards,\nBachir Limane",
+      "apply_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQZjdhSURnWUE4Sm5fOU9DSEw5WFdpZWxuVW9TdFRFX2stMExnei1WS3F3dmxzSFBRWGNLaVBYNHRCSDJaQkgzbmthTjRIUC1aaHk3Yml3VjZxdDdUeEZ0SHJWX21pdVFuMS1zaERPcl8wbk5NUzJneHo0eHZKTXRZQlNvV05oV3NmY05ORlBLdmNrLUtlS1FSQ1Y1UTFSamxSWl9WZ2xUMjdpeFBMY3ZROXJGTEstVk53NVJOLXVpQjd1UG5GYnB0VzlOVnFsX1ItSFN4RXRWVnZuTUtXQ2FpdkcyYlFESUJKRG95SzQ5ZG9fZE0?oc=5",
+      "published_at": "2026-10-14T06:04:01Z"
     }
   ]
 }
