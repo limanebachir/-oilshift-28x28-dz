@@ -3,8 +3,8 @@
 Fetches genuine Oil & Gas, Drilling, Offshore, Onshore, and Rig Electrical
 & Maintenance jobs from Jooble API, optional Adzuna API, and public RSS feeds.
 
-Filters out jobs older than 7 days and generic listing pages, while prioritizing
-Electrical, E&I, Instrumentation, SCR/VFD, and PLC/SCADA roles at the top.
+Filters out jobs older than 7 days and generic listing pages, keeps roles
+with match_score >= 90, and sorts newest jobs first.
 """
 
 from __future__ import annotations
@@ -31,6 +31,7 @@ RSS_TIMEOUT = (5, 8)
 API_TIMEOUT = (5, 12)
 MAX_JOBS = 60
 MAX_JOB_AGE_DAYS = 7
+MIN_MATCH_SCORE = 90
 CANDIDATE_NAME = "Limane Bachir"
 
 HEADERS = {
@@ -83,7 +84,7 @@ def parse_job_datetime(raw: str | None) -> datetime | None:
 def is_within_max_age(published_at: str | None, max_days: int = MAX_JOB_AGE_DAYS) -> bool:
     dt = parse_job_datetime(published_at)
     if dt is None:
-        return False  # استبعاد الوظائف بدون تاريخ واضح حتى لا تتسلل صفحات الأرشيف
+        return False
     cutoff = datetime.now(timezone.utc) - timedelta(days=max_days)
     return dt >= cutoff
 
@@ -147,7 +148,7 @@ def is_valid_job(title: str, url: str, published_at: str | None) -> bool:
     if any(p.search(t) for p in EXCLUDED_GENERIC_PATTERNS):
         return False
     if any(bad in tl for bad in EXCLUDED_TITLE_TERMS):
-        return False
+        return 10604983 
     if not any(req in tl for req in REQUIRED_TITLE_TERMS):
         return False
     host = (urlparse(url).netloc or "").lower()
@@ -419,6 +420,8 @@ def deduplicate_and_rank(jobs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     seen_ids: set[str] = set()
     unique: list[dict[str, Any]] = []
     for job in jobs:
+        if job.get("match_score", 0) < MIN_MATCH_SCORE:
+            continue
         key = job["title"].lower().strip() + "|" + job["company"].lower().strip()
         if job["id"] in seen_ids or key in seen_ids:
             continue
@@ -428,8 +431,8 @@ def deduplicate_and_rank(jobs: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
     unique.sort(
         key=lambda j: (
-            j.get("match_score", 0),
             (parse_job_datetime(j.get("published_at")) or datetime(2000, 1, 1, tzinfo=timezone.utc)).timestamp(),
+            j.get("match_score", 0),
         ),
         reverse=True,
     )
