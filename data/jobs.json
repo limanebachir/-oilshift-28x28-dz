@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-24T19:26:07Z",
+  "updated_at": "2026-12-24T23:42:27Z",
   "source": "github-actions",
-  "count": 55,
+  "count": 57,
   "jobs": [
     {
       "id": "live_4cf7cf8986",
@@ -164,6 +164,29 @@
       ]
     },
     {
+      "id": "live_4561e503da",
+      "title": "Qatar Energy / DOPET Offshore — E&I (Electrical) Supervisor Interview Q&A 1. What are the main responsibilities of an Electrical Supervisor offshore? To supervise electrical instal",
+      "company": "Google News RSS",
+      "location": "Qatar",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Google News RSS",
+      "match_score": 98,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "E&I"
+      ],
+      "summary": "Qatar Energy / DOPET Offshore — E&I (Electrical) Supervisor Interview Q&A 1. What are the main responsibilities of an Electrical Supervisor offshore? To supervise electrical installation, testing, and commissioning activities ensuring compl",
+      "description": "Qatar Energy / DOPET Offshore — E&I (Electrical) Supervisor Interview Q&A 1. What are the main responsibilities of an Electrical Supervisor offshore? To supervise electrical installation, testing, and commissioning activities ensuring compliance with Qatar En    LinkedIn",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPenZCRU5UMGloejFVRUp3RHJxS01ycnE3NnNWQzB1LWEzc3hrMmtQYlRWVmdQMlpVajlOQzNMWnc5VXFhWjRPazVHd2lkVVNJX0Vvam5oMWp0aFpWVUFnalNIdE5TblZUX0FvQlFlSldCNzZpeC1aSFhUZDI3Nk1ZbkFtcjMwQlBtV2tXY0x6anB1bUJVR0ZWb3o3T0FDblUxVTZCZU1rRzNmOWlJdzhjZTF0NzJnaXNOX0ZUSzVIdlJWcDROVFlF?oc=5",
+      "tailored_bullets": [
+        "Direct experience aligned with Qatar Energy / DOPET Offshore — E&I (Electrical) Supervisor Interview Q&A 1. What are the main responsibilities of an Electrical Supervisor offshore? To supervise electrical instal",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ]
+    },
+    {
       "id": "live_cbc4296815",
       "title": "Now Hiring (Saudi Aramco Approved Candidates Only): PETROJET – KSA Branch Open Positions in Quality Control & Inspection: • QC Civil Supervisor • QC E&I Supervisor • QC Piping Supe",
       "company": "Google News RSS",
@@ -257,8 +280,8 @@
       ]
     },
     {
-      "id": "live_721d36c643",
-      "title": "E&I Supervisor Jobs - Rigzone",
+      "id": "live_e4145bac14",
+      "title": "E&I SUPERVISOR Jobs - Rigzone",
       "company": "Google News RSS",
       "location": "Middle East / GCC",
       "region": "Gulf",
@@ -270,11 +293,11 @@
         "Drilling",
         "E&I"
       ],
-      "summary": "E&I Supervisor Jobs    Rigzone",
-      "description": "E&I Supervisor Jobs    Rigzone",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zM2w4NTlDcS1Ya1g2bW5IX0RrU0dEbE1Bel9jbGRhNzNBZkpiZXJ4MFJERHg1V0lucFd4b2YwdU56b2NPM0x1aER5ekphb1Q3QndXSWxqWjRGZw?oc=5",
+      "summary": "E&I SUPERVISOR Jobs    Rigzone",
+      "description": "E&I SUPERVISOR Jobs    Rigzone",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1CY0o4cTFYMV9adERJQWt3bnN3bWdfRmY1NHM0WXgxMGV2WWpWdUc4dExjMlJoMFRXdm1nYXZQeEhSb0U1MjRnaVRjcC14Y2lsQzR5M1V4d1ZPa3o1WmFtcGZWQzN5ei1PODNJ?oc=5",
       "tailored_bullets": [
-        "Direct experience aligned with E&I Supervisor Jobs - Rigzone",
+        "Direct experience aligned with E&I SUPERVISOR Jobs - Rigzone",
         "19+ years of onshore drilling rig electrical maintenance & supervision",
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ]
@@ -533,28 +556,6 @@
       ]
     },
     {
-      "id": "live_7c58783fff",
-      "title": "Electrical Supervisor / HVAC Supervisor‏ في ‏STEP Bermuda‏ — ‏أبو ظبي, الإمارات العربية المتحدة - LinkedIn",
-      "company": "Google News RSS",
-      "location": "UAE",
-      "region": "Gulf",
-      "rotation": "Full-Time",
-      "source": "Google News RSS",
-      "match_score": 96,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical"
-      ],
-      "summary": "Electrical Supervisor / HVAC Supervisor‏ في ‏STEP Bermuda‏ — ‏أبو ظبي, الإمارات العربية المتحدة    LinkedIn",
-      "description": "Electrical Supervisor / HVAC Supervisor‏ في ‏STEP Bermuda‏ — ‏أبو ظبي, الإمارات العربية المتحدة    LinkedIn",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQUR5NWlTNGw4WGVTODhVWFZBRWY0cWNUNGY0bkZRUEtPdHVxLTVPY0hhWDJXRWNaUTJDUVgyQlBSUl9NVkFibFJ4TUFROG9nbE1yQzZLLW0tOEVabVNyYUI0MUdlT3NSVHplenJxODRRaGhONFR5aTFXc2tvMi03czZTbWRLeExhM09yZ1BvZUtuNUZvNDY5Z3JTMFQtZHc?oc=5",
-      "tailored_bullets": [
-        "Direct experience aligned with Electrical Supervisor / HVAC Supervisor‏ في ‏STEP Bermuda‏ — ‏أبو ظبي, الإمارات العربية المتحدة - LinkedIn",
-        "19+ years of onshore drilling rig electrical maintenance & supervision",
-        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
-      ]
-    },
-    {
       "id": "live_907a47d394",
       "title": "SANAD would like to announce a new vacant position for (Rig Electrician). The candidate must have a minimum of 5+ years’ experience on same position (Land Rig experience only) with",
       "company": "Google News RSS",
@@ -713,29 +714,6 @@
       ]
     },
     {
-      "id": "live_040c4de7d5",
-      "title": "Rig Electrician Jobs in Kuwait - Rigzone",
-      "company": "Google News RSS",
-      "location": "Kuwait",
-      "region": "Gulf",
-      "rotation": "Full-Time",
-      "source": "Google News RSS",
-      "match_score": 96,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical",
-        "Drilling"
-      ],
-      "summary": "Rig Electrician Jobs in Kuwait    Rigzone",
-      "description": "Rig Electrician Jobs in Kuwait    Rigzone",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1DUFhKcmFLOGFWRERHaTlWSTIzeGV1cGVWUEFLY2RXS3dId3prZnljblZ2aVo0ZUlMT3JGanJwcWNBSFk0ZU5QMkRzZkk3VnZBOElYU2JkdVJ6MUFrd0VRM3R0dzJVMC1P?oc=5",
-      "tailored_bullets": [
-        "Direct experience aligned with Rig Electrician Jobs in Kuwait - Rigzone",
-        "19+ years of onshore drilling rig electrical maintenance & supervision",
-        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
-      ]
-    },
-    {
       "id": "live_f43ecadb21",
       "title": "Rig Electrician Jobs in Muscat - Rigzone",
       "company": "Google News RSS",
@@ -759,6 +737,29 @@
       ]
     },
     {
+      "id": "live_e5ccafbd6f",
+      "title": "Chief Electrician Jobs - Rigzone",
+      "company": "Google News RSS",
+      "location": "Middle East / GCC",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Google News RSS",
+      "match_score": 96,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling"
+      ],
+      "summary": "Chief Electrician Jobs    Rigzone",
+      "description": "Chief Electrician Jobs    Rigzone",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFAwSUtEdHZwd2dyVVFvSWFETjhtZTI2YlFxaERVbTBYZnZiaUVDLVRKSXFEWVRxUFpIMjNBSk1rblRmdGxlaGhCOW1jVHUydWh3d25yMWFBVV8xZ3dRdVE?oc=5",
+      "tailored_bullets": [
+        "Direct experience aligned with Chief Electrician Jobs - Rigzone",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ]
+    },
+    {
       "id": "live_1f46e1bf4c",
       "title": "Electrical Supervisor Jobs - Rigzone",
       "company": "Google News RSS",
@@ -777,6 +778,29 @@
       "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBfM2Z4NUxhM2dYMmJMYVBsb0p3Tms5Zk5SWFlVd1FfQXdJdWxRMnQzNzhRWm9JREdGTkpUMkQ5MmNZamdHZ2lmUVVVWnVmTFNRelI2ekhYUXE5TDdydkpZa2QwQQ?oc=5",
       "tailored_bullets": [
         "Direct experience aligned with Electrical Supervisor Jobs - Rigzone",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ]
+    },
+    {
+      "id": "live_040c4de7d5",
+      "title": "Rig Electrician Jobs in Kuwait - Rigzone",
+      "company": "Google News RSS",
+      "location": "Kuwait",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Google News RSS",
+      "match_score": 96,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling"
+      ],
+      "summary": "Rig Electrician Jobs in Kuwait    Rigzone",
+      "description": "Rig Electrician Jobs in Kuwait    Rigzone",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1DUFhKcmFLOGFWRERHaTlWSTIzeGV1cGVWUEFLY2RXS3dId3prZnljblZ2aVo0ZUlMT3JGanJwcWNBSFk0ZU5QMkRzZkk3VnZBOElYU2JkdVJ6MUFrd0VRM3R0dzJVMC1P?oc=5",
+      "tailored_bullets": [
+        "Direct experience aligned with Rig Electrician Jobs in Kuwait - Rigzone",
         "19+ years of onshore drilling rig electrical maintenance & supervision",
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ]
@@ -1253,6 +1277,29 @@
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4zRUw4RmZQWGRVOHJEamdDc0hJOXBMRGNpSFlHSmplTjk5Z1NGTHNZeE9Nd2lPcGo0bmVrT2tkSmNxZjIyTkxzZ3AwSU5oZUpjMmU1QkRyZEtONEVaYWJYVjF5WE1IMk1z?oc=5",
       "tailored_bullets": [
         "Direct experience aligned with RIG Electrician Jobs in Kuwait - 19 Vacancies Dec 2026 - Naukrigulf",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ]
+    },
+    {
+      "id": "live_57e4a108b0",
+      "title": "RIG Electrician Jobs in Oman - 47 Vacancies Dec 2026 - Naukrigulf",
+      "company": "Google News RSS",
+      "location": "Oman",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Google News RSS",
+      "match_score": 96,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling"
+      ],
+      "summary": "RIG Electrician Jobs in Oman - 47 Vacancies Dec 2026    Naukrigulf",
+      "description": "RIG Electrician Jobs in Oman - 47 Vacancies Dec 2026    Naukrigulf",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE52a2w0ejN6VUxROWxpeUlacEZtTW92Q21ET2hWQ1RrUnBTLXRhOUZuOGZtTTZScTA4Vk1EMS11d3huX1lpdWNjUTVLTTIwaFhqVmJmQkhCMWlTN2hqb3dIWmNOeG1MUQ?oc=5",
+      "tailored_bullets": [
+        "Direct experience aligned with RIG Electrician Jobs in Oman - 47 Vacancies Dec 2026 - Naukrigulf",
         "19+ years of onshore drilling rig electrical maintenance & supervision",
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ]
