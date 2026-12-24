@@ -201,7 +201,8 @@ data class JobMatch(
     val summary: String,
     val tailoredBullets: List<String>,
     val coverLetter: String,
-    val applyUrl: String = ""
+    val applyUrl: String = "",
+    val publishedAt: String = ""
 )
 
 data class ApplicationRecord(
@@ -765,5 +766,67 @@ object CareerTextFormatter {
         val greeting = if (isJobBoardName(company)) "Dear Hiring Team," else "Dear Hiring Team at $company,"
         val target = if (isJobBoardName(company)) "your organization" else company.trim()
         return "$greeting\n\nI am writing to apply for the $roleTitle role ($location | $rotation). With $expYears+ years of Oil & Gas and industrial experience covering $skillsText, I would welcome the opportunity to contribute to $target.\n\nBest regards,\n$candidateName"
+    }
+}
+
+object LiveJobFeedProcessor {
+
+    const val MIN_LIVE_MATCH_SCORE = 90
+
+    private val ISO_OFFSET_COLON_REGEX = Regex("""([+-]\d{2}):(\d{2})$""")
+
+    /**
+     * Filters live feed jobs to match_score >= 90 (without title/experience/region exclusion)
+     * and sorts them by published_at descending (newest first), with matchScore descending as tie-breaker.
+     */
+    fun filterAndSortLiveJobs(jobs: List<JobMatch>): List<JobMatch> {
+        return jobs
+            .filter { it.matchScore >= MIN_LIVE_MATCH_SCORE }
+            .sortedWith(
+                compareByDescending<JobMatch> { parsePublishedAtEpochMillis(it.publishedAt) }
+                    .thenByDescending { it.matchScore }
+            )
+    }
+
+    /**
+     * Parses RFC 1123 RSS timestamps and ISO-8601 timestamps into epoch milliseconds
+     * using API-24-compatible SimpleDateFormat (no java.time dependency).
+     * Returns Long.MIN_VALUE for blank or unparseable values so they sort last.
+     */
+    fun parsePublishedAtEpochMillis(raw: String): Long {
+        val trimmed = raw.trim()
+        if (trimmed.isEmpty()) return Long.MIN_VALUE
+
+        val normalizedIso = when {
+            trimmed.endsWith("Z", ignoreCase = true) -> trimmed.dropLast(1) + "+0000"
+            ISO_OFFSET_COLON_REGEX.containsMatchIn(trimmed) ->
+                ISO_OFFSET_COLON_REGEX.replace(trimmed, "$1$2")
+            else -> trimmed
+        }
+
+        val patterns = listOf(
+            "EEE, dd MMM yyyy HH:mm:ss zzz" to trimmed,
+            "EEE, dd MMM yyyy HH:mm:ss Z" to trimmed,
+            "EEE, dd MMM yyyy HH:mm zzz" to trimmed,
+            "yyyy-MM-dd'T'HH:mm:ss.SSSZ" to normalizedIso,
+            "yyyy-MM-dd'T'HH:mm:ssZ" to normalizedIso,
+            "yyyy-MM-dd'T'HH:mm:ss" to normalizedIso,
+            "yyyy-MM-dd HH:mm:ss" to trimmed,
+            "yyyy-MM-dd" to trimmed
+        )
+
+        for ((pattern, candidate) in patterns) {
+            try {
+                val formatter = java.text.SimpleDateFormat(pattern, java.util.Locale.US).apply {
+                    isLenient = false
+                    timeZone = java.util.TimeZone.getTimeZone("UTC")
+                }
+                val parsed = formatter.parse(candidate)
+                if (parsed != null) return parsed.time
+            } catch (_: Exception) {
+                // Try next format
+            }
+        }
+        return Long.MIN_VALUE
     }
 }

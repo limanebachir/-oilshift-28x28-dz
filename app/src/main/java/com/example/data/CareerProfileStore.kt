@@ -5,7 +5,6 @@ import com.example.model.ApplicationRecord
 import com.example.model.ApplicationStatus
 import com.example.model.CareerProfile
 import com.example.model.JobMatch
-import com.example.model.ShiftDate
 import com.example.model.TargetRegion
 import org.json.JSONArray
 import org.json.JSONObject
@@ -15,15 +14,13 @@ data class SavedCareerProfile(
     val isCompleted: Boolean
 )
 
-data class CachedJobsFeed(
-    val jobs: List<JobMatch>,
-    val updatedAt: String
-)
-
+/**
+ * Durable local storage for the RigCareer AI profile so workers enter their details once.
+ * Uses SharedPreferences for instant synchronous hydration with zero Welcome-screen flicker.
+ */
 class CareerProfileStore(context: Context) {
 
-    val appContext: Context = context.applicationContext
-    private val prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    private val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     fun load(): SavedCareerProfile {
         val completed = prefs.getBoolean(KEY_COMPLETED, false)
@@ -37,7 +34,9 @@ class CareerProfileStore(context: Context) {
     }
 
     fun saveDraft(profile: CareerProfile) {
-        prefs.edit().putString(KEY_PROFILE, encodeProfileJson(profile)).apply()
+        prefs.edit()
+            .putString(KEY_PROFILE, encodeProfileJson(profile))
+            .apply()
     }
 
     fun markCompleted(profile: CareerProfile) {
@@ -47,40 +46,54 @@ class CareerProfileStore(context: Context) {
             .apply()
     }
 
-    fun loadApplications(): List<ApplicationRecord> {
-        val rawJson = prefs.getString(KEY_APPLICATIONS, null) ?: return emptyList()
-        return decodeApplicationsJson(rawJson)
+    fun loadAppliedJobIds(): Set<String> {
+        val raw = prefs.getString(KEY_APPLIED_JOB_IDS, null).orEmpty()
+        return decodeAppliedJobIdsJson(raw)
     }
 
-    fun saveApplications(applications: List<ApplicationRecord>) {
-        prefs.edit().putString(KEY_APPLICATIONS, encodeApplicationsJson(applications)).apply()
+    fun saveAppliedJobIds(ids: Set<String>) {
+        prefs.edit()
+            .putString(KEY_APPLIED_JOB_IDS, encodeAppliedJobIdsJson(ids))
+            .apply()
+    }
+
+    fun loadApplications(): List<ApplicationRecord> {
+        val raw = prefs.getString(KEY_APPLICATIONS, null).orEmpty()
+        return decodeApplicationsJson(raw)
+    }
+
+    fun saveApplications(records: List<ApplicationRecord>) {
+        prefs.edit()
+            .putString(KEY_APPLICATIONS, encodeApplicationsJson(records))
+            .apply()
     }
 
     fun saveCachedJobs(jobs: List<JobMatch>, updatedAt: String) {
         prefs.edit()
-            .putString(KEY_CACHED_JOBS, encodeJobsJson(jobs))
-            .putString(KEY_CACHED_JOBS_UPDATED_AT, updatedAt)
+            .putString(KEY_CACHED_JOBS_FEED, encodeLiveJobsFeedJson(jobs, updatedAt))
             .apply()
     }
 
-    fun loadCachedJobs(): CachedJobsFeed {
-        val rawJson = prefs.getString(KEY_CACHED_JOBS, null)
-        val updatedAt = prefs.getString(KEY_CACHED_JOBS_UPDATED_AT, "") ?: ""
-        val jobs = if (!rawJson.isNullOrBlank()) decodeJobsJson(rawJson) else emptyList()
-        return CachedJobsFeed(jobs = jobs, updatedAt = updatedAt)
+    fun loadCachedJobs(): LiveJobsFeed? {
+        val raw = prefs.getString(KEY_CACHED_JOBS_FEED, null).orEmpty()
+        if (raw.isBlank()) return null
+        return runCatching { CareerApiClient.parseLiveJobsFeedJson(raw) }.getOrNull()
     }
 
     fun clear() {
-        prefs.edit().remove(KEY_PROFILE).remove(KEY_COMPLETED).apply()
+        prefs.edit()
+            .remove(KEY_PROFILE)
+            .remove(KEY_COMPLETED)
+            .apply()
     }
 
     companion object {
         private const val PREFS_NAME = "oilshift_career_prefs"
         private const val KEY_PROFILE = "oilshift_ai_profile_v1"
         private const val KEY_COMPLETED = "oilshift_ai_profile_completed_v1"
+        private const val KEY_APPLIED_JOB_IDS = "oilshift_ai_applied_job_ids_v1"
         private const val KEY_APPLICATIONS = "oilshift_ai_applications_v1"
-        private const val KEY_CACHED_JOBS = "oilshift_ai_cached_jobs_v1"
-        private const val KEY_CACHED_JOBS_UPDATED_AT = "oilshift_ai_cached_jobs_updated_at_v1"
+        private const val KEY_CACHED_JOBS_FEED = "oilshift_ai_cached_jobs_feed_v1"
 
         internal fun encodeProfileJson(profile: CareerProfile): String {
             return JSONObject().apply {
@@ -128,41 +141,58 @@ class CareerProfileStore(context: Context) {
             }.getOrNull()
         }
 
-        internal fun encodeApplicationsJson(applications: List<ApplicationRecord>): String {
-            val array = JSONArray()
-            applications.forEach { app ->
-                array.put(
+        internal fun encodeAppliedJobIdsJson(ids: Set<String>): String {
+            return JSONArray(ids.filter { it.isNotBlank() }.toList()).toString()
+        }
+
+        internal fun decodeAppliedJobIdsJson(raw: String): Set<String> {
+            if (raw.isBlank()) return emptySet()
+            return runCatching {
+                val arr = JSONArray(raw)
+                buildSet {
+                    for (i in 0 until arr.length()) {
+                        val id = arr.optString(i).trim()
+                        if (id.isNotEmpty()) add(id)
+                    }
+                }
+            }.getOrDefault(emptySet())
+        }
+
+        internal fun encodeApplicationsJson(records: List<ApplicationRecord>): String {
+            val arr = JSONArray()
+            records.forEach { rec ->
+                arr.put(
                     JSONObject().apply {
-                        put("id", app.id)
-                        put("job_id", app.jobId)
-                        put("role_title", app.roleTitle)
-                        put("company", app.company)
-                        put("location", app.location)
-                        put("sent_date", app.sentDate)
-                        put("status", app.status.name)
-                        put("reply_preview", app.replyPreview)
-                        put("ai_suggestion", app.aiSuggestion)
+                        put("id", rec.id)
+                        put("job_id", rec.jobId)
+                        put("role_title", rec.roleTitle)
+                        put("company", rec.company)
+                        put("location", rec.location)
+                        put("sent_date", rec.sentDate)
+                        put("status", rec.status.apiValue)
+                        put("reply_preview", rec.replyPreview)
+                        put("ai_suggestion", rec.aiSuggestion)
                     }
                 )
             }
-            return array.toString()
+            return arr.toString()
         }
 
         internal fun decodeApplicationsJson(raw: String): List<ApplicationRecord> {
+            if (raw.isBlank()) return emptyList()
             return runCatching {
-                val array = JSONArray(raw)
-                val todayIso = ShiftDate.today().toIsoString()
+                val arr = JSONArray(raw)
                 buildList {
-                    for (i in 0 until array.length()) {
-                        val obj = array.optJSONObject(i) ?: continue
+                    for (i in 0 until arr.length()) {
+                        val obj = arr.optJSONObject(i) ?: continue
                         add(
                             ApplicationRecord(
-                                id = obj.optString("id").ifBlank { "app_local_$i" },
+                                id = obj.optString("id").ifBlank { "app_$i" },
                                 jobId = obj.optString("job_id", ""),
-                                roleTitle = obj.optString("role_title", "Oil & Gas Role"),
-                                company = obj.optString("company", "Oil & Gas Operator"),
+                                roleTitle = obj.optString("role_title", ""),
+                                company = obj.optString("company", ""),
                                 location = obj.optString("location", ""),
-                                sentDate = obj.optString("sent_date", todayIso),
+                                sentDate = obj.optString("sent_date", ""),
                                 status = ApplicationStatus.fromRaw(obj.optString("status")),
                                 replyPreview = obj.optString("reply_preview", ""),
                                 aiSuggestion = obj.optString("ai_suggestion", "")
@@ -173,10 +203,10 @@ class CareerProfileStore(context: Context) {
             }.getOrDefault(emptyList())
         }
 
-        internal fun encodeJobsJson(jobs: List<JobMatch>): String {
-            val array = JSONArray()
+        internal fun encodeLiveJobsFeedJson(jobs: List<JobMatch>, updatedAt: String): String {
+            val jobsArray = JSONArray()
             jobs.forEach { job ->
-                array.put(
+                jobsArray.put(
                     JSONObject().apply {
                         put("id", job.id)
                         put("title", job.title)
@@ -191,56 +221,14 @@ class CareerProfileStore(context: Context) {
                         put("tailored_bullets", JSONArray(job.tailoredBullets))
                         put("cover_letter", job.coverLetter)
                         put("apply_url", job.applyUrl)
+                        put("published_at", job.publishedAt)
                     }
                 )
             }
-            return array.toString()
-        }
-
-        internal fun decodeJobsJson(raw: String): List<JobMatch> {
-            return runCatching {
-                val array = JSONArray(raw)
-                buildList {
-                    for (i in 0 until array.length()) {
-                        val obj = array.optJSONObject(i) ?: continue
-                        val tagsArr = obj.optJSONArray("tags")
-                        val tags = buildList {
-                            if (tagsArr != null) {
-                                for (t in 0 until tagsArr.length()) {
-                                    val s = tagsArr.optString(t).trim()
-                                    if (s.isNotEmpty()) add(s)
-                                }
-                            }
-                        }
-                        val bulletsArr = obj.optJSONArray("tailored_bullets")
-                        val bullets = buildList {
-                            if (bulletsArr != null) {
-                                for (b in 0 until bulletsArr.length()) {
-                                    val s = bulletsArr.optString(b).trim()
-                                    if (s.isNotEmpty()) add(s)
-                                }
-                            }
-                        }
-                        add(
-                            JobMatch(
-                                id = obj.optString("id", "cached_$i"),
-                                title = obj.optString("title", ""),
-                                company = obj.optString("company", "Oil & Gas Operator"),
-                                location = obj.optString("location", "Worldwide"),
-                                rotation = obj.optString("rotation", "Rotational"),
-                                source = obj.optString("source", "OilGasRSS"),
-                                matchScore = obj.optInt("match_score", 0),
-                                salaryRange = obj.optString("salary_range", "Competitive"),
-                                tags = tags,
-                                summary = obj.optString("summary", ""),
-                                tailoredBullets = bullets,
-                                coverLetter = obj.optString("cover_letter", ""),
-                                applyUrl = obj.optString("apply_url", "")
-                            )
-                        )
-                    }
-                }
-            }.getOrDefault(emptyList())
+            return JSONObject().apply {
+                put("updated_at", updatedAt)
+                put("jobs", jobsArray)
+            }.toString()
         }
     }
 }

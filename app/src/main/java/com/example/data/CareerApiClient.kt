@@ -144,8 +144,10 @@ object CareerApiClient {
             setRequestProperty("Accept", "application/json")
             if (bypassCache) {
                 useCaches = false
-                setRequestProperty("Cache-Control", "no-cache")
+                defaultUseCaches = false
+                setRequestProperty("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
                 setRequestProperty("Pragma", "no-cache")
+                setRequestProperty("Expires", "0")
             }
             if (jsonBody != null) {
                 doOutput = true
@@ -243,6 +245,10 @@ object CareerApiClient {
                     .ifBlank { obj.optString("salary", "Competitive") }
                     .trim()
 
+                val publishedAt = obj.optString("published_at")
+                    .ifBlank { obj.optString("publishedAt", "") }
+                    .trim()
+
                 add(
                     JobMatch(
                         id = obj.optString("id").ifBlank { "job_$i" },
@@ -259,7 +265,8 @@ object CareerApiClient {
                         summary = summary,
                         tailoredBullets = bullets,
                         coverLetter = obj.optString("cover_letter", obj.optString("coverLetter", "")).trim(),
-                        applyUrl = applyUrl
+                        applyUrl = applyUrl,
+                        publishedAt = publishedAt
                     )
                 )
             }

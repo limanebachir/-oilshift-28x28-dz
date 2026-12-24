@@ -8,6 +8,8 @@ import com.example.model.CareerRolePresets
 import com.example.model.CareerSampleData
 import com.example.model.CareerSkillPresets
 import com.example.model.CareerTextFormatter
+import com.example.model.JobMatch
+import com.example.model.LiveJobFeedProcessor
 import com.example.model.TargetRegion
 import com.example.model.isJobBoardName
 import org.junit.Assert.assertEquals
@@ -201,5 +203,55 @@ class CareerApiAndModelsTest {
         )
         assertTrue(defaultRealCover.startsWith("Dear Hiring Team at ENAFOR,"))
         assertTrue(defaultRealCover.contains("contribute to ENAFOR."))
+    }
+
+    @Test
+    fun liveJobFeedProcessor_filters90PlusWithoutRoleExclusion_andSortsNewestFirst() {
+        fun sampleJob(id: String, title: String, score: Int, publishedAt: String) = JobMatch(
+            id = id,
+            title = title,
+            company = "ADNOC Drilling",
+            location = "Abu Dhabi",
+            rotation = "28/28",
+            source = "LinkedIn",
+            matchScore = score,
+            salaryRange = "Competitive",
+            tags = listOf("Offshore"),
+            summary = "Oil & gas field role",
+            tailoredBullets = emptyList(),
+            coverLetter = "",
+            applyUrl = "https://example.com/$id",
+            publishedAt = publishedAt
+        )
+
+        val raw = listOf(
+            sampleJob("j_below", "Chief Electrician", 89, "2026-12-24T10:00:00Z"),
+            sampleJob("j_old_99", "Chief Electrician", 99, "Fri, 11 Dec 2026 08:00:00 GMT"),
+            sampleJob("j_mid_90", "Offshore Rig Mechanic", 90, "2026-12-20T12:30:00+02:00"),
+            sampleJob("j_newest_91", "HSE Advisor", 91, "2026-12-24T04:00:00Z"),
+            sampleJob("j_no_date_95", "Driller", 95, ""),
+            sampleJob("j_no_date_92", "Toolpusher", 92, "not-a-date")
+        )
+
+        val result = LiveJobFeedProcessor.filterAndSortLiveJobs(raw)
+        assertEquals(
+            listOf("j_newest_91", "j_mid_90", "j_old_99", "j_no_date_95", "j_no_date_92"),
+            result.map { it.id }
+        )
+    }
+
+    @Test
+    fun liveJobFeedProcessor_parsesRfc1123AndIsoTimestamps() {
+        val rfc = LiveJobFeedProcessor.parsePublishedAtEpochMillis("Fri, 11 Dec 2026 08:00:00 GMT")
+        val iso = LiveJobFeedProcessor.parsePublishedAtEpochMillis("2026-12-11T08:00:00Z")
+        val isoOffset = LiveJobFeedProcessor.parsePublishedAtEpochMillis("2026-12-11T10:00:00+02:00")
+        val isoFrac = LiveJobFeedProcessor.parsePublishedAtEpochMillis("2026-12-11T08:00:00.500Z")
+
+        assertTrue(rfc > 0L)
+        assertEquals(rfc, iso)
+        assertEquals(rfc, isoOffset)
+        assertEquals(rfc + 500L, isoFrac)
+        assertEquals(Long.MIN_VALUE, LiveJobFeedProcessor.parsePublishedAtEpochMillis(""))
+        assertEquals(Long.MIN_VALUE, LiveJobFeedProcessor.parsePublishedAtEpochMillis("invalid"))
     }
 }
