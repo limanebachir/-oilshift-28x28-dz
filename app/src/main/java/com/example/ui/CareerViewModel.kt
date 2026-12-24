@@ -54,3 +54,35 @@ class CareerViewModel : ViewModel() {
     companion object {
         // الحد الأدنى لنسبة التطابق: أي وظيفة أقل من 90% لن تظهر
         private const val MIN_MATCH_SCORE = 90
+    }
+
+    fun attachStore(store: CareerProfileStore, serverUrl: String) {
+        if (storeInitialized) return
+        storeInitialized = true
+        profileStore = store
+
+        // جدولة التحديث التلقائي في الخلفية كل 15 دقيقة (حتى لو التطبيق مغلق)
+        JobSyncWorker.schedule(store.appContext)
+
+        val saved = store.load()
+        val savedApps = store.loadApplications()
+        val savedAppliedIds = savedApps.mapNotNull { it.jobId.takeIf { id -> id.isNotBlank() } }.toSet()
+        val cachedFeed = store.loadCachedJobs()
+        val cachedPersonalized = if (cachedFeed.jobs.isNotEmpty()) {
+            personalizeLiveJobs(cachedFeed.jobs, saved.profile)
+        } else {
+            emptyList()
+        }
+
+        _uiState.update { state ->
+            state.copy(
+                profile = saved.profile,
+                isProfileSaved = saved.isCompleted,
+                step = if (saved.isCompleted) CareerStep.COMMAND_CENTER else state.step,
+                innerTab = if (saved.isCompleted) CareerInnerTab.MATCHES else state.innerTab,
+                applications = savedApps,
+                appliedJobIds = savedAppliedIds,
+                matches = cachedPersonalized,
+                isLiveGitHubFeed = cachedPersonalized.isNotEmpty(),
+                lastUpdatedAt = cachedFeed.updatedAt.ifBlank { null },
+                selectedJobIdFor
