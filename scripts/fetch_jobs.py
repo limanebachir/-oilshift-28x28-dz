@@ -169,8 +169,100 @@ def make_job_record(
         ],
     }
 
-
 def fetch_rss_jobs() -> list:
     results = []
     headers = {"User-Agent": "Mozilla/5.0"}
-    for
+    for query in RSS_QUERIES:
+        encoded = urllib.parse.quote(query)
+        rss_url = f"https://news.google.com/rss/search?q={encoded}&hl=en-US&gl=US&ceid=US:en"
+        try:
+            req = urllib.request.Request(rss_url, headers=headers)
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                xml_data = resp.read()
+            root = ET.fromstring(xml_data)
+            for item in root.findall(".//item"):
+                title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                desc = (item.findtext("description") or "").strip()
+                if not title or is_blacklisted(f"{title} {desc}", link):
+                    continue
+                score = compute_match_score(title, desc)
+                if score < MIN_MATCH_SCORE:
+                    continue
+                loc = detect_gulf_location(f"{title} {desc}")
+                if not loc:
+                    loc = "Middle East / GCC"
+                src = detect_source(link, "Google News RSS")
+                results.append(
+                    make_job_record(title, src, loc, link, desc, src, score)
+                )
+        except Exception as e:
+            print(f"[RSS WARN] {query[:50]}... -> {e}")
+    return results
+
+
+def fetch_jooble_jobs() -> list:
+    if not JOOBLE_API_KEY:
+        return []
+    results = []
+    api_url = f"https://jooble.org/api/{JOOBLE_API_KEY}"
+    for loc in JOOBLE_LOCATIONS:
+        for kw in JOOBLE_KEYWORDS:
+            payload = json.dumps({"keywords": kw, "location": loc}).encode("utf-8")
+            try:
+                req = urllib.request.Request(
+                    api_url,
+                    data=payload,
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                for j in data.get("jobs", []):
+                    title = j.get("title", "")
+                    snippet = j.get("snippet", "")
+                    link = j.get("link", "")
+                    company = j.get("company", "Jooble")
+                    location = j.get("location", loc)
+                    if is_blacklisted(f"{title} {snippet}", link):
+                        continue
+                    score = compute_match_score(title, snippet)
+                    if score < MIN_MATCH_SCORE:
+                        continue
+                    results.append(
+                        make_job_record(
+                            title, company, location, link, snippet, "Jooble", score
+                        )
+                    )
+            except Exception as e:
+                print(f"[JOOBLE WARN] {kw} / {loc} -> {e}")
+    return results
+
+
+def main() -> None:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    combined = fetch_rss_jobs() + fetch_jooble_jobs()
+
+    deduped = {}
+    for job in combined:
+        key = re.sub(r"\W+", "", job["title"].lower())[:60]
+        if key not in deduped or job["match_score"] > deduped[key]["match_score"]:
+            deduped[key] = job
+
+    final_jobs = sorted(
+        deduped.values(), key=lambda x: x["match_score"], reverse=True
+    )[:MAX_JOBS]
+
+    output = {
+        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": "github-actions",
+        "count": len(final_jobs),
+        "jobs": final_jobs,
+    }
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+    print(f"Saved {len(final_jobs)} jobs to {OUTPUT_PATH}")
+
+
+if __name__ == "__main__":
+    main()
