@@ -127,6 +127,7 @@ class CareerProfileStore(context: Context) {
                 )
             }.getOrNull()
         }
+
         internal fun encodeApplicationsJson(applications: List<ApplicationRecord>): String {
             val array = JSONArray()
             applications.forEach { app ->
@@ -190,7 +191,6 @@ class CareerProfileStore(context: Context) {
                         put("tailored_bullets", JSONArray(job.tailoredBullets))
                         put("cover_letter", job.coverLetter)
                         put("apply_url", job.applyUrl)
-                        put("published_at", job.publishedAt)
                     }
                 )
             }
@@ -235,8 +235,7 @@ class CareerProfileStore(context: Context) {
                                 summary = obj.optString("summary", ""),
                                 tailoredBullets = bullets,
                                 coverLetter = obj.optString("cover_letter", ""),
-                                applyUrl = obj.optString("apply_url", ""),
-                                publishedAt = obj.optString("published_at", "")
+                                applyUrl = obj.optString("apply_url", "")
                             )
                         )
                     }
