@@ -92,7 +92,6 @@ class CareerProfileStore(context: Context) {
                 put("target_region", profile.targetRegion.name)
                 put("cv_filename", profile.cvFileName)
                 put("cv_raw_text", profile.cvRawText)
-                
                 put("notes", profile.notesAndPreferences)
             }.toString()
         }
@@ -128,7 +127,6 @@ class CareerProfileStore(context: Context) {
                 )
             }.getOrNull()
         }
-
         internal fun encodeApplicationsJson(applications: List<ApplicationRecord>): String {
             val array = JSONArray()
             applications.forEach { app ->
@@ -173,6 +171,7 @@ class CareerProfileStore(context: Context) {
                 }
             }.getOrDefault(emptyList())
         }
+
         internal fun encodeJobsJson(jobs: List<JobMatch>): String {
             val array = JSONArray()
             jobs.forEach { job ->
@@ -188,7 +187,6 @@ class CareerProfileStore(context: Context) {
                         put("salary_range", job.salaryRange)
                         put("tags", JSONArray(job.tags))
                         put("summary", job.summary)
-                        put("description", job.description)
                         put("tailored_bullets", JSONArray(job.tailoredBullets))
                         put("cover_letter", job.coverLetter)
                         put("apply_url", job.applyUrl)
@@ -235,7 +233,6 @@ class CareerProfileStore(context: Context) {
                                 salaryRange = obj.optString("salary_range", "Competitive"),
                                 tags = tags,
                                 summary = obj.optString("summary", ""),
-                                description = obj.optString("description", ""),
                                 tailoredBullets = bullets,
                                 coverLetter = obj.optString("cover_letter", ""),
                                 applyUrl = obj.optString("apply_url", ""),
