@@ -72,7 +72,9 @@ class CareerProfileStore(context: Context) {
 
     fun clear() {
         prefs.edit().remove(KEY_PROFILE).remove(KEY_COMPLETED).apply()
-      companion object {}
+    }
+
+    companion object {
         private const val PREFS_NAME = "oilshift_career_prefs"
         private const val KEY_PROFILE = "oilshift_ai_profile_v1"
         private const val KEY_COMPLETED = "oilshift_ai_profile_completed_v1"
@@ -248,4 +250,3 @@ class CareerProfileStore(context: Context) {
         }
     }
 }
-  }
