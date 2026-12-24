@@ -92,6 +92,7 @@ class CareerProfileStore(context: Context) {
                 put("target_region", profile.targetRegion.name)
                 put("cv_filename", profile.cvFileName)
                 put("cv_raw_text", profile.cvRawText)
+                
                 put("notes", profile.notesAndPreferences)
             }.toString()
         }
@@ -172,7 +173,6 @@ class CareerProfileStore(context: Context) {
                 }
             }.getOrDefault(emptyList())
         }
-
         internal fun encodeJobsJson(jobs: List<JobMatch>): String {
             val array = JSONArray()
             jobs.forEach { job ->
@@ -182,7 +182,6 @@ class CareerProfileStore(context: Context) {
                         put("title", job.title)
                         put("company", job.company)
                         put("location", job.location)
-                        put("region", job.region)
                         put("rotation", job.rotation)
                         put("source", job.source)
                         put("match_score", job.matchScore)
@@ -230,7 +229,6 @@ class CareerProfileStore(context: Context) {
                                 title = obj.optString("title", ""),
                                 company = obj.optString("company", "Oil & Gas Operator"),
                                 location = obj.optString("location", "Worldwide"),
-                                region = obj.optString("region", "Worldwide"),
                                 rotation = obj.optString("rotation", "Rotational"),
                                 source = obj.optString("source", "OilGasRSS"),
                                 matchScore = obj.optInt("match_score", 0),
