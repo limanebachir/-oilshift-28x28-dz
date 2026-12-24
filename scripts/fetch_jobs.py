@@ -49,15 +49,17 @@ BLACKLIST_KEYWORDS = [
 
 # استعلامات Google News RSS الموجهة لمواقع التوظيف ومنشورات LinkedIn (عربي + إنجليزي)
 RSS_QUERIES = [
+    # -RSS_QUERIES = [
     # --- 1. LinkedIn Jobs (تغطية كل دول الخليج) ---
     'site:linkedin.com/jobs ("Electrical Supervisor" OR "Chief Electrician" OR "Rig Electrician") ("Saudi Arabia" OR "UAE" OR "Kuwait" OR "Qatar" OR "Oman" OR "Bahrain")',
     'site:linkedin.com/jobs ("E&I Supervisor" OR "Electrical Engineer" OR "PLC" OR "ATEX" OR "SCR" OR "VFD") ("Oil" OR "Gas" OR "Drilling" OR "Rig") ("Saudi" OR "UAE" OR "Kuwait" OR "Qatar" OR "Oman" OR "Bahrain")',
 
-    # --- 2. LinkedIn Posts - English (مسؤولو التوظيف في كل دول الخليج) ---
+    # --- 2. LinkedIn Posts - English (مسؤولو التوظيف وشركات EPC) ---
     'site:linkedin.com/posts ("Electrical Supervisor" OR "Chief Electrician" OR "Rig Electrician") ("Kuwait" OR "UAE" OR "Abu Dhabi" OR "Dubai" OR "Saudi" OR "Qatar" OR "Oman" OR "Bahrain" OR "GCC") ("hiring" OR "vacancy" OR "urgent" OR "cv" OR "apply")',
+    'site:linkedin.com/posts ("Electrical" OR "Electrician" OR "E&I") ("Worley" OR "Wood" OR "McDermott" OR "Halian" OR "Petrofac" OR "NPCC") ("hiring" OR "vacancy" OR "job" OR "cv")',
 
-    # --- 3. LinkedIn Posts - الشركات الوطنية وشركات الحفر الكبرى ---
-    'site:linkedin.com/posts ("Electrical" OR "Electrician" OR "E&I") ("Aramco" OR "ADNOC" OR "KOC" OR "KNPC" OR "QatarEnergy" OR "PDO" OR "OQ" OR "Bapco" OR "Tatweer") ("hiring" OR "vacancy" OR "job" OR "cv")',
+    # --- 3. LinkedIn Posts - الشركات الوطنية وشركات الحفر والخدمات ---
+    'site:linkedin.com/posts ("Electrical" OR "Electrician" OR "E&I") ("Aramco" OR "ADNOC" OR "KOC" OR "KNPC" OR "KGOC" OR "QatarEnergy" OR "PDO" OR "OQ" OR "Bapco" OR "Tatweer") ("hiring" OR "vacancy" OR "job" OR "cv")',
     'site:linkedin.com/posts ("Electrical" OR "Electrician" OR "E&I") ("ADES" OR "Nabors" OR "Arabian Drilling" OR "ADNOC Drilling" OR "Kuwait Drilling" OR "SLB" OR "Schlumberger" OR "Halliburton" OR "Baker Hughes" OR "Weatherford" OR "KCA Deutag" OR "MB Petroleum") ("hiring" OR "vacancy" OR "job" OR "cv")',
 
     # --- 4. LinkedIn Posts - Arabic (المنشورات العربية لكل الخليج) ---
@@ -69,12 +71,17 @@ RSS_QUERIES = [
     'site:rigzone.com ("Electrical" OR "E&I" OR "Instrumentation" OR "PLC" OR "ATEX") ("Middle East" OR "UAE" OR "Abu Dhabi" OR "Saudi" OR "Qatar" OR "Kuwait" OR "Oman" OR "Bahrain")',
     'site:rigzone.com/jobs ("Electrical" OR "Electrician") ("Onshore" OR "Offshore" OR "Drilling" OR "Rig")',
 
-    # --- 6. مواقع التوظيف الخليجية وصفحات الشركات المباشرة ---
+    # --- 6. مواقع التوظيف الخليجية (مع Bayt و Tanqeeb) ---
+    'site:bayt.com ("Electrical Supervisor" OR "Chief Electrician" OR "Rig Electrician" OR "E&I" OR "مشرف كهرباء") ("UAE" OR "Saudi" OR "Kuwait" OR "Qatar" OR "Oman" OR "Bahrain")',
+    'site:tanqeeb.com ("Electrical" OR "Electrician" OR "E&I" OR "كهربائي" OR "كهرباء") ("Oil" OR "Gas" OR "Drilling" OR "بترول" OR "نفط" OR "حفر")',
     'site:gulftalent.com ("Electrical Supervisor" OR "Chief Electrician" OR "Rig Electrician" OR "E&I") ("Saudi" OR "UAE" OR "Kuwait" OR "Qatar" OR "Oman" OR "Bahrain")',
     'site:naukrigulf.com ("Electrical" OR "E&I" OR "Drilling" OR "Rig") ("Oil" OR "Gas")',
     'site:energyjobline.com ("Electrical" OR "E&I") ("Middle East" OR "UAE" OR "Saudi" OR "Kuwait" OR "Qatar" OR "Oman" OR "Bahrain")',
-    '(site:careers.aramco.com OR site:jobs.slb.com OR site:jobs.halliburton.com OR site:careers.bakerhughes.com) ("Electrical" OR "Electrician" OR "E&I")',
+
+    # --- 7. بوابات الشركات الرسمية المباشرة ---
+    '(site:careers.aramco.com OR site:jobs.slb.com OR site:jobs.halliburton.com OR site:careers.bakerhughes.com OR site:careers.qatarenergy.qa OR site:careers.oq.com) ("Electrical" OR "Electrician" OR "E&I")',
 ]
+
 # دول ومسميات البحث في Jooble API
 JOOBLE_LOCATIONS = ["UAE", "Saudi Arabia", "Qatar", "Kuwait", "Oman", "Bahrain"]
 JOOBLE_KEYWORDS = ["Electrical Supervisor", "Chief Electrician", "Rig Electrician", "E&I Supervisor"]
@@ -86,7 +93,7 @@ def is_blacklisted(text: str, url: str = "") -> bool:
 
 
 def detect_gulf_location(text: str) -> str:
-    low = text.lower()
+     low = text.lower()
     mapping = [
         (["kuwait", "الكويت"], "Kuwait"),
         (["uae", "dubai", "abu dhabi", "sharjah", "الإمارات", "ابوظبي", "أبوظبي", "دبي", "الشارقة"], "UAE"),
