@@ -20,10 +20,6 @@ data class CachedJobsFeed(
     val updatedAt: String
 )
 
-/**
- * Durable local storage for the RigCareer AI profile, Tracker applications,
- * and background-synced cached jobs.
- */
 class CareerProfileStore(context: Context) {
 
     val appContext: Context = context.applicationContext
@@ -41,9 +37,7 @@ class CareerProfileStore(context: Context) {
     }
 
     fun saveDraft(profile: CareerProfile) {
-        prefs.edit()
-            .putString(KEY_PROFILE, encodeProfileJson(profile))
-            .apply()
+        prefs.edit().putString(KEY_PROFILE, encodeProfileJson(profile)).apply()
     }
 
     fun markCompleted(profile: CareerProfile) {
@@ -59,9 +53,7 @@ class CareerProfileStore(context: Context) {
     }
 
     fun saveApplications(applications: List<ApplicationRecord>) {
-        prefs.edit()
-            .putString(KEY_APPLICATIONS, encodeApplicationsJson(applications))
-            .apply()
+        prefs.edit().putString(KEY_APPLICATIONS, encodeApplicationsJson(applications)).apply()
     }
 
     fun saveCachedJobs(jobs: List<JobMatch>, updatedAt: String) {
@@ -79,13 +71,8 @@ class CareerProfileStore(context: Context) {
     }
 
     fun clear() {
-        prefs.edit()
-            .remove(KEY_PROFILE)
-            .remove(KEY_COMPLETED)
-            .apply()
-    }
-
-    companion object {
+        prefs.edit().remove(KEY_PROFILE).remove(KEY_COMPLETED).apply()
+      companion object {
         private const val PREFS_NAME = "oilshift_career_prefs"
         private const val KEY_PROFILE = "oilshift_ai_profile_v1"
         private const val KEY_COMPLETED = "oilshift_ai_profile_completed_v1"
@@ -168,4 +155,97 @@ class CareerProfileStore(context: Context) {
                         val obj = array.optJSONObject(i) ?: continue
                         add(
                             ApplicationRecord(
-                                id = obj.optString("id
+                                id = obj.optString("id").ifBlank { "app_local_$i" },
+                                jobId = obj.optString("job_id", ""),
+                                roleTitle = obj.optString("role_title", "Oil & Gas Role"),
+                                company = obj.optString("company", "Oil & Gas Operator"),
+                                location = obj.optString("location", ""),
+                                sentDate = obj.optString("sent_date", todayIso),
+                                status = ApplicationStatus.fromRaw(obj.optString("status")),
+                                replyPreview = obj.optString("reply_preview", ""),
+                                aiSuggestion = obj.optString("ai_suggestion", "")
+                            )
+                        )
+                    }
+                }
+            }.getOrDefault(emptyList())
+        }
+
+        internal fun encodeJobsJson(jobs: List<JobMatch>): String {
+            val array = JSONArray()
+            jobs.forEach { job ->
+                array.put(
+                    JSONObject().apply {
+                        put("id", job.id)
+                        put("title", job.title)
+                        put("company", job.company)
+                        put("location", job.location)
+                        put("region", job.region)
+                        put("rotation", job.rotation)
+                        put("source", job.source)
+                        put("match_score", job.matchScore)
+                        put("salary_range", job.salaryRange)
+                        put("tags", JSONArray(job.tags))
+                        put("summary", job.summary)
+                        put("description", job.description)
+                        put("tailored_bullets", JSONArray(job.tailoredBullets))
+                        put("cover_letter", job.coverLetter)
+                        put("apply_url", job.applyUrl)
+                        put("published_at", job.publishedAt)
+                    }
+                )
+            }
+            return array.toString()
+        }
+
+        internal fun decodeJobsJson(raw: String): List<JobMatch> {
+            return runCatching {
+                val array = JSONArray(raw)
+                buildList {
+                    for (i in 0 until array.length()) {
+                        val obj = array.optJSONObject(i) ?: continue
+                        val tagsArr = obj.optJSONArray("tags")
+                        val tags = buildList {
+                            if (tagsArr != null) {
+                                for (t in 0 until tagsArr.length()) {
+                                    val s = tagsArr.optString(t).trim()
+                                    if (s.isNotEmpty()) add(s)
+                                }
+                            }
+                        }
+                        val bulletsArr = obj.optJSONArray("tailored_bullets")
+                        val bullets = buildList {
+                            if (bulletsArr != null) {
+                                for (b in 0 until bulletsArr.length()) {
+                                    val s = bulletsArr.optString(b).trim()
+                                    if (s.isNotEmpty()) add(s)
+                                }
+                            }
+                        }
+                        add(
+                            JobMatch(
+                                id = obj.optString("id", "cached_$i"),
+                                title = obj.optString("title", ""),
+                                company = obj.optString("company", "Oil & Gas Operator"),
+                                location = obj.optString("location", "Worldwide"),
+                                region = obj.optString("region", "Worldwide"),
+                                rotation = obj.optString("rotation", "Rotational"),
+                                source = obj.optString("source", "OilGasRSS"),
+                                matchScore = obj.optInt("match_score", 0),
+                                salaryRange = obj.optString("salary_range", "Competitive"),
+                                tags = tags,
+                                summary = obj.optString("summary", ""),
+                                description = obj.optString("description", ""),
+                                tailoredBullets = bullets,
+                                coverLetter = obj.optString("cover_letter", ""),
+                                applyUrl = obj.optString("apply_url", ""),
+                                publishedAt = obj.optString("published_at", "")
+                            )
+                        )
+                    }
+                }
+            }.getOrDefault(emptyList())
+        }
+    }
+}
+  }
