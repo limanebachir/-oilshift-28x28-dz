@@ -94,7 +94,7 @@ def is_blacklisted(text: str, url: str = "") -> bool:
 
 def detect_gulf_location(text: str) -> str:
      low = text.lower()
-    mapping = [
+     mapping = [
         (["kuwait", "الكويت"], "Kuwait"),
         (["uae", "dubai", "abu dhabi", "sharjah", "الإمارات", "ابوظبي", "أبوظبي", "دبي", "الشارقة"], "UAE"),
         (["saudi", "ksa", "riyadh", "jeddah", "dammam", "khobar", "dhahran", "السعودية", "الرياض", "جدة", "الدمام", "الخبر"], "Saudi Arabia"),
