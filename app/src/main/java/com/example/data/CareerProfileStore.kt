@@ -222,6 +222,7 @@ class CareerProfileStore(context: Context) {
                         put("cover_letter", job.coverLetter)
                         put("apply_url", job.applyUrl)
                         put("published_at", job.publishedAt)
+                        put("region", job.region)
                     }
                 )
             }

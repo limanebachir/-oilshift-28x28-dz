@@ -202,7 +202,8 @@ data class JobMatch(
     val tailoredBullets: List<String>,
     val coverLetter: String,
     val applyUrl: String = "",
-    val publishedAt: String = ""
+    val publishedAt: String = "",
+    val region: String = ""
 )
 
 data class ApplicationRecord(
@@ -771,17 +772,49 @@ object CareerTextFormatter {
 
 object LiveJobFeedProcessor {
 
-    const val MIN_LIVE_MATCH_SCORE = 90
+    const val MIN_LIVE_MATCH_SCORE = 80
+
+    val GULF_KEYWORDS: List<String> = listOf(
+        "uae", "dubai", "abu dhabi", "sharjah",
+        "saudi", "ksa", "riyadh", "jeddah", "dammam", "khobar",
+        "qatar", "doha", "kuwait", "oman", "muscat",
+        "bahrain", "manama", "gcc", "middle east", "arabian gulf", "gulf"
+    )
+
+    private val GULF_KEYWORD_REGEX = Regex(
+        """\b(?:${GULF_KEYWORDS.joinToString("|") { Regex.escape(it) }})\b""",
+        RegexOption.IGNORE_CASE
+    )
 
     private val ISO_OFFSET_COLON_REGEX = Regex("""([+-]\d{2}):(\d{2})$""")
 
     /**
-     * Filters live feed jobs to match_score >= 90 (without title/experience/region exclusion)
-     * and sorts them by published_at descending (newest first), with matchScore descending as tie-breaker.
+     * Returns true ONLY when the job's title, location, region, or summary/description
+     * contains an explicit Gulf / GCC / Middle East keyword (excluding generic "Worldwide").
      */
-    fun filterAndSortLiveJobs(jobs: List<JobMatch>): List<JobMatch> {
+    fun isGulfJob(job: JobMatch): Boolean {
+        val combined = listOf(job.title, job.location, job.region, job.summary).joinToString(" ")
+        return GULF_KEYWORD_REGEX.containsMatchIn(combined)
+    }
+
+    /**
+     * Filters live feed jobs to match_score >= 80, strictly enforces Gulf/GCC keywords
+     * when targetRegion is TargetRegion.GULF, and sorts by published_at descending (newest first),
+     * with matchScore descending as tie-breaker.
+     */
+    fun filterAndSortLiveJobs(
+        jobs: List<JobMatch>,
+        targetRegion: TargetRegion = TargetRegion.ALL
+    ): List<JobMatch> {
         return jobs
             .filter { it.matchScore >= MIN_LIVE_MATCH_SCORE }
+            .filter { job ->
+                if (targetRegion == TargetRegion.GULF) {
+                    isGulfJob(job)
+                } else {
+                    true
+                }
+            }
             .sortedWith(
                 compareByDescending<JobMatch> { parsePublishedAtEpochMillis(it.publishedAt) }
                     .thenByDescending { it.matchScore }

@@ -206,7 +206,7 @@ class CareerApiAndModelsTest {
     }
 
     @Test
-    fun liveJobFeedProcessor_filters90PlusWithoutRoleExclusion_andSortsNewestFirst() {
+    fun liveJobFeedProcessor_filters80PlusWithoutRoleExclusion_andSortsNewestFirst() {
         fun sampleJob(id: String, title: String, score: Int, publishedAt: String) = JobMatch(
             id = id,
             title = title,
@@ -225,7 +225,8 @@ class CareerApiAndModelsTest {
         )
 
         val raw = listOf(
-            sampleJob("j_below", "Chief Electrician", 89, "2026-12-24T10:00:00Z"),
+            sampleJob("j_below_80", "Chief Electrician", 79, "2026-12-24T12:00:00Z"),
+            sampleJob("j_at_80", "Rig Electrician", 80, "2026-12-24T10:00:00Z"),
             sampleJob("j_old_99", "Chief Electrician", 99, "Fri, 11 Dec 2026 08:00:00 GMT"),
             sampleJob("j_mid_90", "Offshore Rig Mechanic", 90, "2026-12-20T12:30:00+02:00"),
             sampleJob("j_newest_91", "HSE Advisor", 91, "2026-12-24T04:00:00Z"),
@@ -235,9 +236,49 @@ class CareerApiAndModelsTest {
 
         val result = LiveJobFeedProcessor.filterAndSortLiveJobs(raw)
         assertEquals(
-            listOf("j_newest_91", "j_mid_90", "j_old_99", "j_no_date_95", "j_no_date_92"),
+            listOf("j_at_80", "j_newest_91", "j_mid_90", "j_old_99", "j_no_date_95", "j_no_date_92"),
             result.map { it.id }
         )
+    }
+
+    @Test
+    fun liveJobFeedProcessor_gulfRegionStrictlyFiltersNonGulfJobs() {
+        fun sampleJob(id: String, title: String, location: String, region: String, summary: String) = JobMatch(
+            id = id,
+            title = title,
+            company = "Operator",
+            location = location,
+            rotation = "28/28",
+            source = "RSS",
+            matchScore = 88,
+            salaryRange = "Competitive",
+            tags = listOf("Electrical"),
+            summary = summary,
+            tailoredBullets = emptyList(),
+            coverLetter = "",
+            applyUrl = "https://example.com/$id",
+            publishedAt = "2026-12-24T04:00:00Z",
+            region = region
+        )
+
+        val raw = listOf(
+            sampleJob("worldwide_us", "Rig Electrician", "Houston, TX", "Worldwide", "Texas onshore drilling"),
+            sampleJob("romania_trap", "Rig Electrician", "Romania", "Worldwide", "Role for woman engineer"),
+            sampleJob("uae_loc", "Chief Electrician", "Abu Dhabi, UAE", "Worldwide", "Offshore jack-up"),
+            sampleJob("ksa_desc", "Electrical Supervisor", "Worldwide", "Worldwide", "Based in Dammam, KSA"),
+            sampleJob("qatar_title", "Offshore Electrician - Doha", "Worldwide", "Worldwide", "Rotational role"),
+            sampleJob("gulf_region", "PLC Technician", "Field", "Gulf", "Onshore drilling")
+        )
+
+        val gulfOnly = LiveJobFeedProcessor.filterAndSortLiveJobs(raw, TargetRegion.GULF)
+        assertEquals(
+            listOf("uae_loc", "ksa_desc", "qatar_title", "gulf_region"),
+            gulfOnly.map { it.id }
+        )
+
+        // When TargetRegion.ALL is selected, non-Gulf jobs are still returned by the processor
+        val allRegions = LiveJobFeedProcessor.filterAndSortLiveJobs(raw, TargetRegion.ALL)
+        assertEquals(6, allRegions.size)
     }
 
     @Test

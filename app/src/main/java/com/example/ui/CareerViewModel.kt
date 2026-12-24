@@ -368,9 +368,9 @@ class CareerViewModel : ViewModel() {
         val skillsText = profile.selectedSkills.ifEmpty { setOf("H2S", "Safety", "Field Operations") }
             .joinToString(", ")
 
-        // Show ALL live jobs from data/jobs.json with match_score >= 90, sorted newest-first by published_at.
-        // No strict title, experience, or region filtering, and never exclude already-applied job IDs.
-        return LiveJobFeedProcessor.filterAndSortLiveJobs(jobs).map { job ->
+        // Show live jobs with match_score >= 80, strictly enforcing Gulf/GCC keywords when the
+        // selected region is Gulf / Middle East, sorted newest-first by published_at.
+        return LiveJobFeedProcessor.filterAndSortLiveJobs(jobs, profile.targetRegion).map { job ->
             val rawBullets = job.tailoredBullets.ifEmpty {
                 listOf(
                     "$expYears+ years of hands-on experience supporting ${job.title} operations ($skillsText).",

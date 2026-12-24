@@ -248,6 +248,7 @@ object CareerApiClient {
                 val publishedAt = obj.optString("published_at")
                     .ifBlank { obj.optString("publishedAt", "") }
                     .trim()
+                val region = obj.optString("region", "").trim()
 
                 add(
                     JobMatch(
@@ -266,7 +267,8 @@ object CareerApiClient {
                         tailoredBullets = bullets,
                         coverLetter = obj.optString("cover_letter", obj.optString("coverLetter", "")).trim(),
                         applyUrl = applyUrl,
-                        publishedAt = publishedAt
+                        publishedAt = publishedAt,
+                        region = region
                     )
                 )
             }

@@ -3,8 +3,8 @@
 Fetches genuine Oil & Gas, Drilling, Offshore, Onshore, and Rig Electrical
 & Maintenance jobs from Jooble API, optional Adzuna API, and public RSS feeds.
 
-Filters out jobs older than 7 days and generic listing pages, keeps roles
-with match_score >= 90, and sorts newest jobs first.
+Filters out jobs older than 7 days and generic listing pages, strictly keeps
+Gulf / GCC / Middle East roles with match_score >= 80, and sorts newest jobs first.
 """
 
 from __future__ import annotations
@@ -31,8 +31,45 @@ RSS_TIMEOUT = (5, 8)
 API_TIMEOUT = (5, 12)
 MAX_JOBS = 60
 MAX_JOB_AGE_DAYS = 7
-MIN_MATCH_SCORE = 90
+MIN_MATCH_SCORE = 80
 CANDIDATE_NAME = "Limane Bachir"
+
+GULF_KEYWORDS = [
+    "uae", "dubai", "abu dhabi", "sharjah",
+    "saudi", "ksa", "riyadh", "jeddah", "dammam", "khobar",
+    "qatar", "doha", "kuwait", "oman", "muscat",
+    "bahrain", "manama", "gcc", "middle east", "arabian gulf", "gulf",
+]
+
+GULF_KEYWORD_PATTERN = re.compile(
+    r"\b(?:" + "|".join(re.escape(k) for k in GULF_KEYWORDS) + r")\b",
+    re.I,
+)
+
+GULF_LOCATION_LABELS = (
+    ("abu dhabi", "Abu Dhabi, UAE"),
+    ("dubai", "Dubai, UAE"),
+    ("sharjah", "Sharjah, UAE"),
+    ("uae", "UAE"),
+    ("united arab emirates", "UAE"),
+    ("riyadh", "Riyadh, Saudi Arabia"),
+    ("jeddah", "Jeddah, Saudi Arabia"),
+    ("dammam", "Dammam, Saudi Arabia"),
+    ("khobar", "Al Khobar, Saudi Arabia"),
+    ("saudi", "Saudi Arabia"),
+    ("ksa", "Saudi Arabia"),
+    ("doha", "Doha, Qatar"),
+    ("qatar", "Qatar"),
+    ("kuwait", "Kuwait"),
+    ("muscat", "Muscat, Oman"),
+    ("oman", "Oman"),
+    ("manama", "Manama, Bahrain"),
+    ("bahrain", "Bahrain"),
+    ("arabian gulf", "Arabian Gulf"),
+    ("gcc", "GCC"),
+    ("middle east", "Middle East"),
+    ("gulf", "Gulf"),
+)
 
 HEADERS = {
     "User-Agent": "OilShift28x28-JobFetcher/2.2 (+https://github.com/limanebachir/-oilshift-28x28-dz)",
@@ -148,7 +185,7 @@ def is_valid_job(title: str, url: str, published_at: str | None) -> bool:
     if any(p.search(t) for p in EXCLUDED_GENERIC_PATTERNS):
         return False
     if any(bad in tl for bad in EXCLUDED_TITLE_TERMS):
-        return 10604983 
+        return False
     if not any(req in tl for req in REQUIRED_TITLE_TERMS):
         return False
     host = (urlparse(url).netloc or "").lower()
@@ -159,11 +196,26 @@ def is_valid_job(title: str, url: str, published_at: str | None) -> bool:
     return True
 
 
-def detect_region(text: str) -> str:
+def is_gulf_job(
+    title: str = "",
+    location: str = "",
+    region: str = "",
+    description: str = "",
+) -> bool:
+    combined = f"{title} {location} {region} {description}"
+    return bool(GULF_KEYWORD_PATTERN.search(combined))
+
+
+def detect_gulf_location(text: str) -> str:
     tl = text.lower()
-    if any(k in tl for k in ("algeria", "algerie", "algérie", "hassi messaoud", "enafor", "sonatrach", "entp")):
-        return "Algeria"
-    if any(k in tl for k in ("saudi", "uae", "abu dhabi", "dubai", "qatar", "doha", "kuwait", "oman", "bahrain", "middle east", "gulf")):
+    for term, label in GULF_LOCATION_LABELS:
+        if re.search(r"\b" + re.escape(term) + r"\b", tl):
+            return label
+    return ""
+
+
+def detect_region(text: str) -> str:
+    if GULF_KEYWORD_PATTERN.search(text):
         return "Gulf"
     return "Worldwide"
 
@@ -228,9 +280,11 @@ def build_job_record(
 ) -> dict[str, Any]:
     title_c = clean_text(title)
     company_c = clean_text(company) or "Oil & Gas Operator"
-    location_c = clean_text(location) or "Worldwide"
+    location_c = clean_text(location)
     summary_c = clean_text(summary) or f"{title_c} — {company_c}"
-    region = detect_region(f"{title_c} {company_c} {location_c}")
+    region = detect_region(f"{title_c} {company_c} {location_c} {summary_c}")
+    if not location_c:
+        location_c = detect_gulf_location(f"{title_c} {company_c} {summary_c}") or "Middle East"
     rotation = detect_rotation(f"{title_c} {summary_c}")
     tags = extract_tags(f"{title_c} {summary_c}")
     match_score = compute_score(title_c, company_c, location_c, rotation)
@@ -277,10 +331,14 @@ def fetch_jooble() -> list[dict[str, Any]]:
 
     url = f"https://jooble.org/api/{api_key}"
     queries = [
-        ("Electrical Supervisor drilling rig", ""),
-        ("Chief Electrician oil gas", ""),
-        ("Rig Electrician 28/28", ""),
-        ("Electricien forage", "Algeria"),
+        ("Electrical Supervisor drilling rig", "United Arab Emirates"),
+        ("Chief Electrician oil gas", "Saudi Arabia"),
+        ("Rig Electrician offshore", "Qatar"),
+        ("Oil Gas Electrician", "Kuwait"),
+        ("Drilling Rig Electrician", "Oman"),
+        ("Electrical Engineer oil gas", "Bahrain"),
+        ("Electrical Supervisor oil gas", "Middle East"),
+        ("Chief Electrician 28/28", "UAE"),
     ]
     results: list[dict[str, Any]] = []
     session = get_session()
@@ -294,23 +352,27 @@ def fetch_jooble() -> list[dict[str, Any]]:
                 timeout=API_TIMEOUT,
             )
             if resp.status_code != 200:
-                print(f"[Jooble] HTTP {resp.status_code} for '{keywords}'")
+                print(f"[Jooble] HTTP {resp.status_code} for '{keywords}' ({location})")
                 continue
             data = resp.json()
             for item in data.get("jobs", []):
                 title = item.get("title", "")
                 link = item.get("link", "")
                 updated = item.get("updated") or datetime.now(timezone.utc).isoformat()
+                snippet = item.get("snippet", "")
+                item_loc = clean_text(item.get("location") or "")
                 if not is_valid_job(title, link, updated):
+                    continue
+                if not is_gulf_job(title, item_loc, "", clean_text(snippet)):
                     continue
                 results.append(
                     build_job_record(
                         title=title,
                         company=item.get("company") or "Jooble Listing",
-                        location=item.get("location") or location or "Worldwide",
+                        location=item_loc or detect_gulf_location(f"{title} {snippet}") or location,
                         source="JoobleAPI",
                         apply_url=link,
-                        summary=item.get("snippet", ""),
+                        summary=snippet,
                         published_at=updated,
                     )
                 )
@@ -336,7 +398,7 @@ def fetch_adzuna() -> list[dict[str, Any]]:
                 params={
                     "app_id": app_id,
                     "app_key": app_key,
-                    "what": "rig electrician oil gas",
+                    "what": "oil gas electrician UAE Saudi Qatar Kuwait Oman Bahrain Middle East",
                     "results_per_page": 20,
                     "max_days_old": MAX_JOB_AGE_DAYS,
                 },
@@ -349,16 +411,20 @@ def fetch_adzuna() -> list[dict[str, Any]]:
                 title = item.get("title", "")
                 link = item.get("redirect_url", "")
                 created = item.get("created", "")
+                item_loc = clean_text((item.get("location") or {}).get("display_name", ""))
+                desc = clean_text(item.get("description", ""))
                 if not is_valid_job(title, link, created):
+                    continue
+                if not is_gulf_job(title, item_loc, "", desc):
                     continue
                 results.append(
                     build_job_record(
                         title=title,
                         company=(item.get("company") or {}).get("display_name", "Adzuna Listing"),
-                        location=(item.get("location") or {}).get("display_name", country.upper()),
+                        location=item_loc or detect_gulf_location(f"{title} {desc}"),
                         source="AdzunaAPI",
                         apply_url=link,
-                        summary=item.get("description", ""),
+                        summary=desc,
                         published_at=created,
                     )
                 )
@@ -371,16 +437,28 @@ def fetch_adzuna() -> list[dict[str, Any]]:
 
 def fetch_google_rss() -> list[dict[str, Any]]:
     queries = [
-        ("OilGasJobsRSS", '("rig electrician" OR "chief electrician" OR "electrical supervisor") (drilling OR oil OR gas) when:7d'),
-        ("OilGasJobsRSS", '(SCR OR VFD OR E&I) (drilling OR rig OR oilfield) when:7d'),
-        ("OilGasJobsRSS", '(Halliburton OR SLB OR Rigzone OR Nabors OR ADES) (electrician OR electrical) when:7d'),
-        ("LinkedInJobsRSS", 'site:linkedin.com/jobs ("rig electrician" OR "chief electrician" OR "electrical supervisor") (oil OR gas OR drilling) when:7d'),
+        (
+            "OilGasJobsRSS",
+            '("rig electrician" OR "chief electrician" OR "electrical supervisor" OR "E&I") (drilling OR oil OR gas OR offshore) (UAE OR "Abu Dhabi" OR Dubai OR "Saudi Arabia" OR KSA OR Qatar OR Kuwait OR Oman OR Bahrain OR GCC OR "Middle East") when:7d',
+        ),
+        (
+            "OilGasJobsRSS",
+            '(SCR OR VFD OR PLC OR instrumentation OR ATEX) (drilling OR rig OR oilfield) (UAE OR Saudi OR Aramco OR ADNOC OR Qatar OR Kuwait OR Oman OR Bahrain OR "Middle East") when:7d',
+        ),
+        (
+            "OilGasJobsRSS",
+            '(ADNOC OR Aramco OR "Arabian Drilling" OR ADES OR SLB OR Halliburton OR Nabors) (electrician OR electrical OR drilling OR mechanic OR HSE) (UAE OR Saudi OR Qatar OR Kuwait OR Oman OR Bahrain OR Gulf OR "Middle East") when:7d',
+        ),
+        (
+            "LinkedInJobsRSS",
+            'site:linkedin.com/jobs ("rig electrician" OR "chief electrician" OR "electrical supervisor" OR "driller" OR "rig mechanic" OR "HSE") (oil OR gas OR drilling) (UAE OR "Saudi Arabia" OR Qatar OR Kuwait OR Oman OR Bahrain OR "Middle East") when:7d',
+        ),
     ]
     results: list[dict[str, Any]] = []
     session = get_session()
 
     for source_label, q in queries:
-        rss_url = f"https://news.google.com/rss/search?q={quote_plus(q)}&hl=en-US&gl=US&ceid=US:en"
+        rss_url = f"https://news.google.com/rss/search?q={quote_plus(q)}&hl=en-US&gl=AE&ceid=AE:en"
         try:
             resp = session.get(rss_url, headers=HEADERS, timeout=RSS_TIMEOUT)
             if resp.status_code != 200:
@@ -390,6 +468,7 @@ def fetch_google_rss() -> list[dict[str, Any]]:
                 raw_title = (item.findtext("title") or "").strip()
                 link = (item.findtext("link") or "").strip()
                 pub_date = (item.findtext("pubDate") or "").strip()
+                raw_desc = clean_text(item.findtext("description"))
                 company = (item.findtext("source") or "").strip() or "Oil & Gas Operator"
 
                 if " - " in raw_title and raw_title.endswith(company):
@@ -398,21 +477,26 @@ def fetch_google_rss() -> list[dict[str, Any]]:
                 if not is_valid_job(raw_title, link, pub_date):
                     continue
 
+                detected_loc = detect_gulf_location(f"{raw_title} {company} {raw_desc}")
+                if not is_gulf_job(raw_title, detected_loc, "", raw_desc):
+                    continue
+
+                summary = raw_desc if raw_desc else f"{raw_title} {company}"
                 results.append(
                     build_job_record(
                         title=raw_title,
                         company=company,
-                        location="Worldwide",
+                        location=detected_loc,
                         source=source_label,
                         apply_url=link,
-                        summary=f"{raw_title} {company}",
+                        summary=summary,
                         published_at=pub_date,
                     )
                 )
         except Exception as exc:
             print(f"[RSS] Error ({source_label}): {exc}")
 
-    print(f"[RSS] Collected {len(results)} valid jobs.")
+    print(f"[RSS] Collected {len(results)} valid Gulf jobs.")
     return results
 
 
@@ -421,6 +505,13 @@ def deduplicate_and_rank(jobs: list[dict[str, Any]]) -> list[dict[str, Any]]:
     unique: list[dict[str, Any]] = []
     for job in jobs:
         if job.get("match_score", 0) < MIN_MATCH_SCORE:
+            continue
+        if not is_gulf_job(
+            job.get("title", ""),
+            job.get("location", ""),
+            job.get("region", ""),
+            job.get("description", "") or job.get("summary", ""),
+        ):
             continue
         key = job["title"].lower().strip() + "|" + job["company"].lower().strip()
         if job["id"] in seen_ids or key in seen_ids:
