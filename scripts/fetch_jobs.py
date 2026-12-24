@@ -14,7 +14,7 @@ from pathlib import Path
 # ==========================================================
 JOOBLE_API_KEY = os.getenv("JOOBLE_API_KEY", "").strip()
 OUTPUT_PATH = Path("data/jobs.json")
-MIN_MATCH_SCORE = 70
+MIN_MATCH_SCORE = 95
 MAX_JOBS = 60
 
 # كلمات دول ومدن الخليج (إنجليزي + عربي)
