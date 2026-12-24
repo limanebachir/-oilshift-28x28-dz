@@ -1,286 +1,32 @@
 {
-  "updated_at": "2026-12-24T12:59:23Z",
+  "updated_at": "2026-12-24T15:38:22Z",
   "source": "github-actions",
-  "count": 11,
+  "count": 1,
   "jobs": [
     {
-      "id": "live_fc0658264fba",
-      "title": "Senior Electrical Designer at Cardinal Systems Integration — Alpharetta, GA | LinkedIn Jobs",
-      "company": "LinkedIn",
-      "location": "Worldwide",
-      "region": "Worldwide",
+      "id": "live_05c810568e96",
+      "title": "Hunting PLC (LSE:HTG) cuts 2026 EBITDA outlook to $128m-$133m as Middle East conflict weighs",
+      "company": "kalkine.co.uk",
+      "location": "Middle East",
+      "region": "Gulf",
       "rotation": "Full-Time",
-      "source": "LinkedInJobsRSS",
-      "match_score": 91,
+      "source": "OilGasJobsRSS",
+      "match_score": 85,
       "salary_range": "Competitive",
       "tags": [
-        "Electrical"
+        "PLC/SCADA"
       ],
-      "summary": "Senior Electrical Designer at Cardinal Systems Integration — Alpharetta, GA | LinkedIn Jobs LinkedIn",
-      "description": "Senior Electrical Designer at Cardinal Systems Integration — Alpharetta, GA | LinkedIn Jobs LinkedIn",
+      "summary": "Hunting PLC (LSE:HTG) cuts 2026 EBITDA outlook to $128m-$133m as Middle East conflict weighs kalkine.co.uk",
+      "description": "Hunting PLC (LSE:HTG) cuts 2026 EBITDA outlook to $128m-$133m as Middle East conflict weighs kalkine.co.uk",
       "tailored_bullets": [
-        "Direct experience aligned with the Senior Electrical Designer at Cardinal Systems Integration — Alpharetta, GA | LinkedIn Jobs role at LinkedIn covering Electrical.",
+        "Direct experience aligned with the Hunting PLC (LSE:HTG) cuts 2026 EBITDA outlook to $128m-$133m as Middle East conflict weighs role at kalkine.co.uk covering PLC/SCADA.",
         "19+ years of onshore drilling rig electrical maintenance, Ross Hill/NOV SCR & VFD, CAT 3512 generators, and PLC troubleshooting.",
         "Certified Ism-ATEX Level 2 (INERIS), HV/LV Electrical Habilitation, and HSE/PTW/LOTO procedures.",
         "Proven rotational shift execution and clear handover reporting (Full-Time)."
       ],
-      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Senior Electrical Designer at Cardinal Systems Integration — Alpharetta, GA | LinkedIn Jobs position (Worldwide | Full-Time). With 19+ years of field experience on onshore drilling rigs—currently serving as Electrical Supervisor—my background directly aligns with your requirements in Electrical.\n\nMy expertise includes troubleshooting Ross Hill and NOV SCR/VFD drilling drives, Caterpillar 3512 diesel generators, Kato alternators, Allen-Bradley PLCs, and Woodward governors under strict PTW, LOTO, and Ism-ATEX Level 2 standards.\n\nI would welcome the opportunity to discuss how I can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nLimane Bachir",
-      "apply_url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOVi1oeWJRUVBzVHNTN3NUXzJfZEk2blZnbUZRbXR3UmpYeUVJU285WjdXaW9ZZTl1b2pmSGE5Y0FKTzZNQUM3U3UtQ3NPc2hzbUFaMFNXMUdEUmhmS0ZwMmxxTFZuaWpkRlM4SjRRZjIxVFRNMmdvdXVGYTFKanFyOUQtR0pHWlY1Zkg0NE5hM0xOWXktdFlmdmRab01rM19OV3F4T0FoYw?oc=5",
-      "published_at": "Wed, 23 Dec 2026 00:34:18 GMT"
-    },
-    {
-      "id": "live_387c1bb1f96d",
-      "title": "Chief Electrician",
-      "company": "City of Boynton Beach",
-      "location": "Boynton Beach, FL",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "JoobleAPI",
-      "match_score": 91,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical"
-      ],
-      "summary": "...system upgrades; utilizes and modifies design blueprints.Oversees contracted electrical work; interacts and consults with contracted electricians and electrical engineers during proposal, planning, and installation phase of projects; approves design blueprints; inspects new...",
-      "description": "...system upgrades; utilizes and modifies design blueprints.Oversees contracted electrical work; interacts and consults with contracted electricians and electrical engineers during proposal, planning, and installation phase of projects; approves design blueprints; inspects new...",
-      "tailored_bullets": [
-        "Direct experience aligned with the Chief Electrician role at City of Boynton Beach covering Electrical.",
-        "19+ years of onshore drilling rig electrical maintenance, Ross Hill/NOV SCR & VFD, CAT 3512 generators, and PLC troubleshooting.",
-        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Electrical Habilitation, and HSE/PTW/LOTO procedures.",
-        "Proven rotational shift execution and clear handover reporting (Full-Time)."
-      ],
-      "cover_letter": "Dear Hiring Team at City of Boynton Beach,\n\nI am applying for the Chief Electrician position (Boynton Beach, FL | Full-Time). With 19+ years of field experience on onshore drilling rigs—currently serving as Electrical Supervisor—my background directly aligns with your requirements in Electrical.\n\nMy expertise includes troubleshooting Ross Hill and NOV SCR/VFD drilling drives, Caterpillar 3512 diesel generators, Kato alternators, Allen-Bradley PLCs, and Woodward governors under strict PTW, LOTO, and Ism-ATEX Level 2 standards.\n\nI would welcome the opportunity to discuss how I can contribute to City of Boynton Beach. Thank you for your consideration.\n\nBest regards,\nLimane Bachir",
-      "apply_url": "https://jooble.org/jdp/423678200605290749",
-      "published_at": "2026-12-23T00:00:00.0000000"
-    },
-    {
-      "id": "live_6a9b164ee405",
-      "title": "Electrical Supervisors (Foreman and Superintendent)",
-      "company": "Great Basin Industrial",
-      "location": "Wichita, KS",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "JoobleAPI",
-      "match_score": 91,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical"
-      ],
-      "summary": "... Electrical Supervisors (Foreman and Superintendents)We are seeking experienced Electrical Supervisors (Foreman and Superintendents) to lead an industrial electrical construction project in Wichita, Kansas. In these positions, you will lead skilled crews, coordinate field...",
-      "description": "... Electrical Supervisors (Foreman and Superintendents)We are seeking experienced Electrical Supervisors (Foreman and Superintendents) to lead an industrial electrical construction project in Wichita, Kansas. In these positions, you will lead skilled crews, coordinate field...",
-      "tailored_bullets": [
-        "Direct experience aligned with the Electrical Supervisors (Foreman and Superintendent) role at Great Basin Industrial covering Electrical.",
-        "19+ years of onshore drilling rig electrical maintenance, Ross Hill/NOV SCR & VFD, CAT 3512 generators, and PLC troubleshooting.",
-        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Electrical Habilitation, and HSE/PTW/LOTO procedures.",
-        "Proven rotational shift execution and clear handover reporting (Full-Time)."
-      ],
-      "cover_letter": "Dear Hiring Team at Great Basin Industrial,\n\nI am applying for the Electrical Supervisors (Foreman and Superintendent) position (Wichita, KS | Full-Time). With 19+ years of field experience on onshore drilling rigs—currently serving as Electrical Supervisor—my background directly aligns with your requirements in Electrical.\n\nMy expertise includes troubleshooting Ross Hill and NOV SCR/VFD drilling drives, Caterpillar 3512 diesel generators, Kato alternators, Allen-Bradley PLCs, and Woodward governors under strict PTW, LOTO, and Ism-ATEX Level 2 standards.\n\nI would welcome the opportunity to discuss how I can contribute to Great Basin Industrial. Thank you for your consideration.\n\nBest regards,\nLimane Bachir",
-      "apply_url": "https://jooble.org/jdp/-470734806833042283",
-      "published_at": "2026-12-22T00:00:00.0000000"
-    },
-    {
-      "id": "live_b570c2e65940",
-      "title": "Chief Electrician",
-      "company": "American Crystal Sugar",
-      "location": "East Grand Forks, MN",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "JoobleAPI",
-      "match_score": 91,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical"
-      ],
-      "summary": "... Chief Electrician$ 45.33/HourRotating 12hr shift scheduleBenefits Day One: Medical, Free Dental, 401K Match plus a Pension and More!The Chief Electrician will be responsible for planning, assigning, and assisting in all factory, agricultural, and operations maintenance...",
-      "description": "... Chief Electrician$ 45.33/HourRotating 12hr shift scheduleBenefits Day One: Medical, Free Dental, 401K Match plus a Pension and More!The Chief Electrician will be responsible for planning, assigning, and assisting in all factory, agricultural, and operations maintenance...",
-      "tailored_bullets": [
-        "Direct experience aligned with the Chief Electrician role at American Crystal Sugar covering Electrical.",
-        "19+ years of onshore drilling rig electrical maintenance, Ross Hill/NOV SCR & VFD, CAT 3512 generators, and PLC troubleshooting.",
-        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Electrical Habilitation, and HSE/PTW/LOTO procedures.",
-        "Proven rotational shift execution and clear handover reporting (Full-Time)."
-      ],
-      "cover_letter": "Dear Hiring Team at American Crystal Sugar,\n\nI am applying for the Chief Electrician position (East Grand Forks, MN | Full-Time). With 19+ years of field experience on onshore drilling rigs—currently serving as Electrical Supervisor—my background directly aligns with your requirements in Electrical.\n\nMy expertise includes troubleshooting Ross Hill and NOV SCR/VFD drilling drives, Caterpillar 3512 diesel generators, Kato alternators, Allen-Bradley PLCs, and Woodward governors under strict PTW, LOTO, and Ism-ATEX Level 2 standards.\n\nI would welcome the opportunity to discuss how I can contribute to American Crystal Sugar. Thank you for your consideration.\n\nBest regards,\nLimane Bachir",
-      "apply_url": "https://jooble.org/jdp/-5644147221115078259",
-      "published_at": "2026-12-22T00:00:00.0000000"
-    },
-    {
-      "id": "live_eb3d23c9074c",
-      "title": "Oilfield Electrician Apprentice",
-      "company": "R2Q Operating LLC",
-      "location": "Iowa Park, TX",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "JoobleAPI",
-      "match_score": 90,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical",
-        "SCR/VFD",
-        "Oil & Gas"
-      ],
-      "summary": "...Oilfield Electrician ApprenticeEOE Statement: We are an equal employment opportunity employer. All qualified applicants will receive consideration... ...status or any other characteristic protected by law.Category: Oil & Gas ProductionDescription: Oilfield Apprentice Electrici",
-      "description": "...Oilfield Electrician ApprenticeEOE Statement: We are an equal employment opportunity employer. All qualified applicants will receive consideration... ...status or any other characteristic protected by law.Category: Oil & Gas ProductionDescription: Oilfield Apprentice Electrician Job...",
-      "tailored_bullets": [
-        "Direct experience aligned with the Oilfield Electrician Apprentice role at R2Q Operating LLC covering Electrical, SCR/VFD, Oil & Gas.",
-        "19+ years of onshore drilling rig electrical maintenance, Ross Hill/NOV SCR & VFD, CAT 3512 generators, and PLC troubleshooting.",
-        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Electrical Habilitation, and HSE/PTW/LOTO procedures.",
-        "Proven rotational shift execution and clear handover reporting (Full-Time)."
-      ],
-      "cover_letter": "Dear Hiring Team at R2Q Operating LLC,\n\nI am applying for the Oilfield Electrician Apprentice position (Iowa Park, TX | Full-Time). With 19+ years of field experience on onshore drilling rigs—currently serving as Electrical Supervisor—my background directly aligns with your requirements in Electrical, SCR/VFD, Oil & Gas.\n\nMy expertise includes troubleshooting Ross Hill and NOV SCR/VFD drilling drives, Caterpillar 3512 diesel generators, Kato alternators, Allen-Bradley PLCs, and Woodward governors under strict PTW, LOTO, and Ism-ATEX Level 2 standards.\n\nI would welcome the opportunity to discuss how I can contribute to R2Q Operating LLC. Thank you for your consideration.\n\nBest regards,\nLimane Bachir",
-      "apply_url": "https://jooble.org/jdp/-7893149822431841253",
-      "published_at": "2026-12-22T00:00:00.0000000"
-    },
-    {
-      "id": "live_108194146157",
-      "title": "Offshore Industrial Rig Electrician",
-      "company": "Quality Companies",
-      "location": "San Francisco, CA",
-      "region": "Worldwide",
-      "rotation": "Offshore Shift",
-      "source": "JoobleAPI",
-      "match_score": 90,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical",
-        "Drilling",
-        "Offshore"
-      ],
-      "summary": "...Offshore Industrial Rig ElectricianJob Title: Offshore Industrial Rig ElectricianLocation: Overseas, South AmericaSchedule: 28 &28Zadok Technologies is accepting résumés for a Rig Electrician. The Electrician shall be knowledgeable and have experience in installation,...",
-      "description": "...Offshore Industrial Rig ElectricianJob Title: Offshore Industrial Rig ElectricianLocation: Overseas, South AmericaSchedule: 28 &28Zadok Technologies is accepting résumés for a Rig Electrician. The Electrician shall be knowledgeable and have experience in installation,...",
-      "tailored_bullets": [
-        "Direct experience aligned with the Offshore Industrial Rig Electrician role at Quality Companies covering Electrical, Drilling, Offshore.",
-        "19+ years of onshore drilling rig electrical maintenance, Ross Hill/NOV SCR & VFD, CAT 3512 generators, and PLC troubleshooting.",
-        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Electrical Habilitation, and HSE/PTW/LOTO procedures.",
-        "Proven rotational shift execution and clear handover reporting (Offshore Shift)."
-      ],
-      "cover_letter": "Dear Hiring Team at Quality Companies,\n\nI am applying for the Offshore Industrial Rig Electrician position (San Francisco, CA | Offshore Shift). With 19+ years of field experience on onshore drilling rigs—currently serving as Electrical Supervisor—my background directly aligns with your requirements in Electrical, Drilling, Offshore.\n\nMy expertise includes troubleshooting Ross Hill and NOV SCR/VFD drilling drives, Caterpillar 3512 diesel generators, Kato alternators, Allen-Bradley PLCs, and Woodward governors under strict PTW, LOTO, and Ism-ATEX Level 2 standards.\n\nI would welcome the opportunity to discuss how I can contribute to Quality Companies. Thank you for your consideration.\n\nBest regards,\nLimane Bachir",
-      "apply_url": "https://jooble.org/jdp/2646917308093957528",
-      "published_at": "2026-12-22T00:00:00.0000000"
-    },
-    {
-      "id": "live_64e70898aaf7",
-      "title": "Electrical Supervisor MEI | Spark North East Link Project",
-      "company": "LinkedIn Australia",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "LinkedInJobsRSS",
-      "match_score": 91,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical"
-      ],
-      "summary": "Electrical Supervisor MEI | Spark North East Link Project LinkedIn Australia",
-      "description": "Electrical Supervisor MEI | Spark North East Link Project LinkedIn Australia",
-      "tailored_bullets": [
-        "Direct experience aligned with the Electrical Supervisor MEI | Spark North East Link Project role at LinkedIn Australia covering Electrical.",
-        "19+ years of onshore drilling rig electrical maintenance, Ross Hill/NOV SCR & VFD, CAT 3512 generators, and PLC troubleshooting.",
-        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Electrical Habilitation, and HSE/PTW/LOTO procedures.",
-        "Proven rotational shift execution and clear handover reporting (Full-Time)."
-      ],
-      "cover_letter": "Dear Hiring Team at LinkedIn Australia,\n\nI am applying for the Electrical Supervisor MEI | Spark North East Link Project position (Worldwide | Full-Time). With 19+ years of field experience on onshore drilling rigs—currently serving as Electrical Supervisor—my background directly aligns with your requirements in Electrical.\n\nMy expertise includes troubleshooting Ross Hill and NOV SCR/VFD drilling drives, Caterpillar 3512 diesel generators, Kato alternators, Allen-Bradley PLCs, and Woodward governors under strict PTW, LOTO, and Ism-ATEX Level 2 standards.\n\nI would welcome the opportunity to discuss how I can contribute to LinkedIn Australia. Thank you for your consideration.\n\nBest regards,\nLimane Bachir",
-      "apply_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVlQ2WHhxN0ZQcmhoX3pCNGdGSVhvX0w3UjRmRUctSnIwOWFnMEM3Q1dZMlI4blpIYTAzdzBsMEtlNnBDdDZjMVVJc2s5dXVPZ1RjRjJhclV5Zm1oMVhOQXkwdDNDVEJ6WkwwMGo3UXdXTHhQVHloNFRyUlpfVkMweVEzTS11bUpveGZYN3ROUlNEMnFEOGRCZjZqZ2llOUg3UF9KdFpNeFNiSERISy1oVXFvcENuOGdpZ1lR?oc=5",
-      "published_at": "Mon, 21 Dec 2026 10:24:21 GMT"
-    },
-    {
-      "id": "live_22cc0a387b3f",
-      "title": "Lead Electrical Engineer at Carbon — Llanelli, Wales, United Kingdom | LinkedIn Jobs",
-      "company": "LinkedIn",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "LinkedInJobsRSS",
-      "match_score": 91,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical"
-      ],
-      "summary": "Lead Electrical Engineer at Carbon — Llanelli, Wales, United Kingdom | LinkedIn Jobs LinkedIn",
-      "description": "Lead Electrical Engineer at Carbon — Llanelli, Wales, United Kingdom | LinkedIn Jobs LinkedIn",
-      "tailored_bullets": [
-        "Direct experience aligned with the Lead Electrical Engineer at Carbon — Llanelli, Wales, United Kingdom | LinkedIn Jobs role at LinkedIn covering Electrical.",
-        "19+ years of onshore drilling rig electrical maintenance, Ross Hill/NOV SCR & VFD, CAT 3512 generators, and PLC troubleshooting.",
-        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Electrical Habilitation, and HSE/PTW/LOTO procedures.",
-        "Proven rotational shift execution and clear handover reporting (Full-Time)."
-      ],
-      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Lead Electrical Engineer at Carbon — Llanelli, Wales, United Kingdom | LinkedIn Jobs position (Worldwide | Full-Time). With 19+ years of field experience on onshore drilling rigs—currently serving as Electrical Supervisor—my background directly aligns with your requirements in Electrical.\n\nMy expertise includes troubleshooting Ross Hill and NOV SCR/VFD drilling drives, Caterpillar 3512 diesel generators, Kato alternators, Allen-Bradley PLCs, and Woodward governors under strict PTW, LOTO, and Ism-ATEX Level 2 standards.\n\nI would welcome the opportunity to discuss how I can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nLimane Bachir",
-      "apply_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPeGNveWV3UHMzd19PdXNMSWVjMTZyZUJkLUoxQXJWemxoRG5tODhCU0kyaXhydzhWWHJOY2ZKYkYzRjVKNmxCa2ZmbEdwRVRDazZOem4tblhtQ3I3Qnl5NGR3ZG9qc2NWWTVENnBPUGN2emlMUU9VQUVzdHpkNVN3M3BZOEw3UQ?oc=5",
-      "published_at": "Sun, 20 Dec 2026 04:03:30 GMT"
-    },
-    {
-      "id": "live_cd7f77e056b9",
-      "title": "Lead Industrial Electrician / Electrical Supervisor",
-      "company": "ezHIRE",
-      "location": "Tampa, FL",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "JoobleAPI",
-      "match_score": 91,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical"
-      ],
-      "summary": "...Lead Industrial Electrician / Electrical Supervisor Employment : Full-time, on-site Specialty : Industrial Electrical Maintenance Industry : Transportation & Logistics – Terminal/Port Operations Location : Tampa Bay, FL We are recruiting a Lead Industrial...",
-      "description": "...Lead Industrial Electrician / Electrical Supervisor Employment : Full-time, on-site Specialty : Industrial Electrical Maintenance Industry : Transportation & Logistics – Terminal/Port Operations Location : Tampa Bay, FL We are recruiting a Lead Industrial...",
-      "tailored_bullets": [
-        "Direct experience aligned with the Lead Industrial Electrician / Electrical Supervisor role at ezHIRE covering Electrical.",
-        "19+ years of onshore drilling rig electrical maintenance, Ross Hill/NOV SCR & VFD, CAT 3512 generators, and PLC troubleshooting.",
-        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Electrical Habilitation, and HSE/PTW/LOTO procedures.",
-        "Proven rotational shift execution and clear handover reporting (Full-Time)."
-      ],
-      "cover_letter": "Dear Hiring Team at ezHIRE,\n\nI am applying for the Lead Industrial Electrician / Electrical Supervisor position (Tampa, FL | Full-Time). With 19+ years of field experience on onshore drilling rigs—currently serving as Electrical Supervisor—my background directly aligns with your requirements in Electrical.\n\nMy expertise includes troubleshooting Ross Hill and NOV SCR/VFD drilling drives, Caterpillar 3512 diesel generators, Kato alternators, Allen-Bradley PLCs, and Woodward governors under strict PTW, LOTO, and Ism-ATEX Level 2 standards.\n\nI would welcome the opportunity to discuss how I can contribute to ezHIRE. Thank you for your consideration.\n\nBest regards,\nLimane Bachir",
-      "apply_url": "https://jooble.org/jdp/-4902584203902921405",
-      "published_at": "2026-12-19T00:00:00.0000000"
-    },
-    {
-      "id": "live_2a6d6e695b78",
-      "title": "Electrical Supervisor at TipTopJob — Swindon, England, United Kingdom | LinkedIn Jobs",
-      "company": "LinkedIn",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "LinkedInJobsRSS",
-      "match_score": 91,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical"
-      ],
-      "summary": "Electrical Supervisor at TipTopJob — Swindon, England, United Kingdom | LinkedIn Jobs LinkedIn",
-      "description": "Electrical Supervisor at TipTopJob — Swindon, England, United Kingdom | LinkedIn Jobs LinkedIn",
-      "tailored_bullets": [
-        "Direct experience aligned with the Electrical Supervisor at TipTopJob — Swindon, England, United Kingdom | LinkedIn Jobs role at LinkedIn covering Electrical.",
-        "19+ years of onshore drilling rig electrical maintenance, Ross Hill/NOV SCR & VFD, CAT 3512 generators, and PLC troubleshooting.",
-        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Electrical Habilitation, and HSE/PTW/LOTO procedures.",
-        "Proven rotational shift execution and clear handover reporting (Full-Time)."
-      ],
-      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Electrical Supervisor at TipTopJob — Swindon, England, United Kingdom | LinkedIn Jobs position (Worldwide | Full-Time). With 19+ years of field experience on onshore drilling rigs—currently serving as Electrical Supervisor—my background directly aligns with your requirements in Electrical.\n\nMy expertise includes troubleshooting Ross Hill and NOV SCR/VFD drilling drives, Caterpillar 3512 diesel generators, Kato alternators, Allen-Bradley PLCs, and Woodward governors under strict PTW, LOTO, and Ism-ATEX Level 2 standards.\n\nI would welcome the opportunity to discuss how I can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nLimane Bachir",
-      "apply_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOMnFkcTd3QVlpbHpUcW9BNDlGdHQ2MmQ5RDdtc2FYNHlJZVdrSFhjZTNNa1AxWWJiRDdpNWROckxSTDd5OFdZenZGTHZTWnBuMmx2MTlmbTFyQmhMRXlvc3FwaFlGRE1LUXR6WDVjRnlCUHd6LXlzMUZTWEhNRGctMWM4OFpKQQ?oc=5",
-      "published_at": "Fri, 18 Dec 2026 12:57:58 GMT"
-    },
-    {
-      "id": "live_1e7af8fa4f86",
-      "title": "Electrical Supervisor – Beacon Pacific – MODU International",
-      "company": "LinkedIn",
-      "location": "Worldwide",
-      "region": "Worldwide",
-      "rotation": "Full-Time",
-      "source": "LinkedInJobsRSS",
-      "match_score": 91,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical"
-      ],
-      "summary": "Electrical Supervisor – Beacon Pacific – MODU International LinkedIn",
-      "description": "Electrical Supervisor – Beacon Pacific – MODU International LinkedIn",
-      "tailored_bullets": [
-        "Direct experience aligned with the Electrical Supervisor – Beacon Pacific – MODU International role at LinkedIn covering Electrical.",
-        "19+ years of onshore drilling rig electrical maintenance, Ross Hill/NOV SCR & VFD, CAT 3512 generators, and PLC troubleshooting.",
-        "Certified Ism-ATEX Level 2 (INERIS), HV/LV Electrical Habilitation, and HSE/PTW/LOTO procedures.",
-        "Proven rotational shift execution and clear handover reporting (Full-Time)."
-      ],
-      "cover_letter": "Dear Hiring Team at LinkedIn,\n\nI am applying for the Electrical Supervisor – Beacon Pacific – MODU International position (Worldwide | Full-Time). With 19+ years of field experience on onshore drilling rigs—currently serving as Electrical Supervisor—my background directly aligns with your requirements in Electrical.\n\nMy expertise includes troubleshooting Ross Hill and NOV SCR/VFD drilling drives, Caterpillar 3512 diesel generators, Kato alternators, Allen-Bradley PLCs, and Woodward governors under strict PTW, LOTO, and Ism-ATEX Level 2 standards.\n\nI would welcome the opportunity to discuss how I can contribute to LinkedIn. Thank you for your consideration.\n\nBest regards,\nLimane Bachir",
-      "apply_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNUVdQUEVDbGo5TVJkUUZiblNmck1IX1JmRUxoQUdBNGp3VFdPQWVtMHFiT2ZYZENWOVF1N3BCZEt4dEkxLWpjemxTTXRlWTNkOXFaWUpnb19YbDVPbmM2dFo1dEZNRDVBS21CN0Q2STNYOE9ZR3dJVng5TmZnMm5ac2U4eGFNRFgzWld5d0ZVZWhhMjZSb29YbGdlemdoNUkxSmtDWmRyYW54WDNTZDRKN09PSHozRk8tSVp2Nk53MTdQMnVwQzVfMHJOcEJyT0V1OWJyOVN6WQ?oc=5",
-      "published_at": "Fri, 18 Dec 2026 11:31:10 GMT"
+      "cover_letter": "Dear Hiring Team at kalkine.co.uk,\n\nI am applying for the Hunting PLC (LSE:HTG) cuts 2026 EBITDA outlook to $128m-$133m as Middle East conflict weighs position (Middle East | Full-Time). With 19+ years of field experience on onshore drilling rigs—currently serving as Electrical Supervisor—my background directly aligns with your requirements in PLC/SCADA.\n\nMy expertise includes troubleshooting Ross Hill and NOV SCR/VFD drilling drives, Caterpillar 3512 diesel generators, Kato alternators, Allen-Bradley PLCs, and Woodward governors under strict PTW, LOTO, and Ism-ATEX Level 2 standards.\n\nI would welcome the opportunity to discuss how I can contribute to kalkine.co.uk. Thank you for your consideration.\n\nBest regards,\nLimane Bachir",
+      "apply_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOVm1YMjRMZXA4bjM5Q3ZUTHhHQXZrcHV3UHA2N3FhRkgweEVDNVhBV0JhS1FiU3NaRkkyUUVlQVI1XzBQTl9UMTZadjBFYU54UFZwZ3E3ZTVHUnI0ZGF2am1qNVVoOTdRdnlEbWowbVRRa0o1YzIxVWdCUnNIcENnWHdfVFBvUWozU3Eta0NDN0FhNmQ5dWdnWXI0bFNWZGhnamVGZGJneW9hVXFzdlhpdG9KUWVqeUxMaW8tbjdn?oc=5",
+      "published_at": "Mon, 21 Dec 2026 10:37:00 GMT"
     }
   ]
 }
