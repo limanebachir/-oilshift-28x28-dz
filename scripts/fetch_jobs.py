@@ -135,7 +135,88 @@ def compute_match_score(title: str, description: str) -> int:
         "atex",
         "e&i",
         "adnoc",
-        "aram
+        "aramco",
+        "koc",
+        "knpc",
+        "kgoc",
+        "qatarenergy",
+        "pdo",
+        "oq",
+        "ades",
+        "nabors",
+        "kuwait drilling",
+        "arabian drilling",
+        "slb",
+        "schlumberger",
+        "halliburton",
+        "baker hughes",
+        "weatherford",
+        "worley",
+        "wood",
+        "mcdermott",
+        "halian",
+        "حفر",
+        "منصات",
+        "الحفر البري",
+        "الحفر الأرضي",
+        "نفط",
+        "بترول",
+        "أرامكو",
+        "أدنوك",
+    ]
+    if not any(r in text for r in exact_roles):
+        return 60
+    hits = sum(1 for k in rig_oil_keywords if k in text)
+    if hits >= 2:
+        score = 96
+    elif hits == 1:
+        score = 95
+    else:
+        score = 90
+    return min(score + min(hits, 2), 98)
+
+
+def strip_html(raw: str) -> str:
+    return re.sub(r"<[^>]+>", " ", raw or "").replace("&nbsp;", " ").strip()
+
+
+def extract_tags(text: str) -> list:
+    low = text.lower()
+    tags = []
+    for label, kw in [
+        ("Electrical", ["electrical", "electrician", "كهرباء", "كهربائي"]),
+        ("Drilling", ["drilling", "rig", "حفر", "منصات"]),
+        ("Oil & Gas", ["oil", "gas", "نفط", "بترول"]),
+        ("E&I", ["e&i", "instrumentation"]),
+        ("SCR/VFD", ["scr", "vfd"]),
+        ("ATEX", ["atex"]),
+        ("PLC", ["plc", "scada"]),
+    ]:
+        if any(k in low for k in kw):
+            tags.append(label)
+    return tags or ["Electrical"]
+
+
+def detect_source(url: str, fallback: str = "Web") -> str:
+    low = url.lower()
+    if "linkedin.com" in low:
+        return "LinkedIn"
+    if "rigzone.com" in low:
+        return "Rigzone"
+    if "bayt.com" in low:
+        return "Bayt"
+    if "tanqeeb.com" in low:
+        return "Tanqeeb"
+    if "gulftalent.com" in low:
+        return "GulfTalent"
+    if "naukrigulf.com" in low:
+        return "NaukriGulf"
+    if "energyjobline.com" in low:
+        return "EnergyJobline"
+    return fallback
+
+
+
 def make_job_record(
     title: str,
     company: str,
