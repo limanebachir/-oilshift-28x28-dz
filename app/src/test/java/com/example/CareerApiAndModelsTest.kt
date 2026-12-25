@@ -295,4 +295,80 @@ class CareerApiAndModelsTest {
         assertEquals(Long.MIN_VALUE, LiveJobFeedProcessor.parsePublishedAtEpochMillis(""))
         assertEquals(Long.MIN_VALUE, LiveJobFeedProcessor.parsePublishedAtEpochMillis("invalid"))
     }
+
+    @Test
+    fun careerTextFormatter_contactHeaderAndSignature_handleOptionalFieldsAndAvoidDuplicates() {
+        val fullHeader = CareerTextFormatter.buildCvContactHeader(
+            candidateName = "Limane Bachir",
+            email = "limane@outlook.com",
+            linkedInUrl = "https://linkedin.com/in/limanebachir"
+        )
+        assertEquals(
+            "Limane Bachir\nEmail: limane@outlook.com | LinkedIn: https://linkedin.com/in/limanebachir",
+            fullHeader
+        )
+
+        val emailOnlyHeader = CareerTextFormatter.buildCvContactHeader(
+            candidateName = "Limane Bachir",
+            email = "limane@gmail.com",
+            linkedInUrl = ""
+        )
+        assertEquals("Limane Bachir\nEmail: limane@gmail.com", emailOnlyHeader)
+
+        val base = "Best regards,\nLimane Bachir"
+        val signedOnce = CareerTextFormatter.appendContactSignature(
+            base,
+            "limane@outlook.com",
+            "https://linkedin.com/in/limanebachir"
+        )
+        val signedTwice = CareerTextFormatter.appendContactSignature(
+            signedOnce,
+            "limane@outlook.com",
+            "https://linkedin.com/in/limanebachir"
+        )
+        assertEquals(
+            "Best regards,\nLimane Bachir\nEmail: limane@outlook.com\nLinkedIn: https://linkedin.com/in/limanebachir",
+            signedOnce
+        )
+        assertEquals(signedOnce, signedTwice)
+    }
+
+    @Test
+    fun careerTextFormatter_resolvesRecruiterEmailAndBuildsMailtoUri() {
+        fun sampleJob(recruiterEmail: String = "", applyUrl: String = "", summary: String = "") = JobMatch(
+            id = "j1",
+            title = "Rig Electrician",
+            company = "ADNOC Drilling",
+            location = "Abu Dhabi, UAE",
+            rotation = "28/28",
+            source = "Direct",
+            matchScore = 95,
+            salaryRange = "Competitive",
+            tags = listOf("Electrical"),
+            summary = summary,
+            tailoredBullets = emptyList(),
+            coverLetter = "",
+            applyUrl = applyUrl,
+            recruiterEmail = recruiterEmail
+        )
+
+        assertEquals("hr@adnoc.ae", CareerTextFormatter.resolveRecruiterEmail(sampleJob(recruiterEmail = "hr@adnoc.ae")))
+        assertEquals(
+            "jobs@aramco.com",
+            CareerTextFormatter.resolveRecruiterEmail(sampleJob(applyUrl = "mailto:jobs@aramco.com?subject=Test"))
+        )
+        assertEquals(
+            "recruiter@slb.com",
+            CareerTextFormatter.resolveRecruiterEmail(sampleJob(summary = "Send CV to recruiter@slb.com today."))
+        )
+        assertEquals("", CareerTextFormatter.resolveRecruiterEmail(sampleJob(applyUrl = "https://linkedin.com/jobs/123")))
+
+        val mailto = CareerTextFormatter.buildMailtoUriString(
+            recruiterEmail = "hr@adnoc.ae",
+            subject = "Application: Rig Electrician",
+            body = "Hello team,\nEmail: me@outlook.com"
+        )
+        assertTrue(mailto.startsWith("mailto:hr@adnoc.ae?subject=Application%3A%20Rig%20Electrician&body="))
+        assertFalse(mailto.contains("+"))
+    }
 }

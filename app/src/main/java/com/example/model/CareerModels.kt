@@ -179,6 +179,7 @@ object CareerSkillPresets {
 data class CareerProfile(
     val fullName: String = "",
     val email: String = "",
+    val linkedInUrl: String = "",
     val specialty: String = "",
     val yearsExperience: String = "",
     val selectedSkills: Set<String> = setOf("H2S", "Onshore", "28/28 Rotation"),
@@ -203,7 +204,8 @@ data class JobMatch(
     val coverLetter: String,
     val applyUrl: String = "",
     val publishedAt: String = "",
-    val region: String = ""
+    val region: String = "",
+    val recruiterEmail: String = ""
 )
 
 data class ApplicationRecord(
@@ -580,6 +582,8 @@ object CareerSampleData {
                 tailoredBullets = t.bullets(expYears, skillsText),
                 coverLetter = buildCoverLetter(
                     candidateName = candidateName,
+                    email = profile.email,
+                    linkedInUrl = profile.linkedInUrl,
                     company = t.company,
                     role = t.title,
                     location = t.location,
@@ -649,6 +653,8 @@ object CareerSampleData {
 
     private fun buildCoverLetter(
         candidateName: String,
+        email: String = "",
+        linkedInUrl: String = "",
         company: String,
         role: String,
         location: String,
@@ -667,7 +673,7 @@ object CareerSampleData {
         } else {
             "$company's"
         }
-        return """
+        val base = """
 $greeting
 
 I am writing to express my strong interest in the $role position based in $location ($rotation rotation). With over $expYears years of hands-on oilfield experience, I bring disciplined operational reliability, strong safety awareness, and consistent field performance under demanding conditions.
@@ -681,6 +687,7 @@ Thank you for your time and consideration. Please find my tailored CV highlights
 Best regards,
 $candidateName
 """.trimIndent()
+        return CareerTextFormatter.appendContactSignature(base, email, linkedInUrl)
     }
 }
 
@@ -732,27 +739,37 @@ object CareerTextFormatter {
         }
     }
 
-    fun sanitizeCoverLetter(coverLetter: String, company: String, candidateName: String): String {
+    private val EMAIL_REGEX = Regex("""[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}""")
+
+    fun sanitizeCoverLetter(
+        coverLetter: String,
+        company: String,
+        candidateName: String,
+        email: String = "",
+        linkedInUrl: String = ""
+    ): String {
         val withCandidate = coverLetter.replace("OilShift Candidate", candidateName)
         val trimmedCompany = company.trim()
-        if (withCandidate.isBlank() || !isJobBoardName(trimmedCompany) || trimmedCompany.isEmpty()) {
-            return withCandidate
+        val cleaned = if (withCandidate.isBlank() || !isJobBoardName(trimmedCompany) || trimmedCompany.isEmpty()) {
+            withCandidate
+        } else {
+            val escapedCompany = Regex.escape(trimmedCompany)
+            val greetingPattern = Regex("""Dear Hiring Team at\s+$escapedCompany\s*,""", RegexOption.IGNORE_CASE)
+            val contributePattern = Regex("""contribute to\s+$escapedCompany(?=[.,;:!\s]|$)""", RegexOption.IGNORE_CASE)
+            val supportsPattern = Regex("""(supports?)\s+$escapedCompany's""", RegexOption.IGNORE_CASE)
+            val roleAtPattern = Regex("""\s+at\s+$escapedCompany(?=[.,;:!\s]|$)""", RegexOption.IGNORE_CASE)
+            val multiSpaces = Regex(""" {2,}""")
+
+            withCandidate
+                .replace(greetingPattern, "Dear Hiring Team,")
+                .replace(contributePattern, "contribute to your organization")
+                .replace(supportsPattern, "$1 your organization's")
+                .replace(roleAtPattern, "")
+                .replace(multiSpaces, " ")
+                .trim()
         }
-
-        val escapedCompany = Regex.escape(trimmedCompany)
-        val greetingPattern = Regex("""Dear Hiring Team at\s+$escapedCompany\s*,""", RegexOption.IGNORE_CASE)
-        val contributePattern = Regex("""contribute to\s+$escapedCompany(?=[.,;:!\s]|$)""", RegexOption.IGNORE_CASE)
-        val supportsPattern = Regex("""(supports?)\s+$escapedCompany's""", RegexOption.IGNORE_CASE)
-        val roleAtPattern = Regex("""\s+at\s+$escapedCompany(?=[.,;:!\s]|$)""", RegexOption.IGNORE_CASE)
-        val multiSpaces = Regex(""" {2,}""")
-
-        return withCandidate
-            .replace(greetingPattern, "Dear Hiring Team,")
-            .replace(contributePattern, "contribute to your organization")
-            .replace(supportsPattern, "$1 your organization's")
-            .replace(roleAtPattern, "")
-            .replace(multiSpaces, " ")
-            .trim()
+        if (cleaned.isBlank()) return ""
+        return appendContactSignature(cleaned, email, linkedInUrl)
     }
 
     fun buildDefaultCoverLetter(
@@ -762,11 +779,86 @@ object CareerTextFormatter {
         rotation: String,
         expYears: String,
         skillsText: String,
-        candidateName: String
+        candidateName: String,
+        email: String = "",
+        linkedInUrl: String = ""
     ): String {
         val greeting = if (isJobBoardName(company)) "Dear Hiring Team," else "Dear Hiring Team at $company,"
         val target = if (isJobBoardName(company)) "your organization" else company.trim()
-        return "$greeting\n\nI am writing to apply for the $roleTitle role ($location | $rotation). With $expYears+ years of Oil & Gas and industrial experience covering $skillsText, I would welcome the opportunity to contribute to $target.\n\nBest regards,\n$candidateName"
+        val base = "$greeting\n\nI am writing to apply for the $roleTitle role ($location | $rotation). With $expYears+ years of Oil & Gas and industrial experience covering $skillsText, I would welcome the opportunity to contribute to $target.\n\nBest regards,\n$candidateName"
+        return appendContactSignature(base, email, linkedInUrl)
+    }
+
+    fun appendContactSignature(
+        coverLetter: String,
+        email: String,
+        linkedInUrl: String
+    ): String {
+        val trimmedEmail = email.trim()
+        val trimmedLinkedIn = linkedInUrl.trim()
+        val lines = mutableListOf<String>()
+        if (trimmedEmail.isNotEmpty() && !coverLetter.contains(trimmedEmail, ignoreCase = true)) {
+            lines.add("Email: $trimmedEmail")
+        }
+        if (trimmedLinkedIn.isNotEmpty() && !coverLetter.contains(trimmedLinkedIn, ignoreCase = true)) {
+            lines.add("LinkedIn: $trimmedLinkedIn")
+        }
+        return if (lines.isEmpty()) {
+            coverLetter.trimEnd()
+        } else {
+            coverLetter.trimEnd() + "\n" + lines.joinToString("\n")
+        }
+    }
+
+    fun buildCvContactHeader(
+        candidateName: String,
+        email: String,
+        linkedInUrl: String
+    ): String {
+        val lines = mutableListOf<String>()
+        val name = candidateName.trim()
+        if (name.isNotEmpty()) lines.add(name)
+        val contactParts = buildList {
+            email.trim().takeIf { it.isNotEmpty() }?.let { add("Email: $it") }
+            linkedInUrl.trim().takeIf { it.isNotEmpty() }?.let { add("LinkedIn: $it") }
+        }
+        if (contactParts.isNotEmpty()) {
+            lines.add(contactParts.joinToString(" | "))
+        }
+        return lines.joinToString("\n")
+    }
+
+    fun extractEmailAddress(raw: String): String {
+        val trimmed = raw.trim()
+        if (trimmed.isEmpty()) return ""
+        val candidate = if (trimmed.startsWith("mailto:", ignoreCase = true)) {
+            trimmed.substringAfter(':').substringBefore('?')
+        } else {
+            trimmed
+        }
+        return EMAIL_REGEX.find(candidate)?.value.orEmpty()
+    }
+
+    fun resolveRecruiterEmail(job: JobMatch): String {
+        return extractEmailAddress(job.recruiterEmail)
+            .ifBlank {
+                if (job.applyUrl.trim().startsWith("mailto:", ignoreCase = true)) {
+                    extractEmailAddress(job.applyUrl)
+                } else {
+                    ""
+                }
+            }
+            .ifBlank { extractEmailAddress(job.summary) }
+    }
+
+    fun buildMailtoUriString(
+        recruiterEmail: String,
+        subject: String,
+        body: String
+    ): String {
+        val encodedSubject = java.net.URLEncoder.encode(subject, "UTF-8").replace("+", "%20")
+        val encodedBody = java.net.URLEncoder.encode(body, "UTF-8").replace("+", "%20")
+        return "mailto:${recruiterEmail.trim()}?subject=$encodedSubject&body=$encodedBody"
     }
 }
 

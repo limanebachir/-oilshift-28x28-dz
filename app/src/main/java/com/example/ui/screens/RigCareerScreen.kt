@@ -48,6 +48,7 @@ import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Engineering
+import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Notes
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.WorkHistory
@@ -157,6 +158,7 @@ fun RigCareerScreen(
                     },
                     onFullNameChange = viewModel::updateFullName,
                     onEmailChange = viewModel::updateEmail,
+                    onLinkedInUrlChange = viewModel::updateLinkedInUrl,
                     onSpecialtyChange = viewModel::updateSpecialty,
                     onYearsChange = viewModel::updateYearsExperience,
                     onToggleSkill = viewModel::toggleSkill,
@@ -414,6 +416,7 @@ private fun ProfileWizardStep(
     onBack: () -> Unit,
     onFullNameChange: (String) -> Unit,
     onEmailChange: (String) -> Unit,
+    onLinkedInUrlChange: (String) -> Unit,
     onSpecialtyChange: (String) -> Unit,
     onYearsChange: (String) -> Unit,
     onToggleSkill: (String) -> Unit,
@@ -511,6 +514,7 @@ private fun ProfileWizardStep(
                             value = profile.email,
                             onValueChange = onEmailChange,
                             label = { Text(strings.careerEmailLabel) },
+                            placeholder = { Text(strings.careerEmailPlaceholder) },
                             leadingIcon = { Icon(Icons.Outlined.Email, contentDescription = null) },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
@@ -518,6 +522,19 @@ private fun ProfileWizardStep(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .testTag("career_email_input")
+                        )
+                        OutlinedTextField(
+                            value = profile.linkedInUrl,
+                            onValueChange = onLinkedInUrlChange,
+                            label = { Text(strings.careerLinkedInLabel) },
+                            placeholder = { Text(strings.careerLinkedInPlaceholder) },
+                            leadingIcon = { Icon(Icons.Outlined.Link, contentDescription = null) },
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("career_linkedin_input")
                         )
                         OutlinedTextField(
                             value = profile.specialty,

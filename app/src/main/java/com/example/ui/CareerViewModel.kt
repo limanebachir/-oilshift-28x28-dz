@@ -122,6 +122,10 @@ class CareerViewModel : ViewModel() {
         updateProfileAndPersist { it.copy(email = value) }
     }
 
+    fun updateLinkedInUrl(value: String) {
+        updateProfileAndPersist { it.copy(linkedInUrl = value) }
+    }
+
     fun updateSpecialty(value: String) {
         updateProfileAndPersist { it.copy(specialty = value) }
     }
@@ -379,18 +383,25 @@ class CareerViewModel : ViewModel() {
                 )
             }
             val bullets = CareerTextFormatter.sanitizeTailoredBullets(rawBullets, job.company)
-            val cover = CareerTextFormatter.sanitizeCoverLetter(job.coverLetter, job.company, candidateName)
-                .ifBlank {
-                    CareerTextFormatter.buildDefaultCoverLetter(
-                        company = job.company,
-                        roleTitle = job.title,
-                        location = job.location,
-                        rotation = job.rotation,
-                        expYears = expYears,
-                        skillsText = skillsText,
-                        candidateName = candidateName
-                    )
-                }
+            val cover = CareerTextFormatter.sanitizeCoverLetter(
+                coverLetter = job.coverLetter,
+                company = job.company,
+                candidateName = candidateName,
+                email = profile.email,
+                linkedInUrl = profile.linkedInUrl
+            ).ifBlank {
+                CareerTextFormatter.buildDefaultCoverLetter(
+                    company = job.company,
+                    roleTitle = job.title,
+                    location = job.location,
+                    rotation = job.rotation,
+                    expYears = expYears,
+                    skillsText = skillsText,
+                    candidateName = candidateName,
+                    email = profile.email,
+                    linkedInUrl = profile.linkedInUrl
+                )
+            }
 
             job.copy(
                 tailoredBullets = bullets,

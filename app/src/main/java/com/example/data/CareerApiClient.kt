@@ -3,6 +3,7 @@ package com.example.data
 import com.example.model.ApplicationRecord
 import com.example.model.ApplicationStatus
 import com.example.model.CareerProfile
+import com.example.model.CareerTextFormatter
 import com.example.model.JobMatch
 import com.example.model.ShiftDate
 import kotlinx.coroutines.Dispatchers
@@ -249,6 +250,19 @@ object CareerApiClient {
                     .ifBlank { obj.optString("publishedAt", "") }
                     .trim()
                 val region = obj.optString("region", "").trim()
+                val rawEmail = obj.optString("recruiter_email")
+                    .ifBlank { obj.optString("recruiterEmail") }
+                    .ifBlank { obj.optString("contact_email") }
+                    .ifBlank { obj.optString("email", "") }
+                val recruiterEmail = CareerTextFormatter.extractEmailAddress(rawEmail)
+                    .ifBlank {
+                        if (applyUrl.startsWith("mailto:", ignoreCase = true)) {
+                            CareerTextFormatter.extractEmailAddress(applyUrl)
+                        } else {
+                            ""
+                        }
+                    }
+                    .ifBlank { CareerTextFormatter.extractEmailAddress(summary) }
 
                 add(
                     JobMatch(
@@ -268,7 +282,8 @@ object CareerApiClient {
                         coverLetter = obj.optString("cover_letter", obj.optString("coverLetter", "")).trim(),
                         applyUrl = applyUrl,
                         publishedAt = publishedAt,
-                        region = region
+                        region = region,
+                        recruiterEmail = recruiterEmail
                     )
                 )
             }

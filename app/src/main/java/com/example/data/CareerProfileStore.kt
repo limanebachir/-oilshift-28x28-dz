@@ -99,6 +99,7 @@ class CareerProfileStore(context: Context) {
             return JSONObject().apply {
                 put("full_name", profile.fullName)
                 put("email", profile.email)
+                put("linkedin_url", profile.linkedInUrl)
                 put("specialty", profile.specialty)
                 put("years_experience", profile.yearsExperience)
                 put("selected_skills", JSONArray(profile.selectedSkills.toList()))
@@ -130,6 +131,9 @@ class CareerProfileStore(context: Context) {
                 CareerProfile(
                     fullName = obj.optString("full_name", ""),
                     email = obj.optString("email", ""),
+                    linkedInUrl = obj.optString("linkedin_url", "")
+                        .ifBlank { obj.optString("linkedInUrl", "") }
+                        .trim(),
                     specialty = obj.optString("specialty", ""),
                     yearsExperience = obj.optString("years_experience", ""),
                     selectedSkills = skills.ifEmpty { CareerProfile().selectedSkills },
@@ -223,6 +227,7 @@ class CareerProfileStore(context: Context) {
                         put("apply_url", job.applyUrl)
                         put("published_at", job.publishedAt)
                         put("region", job.region)
+                        put("recruiter_email", job.recruiterEmail)
                     }
                 )
             }

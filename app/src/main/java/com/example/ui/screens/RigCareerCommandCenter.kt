@@ -83,8 +83,11 @@ import com.example.i18n.AppStrings
 import com.example.model.ApplicationRecord
 import com.example.model.ApplicationStatus
 import com.example.model.CareerInnerTab
+import com.example.model.CareerProfile
 import com.example.model.CareerStep
+import com.example.model.CareerTextFormatter
 import com.example.model.JobMatch
+import com.example.model.isJobBoardName
 import com.example.ui.CareerUiState
 import com.example.ui.CareerViewModel
 import com.example.ui.theme.LocalShiftColors
@@ -310,6 +313,7 @@ fun RigCareerCommandCenter(
                 CareerInnerTab.CVS -> TailoredCvsTabContent(
                     matches = state.matches,
                     selectedJob = state.selectedJobForCv,
+                    profile = state.profile,
                     appliedJobIds = state.appliedJobIds,
                     strings = strings,
                     onSelectJob = viewModel::selectJobForCv,
@@ -329,7 +333,37 @@ fun RigCareerCommandCenter(
                         pendingDownloadContent = text
                         saveDocumentLauncher.launch(filename)
                     },
-                    onApply = { job ->
+                    onApplyViaEmail = { job, recruiterEmail, subject, body ->
+                        val mailtoString = CareerTextFormatter.buildMailtoUriString(
+                            recruiterEmail = recruiterEmail,
+                            subject = subject,
+                            body = body
+                        )
+                        val emailIntent = Intent(Intent.ACTION_SENDTO, Uri.parse(mailtoString)).apply {
+                            putExtra(Intent.EXTRA_EMAIL, arrayOf(recruiterEmail))
+                            putExtra(Intent.EXTRA_SUBJECT, subject)
+                            putExtra(Intent.EXTRA_TEXT, body)
+                        }
+                        val opened = runCatching { context.startActivity(emailIntent) }.isSuccess
+                        if (opened) {
+                            Toast.makeText(context, strings.careerOpeningEmailToast, Toast.LENGTH_SHORT).show()
+                        } else {
+                            clipboard.setText(AnnotatedString(body))
+                            Toast.makeText(context, strings.careerNoEmailAppToast, Toast.LENGTH_LONG).show()
+                        }
+                    },
+                    onCopyAndOpenExternal = { url, coverLetter ->
+                        clipboard.setText(AnnotatedString(coverLetter))
+                        Toast.makeText(context, strings.careerCoverCopiedOpeningToast, Toast.LENGTH_SHORT).show()
+                        runCatching {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                        }
+                    },
+                    onCopyOnly = { coverLetter ->
+                        clipboard.setText(AnnotatedString(coverLetter))
+                        Toast.makeText(context, strings.careerNoApplyTargetToast, Toast.LENGTH_SHORT).show()
+                    },
+                    onMarkApplied = { job ->
                         viewModel.applyToJob(
                             job = job,
                             replyPlaceholder = strings.careerLocalReplyPlaceholder,
@@ -538,13 +572,17 @@ private fun MatchesTabContent(
 private fun TailoredCvsTabContent(
     matches: List<JobMatch>,
     selectedJob: JobMatch?,
+    profile: CareerProfile,
     appliedJobIds: Set<String>,
     strings: AppStrings,
     onSelectJob: (String) -> Unit,
     onCopy: (String) -> Unit,
     onShare: (String, String) -> Unit,
     onDownload: (String, String) -> Unit,
-    onApply: (JobMatch) -> Unit
+    onApplyViaEmail: (JobMatch, String, String, String) -> Unit,
+    onCopyAndOpenExternal: (String, String) -> Unit,
+    onCopyOnly: (String) -> Unit,
+    onMarkApplied: (JobMatch) -> Unit
 ) {
     val shiftColors = LocalShiftColors.current
 
@@ -554,8 +592,36 @@ private fun TailoredCvsTabContent(
     }
 
     val isApplied = selectedJob.id in appliedJobIds
-    val combinedDoc = remember(selectedJob) {
+    val candidateName = profile.fullName.ifBlank { "OilShift Candidate" }
+    val cvContactHeader = remember(candidateName, profile.email, profile.linkedInUrl) {
+        CareerTextFormatter.buildCvContactHeader(
+            candidateName = candidateName,
+            email = profile.email,
+            linkedInUrl = profile.linkedInUrl
+        )
+    }
+    val finalCoverLetter = remember(selectedJob.coverLetter, profile.email, profile.linkedInUrl) {
+        CareerTextFormatter.appendContactSignature(
+            coverLetter = selectedJob.coverLetter,
+            email = profile.email,
+            linkedInUrl = profile.linkedInUrl
+        )
+    }
+    val recruiterEmail = remember(selectedJob) {
+        CareerTextFormatter.resolveRecruiterEmail(selectedJob)
+    }
+    val validExternalUrl = remember(selectedJob.applyUrl) {
+        selectedJob.applyUrl.trim().takeIf {
+            it.startsWith("https://", ignoreCase = true) ||
+                it.startsWith("http://", ignoreCase = true)
+        }
+    }
+    val combinedDoc = remember(selectedJob, cvContactHeader, finalCoverLetter) {
         buildString {
+            if (cvContactHeader.isNotBlank()) {
+                appendLine(cvContactHeader)
+                appendLine()
+            }
             appendLine("${selectedJob.title} — ${selectedJob.company}")
             appendLine("${selectedJob.location} | ${selectedJob.rotation}")
             appendLine()
@@ -563,7 +629,7 @@ private fun TailoredCvsTabContent(
             selectedJob.tailoredBullets.forEach { appendLine("• $it") }
             appendLine()
             appendLine("COVER LETTER:")
-            appendLine(selectedJob.coverLetter)
+            appendLine(finalCoverLetter)
         }
     }
 
@@ -613,6 +679,32 @@ private fun TailoredCvsTabContent(
                         fontWeight = FontWeight.Bold,
                         color = shiftColors.workAccent
                     )
+                    if (cvContactHeader.isNotBlank()) {
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                verticalArrangement = Arrangement.spacedBy(2.dp)
+                            ) {
+                                Text(
+                                    text = strings.careerCandidateHeaderLabel,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                                    Text(
+                                        text = cvContactHeader,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
+                            }
+                        }
+                    }
                     Text(
                         text = strings.careerTailoredBulletsHeader,
                         style = MaterialTheme.typography.titleSmall,
@@ -662,7 +754,7 @@ private fun TailoredCvsTabContent(
                     )
                     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                         Text(
-                            text = selectedJob.coverLetter,
+                            text = finalCoverLetter,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -719,8 +811,20 @@ private fun TailoredCvsTabContent(
             }
             Spacer(Modifier.height(10.dp))
             Button(
-                onClick = { onApply(selectedJob) },
-                enabled = !isApplied,
+                onClick = {
+                    if (recruiterEmail.isNotBlank()) {
+                        val subject = if (isJobBoardName(selectedJob.company)) {
+                            "Application: ${selectedJob.title} - $candidateName"
+                        } else {
+                            "Application: ${selectedJob.title} at ${selectedJob.company} - $candidateName"
+                        }
+                        onApplyViaEmail(selectedJob, recruiterEmail, subject, finalCoverLetter)
+                    } else if (validExternalUrl != null) {
+                        onCopyAndOpenExternal(validExternalUrl, finalCoverLetter)
+                    } else {
+                        onCopyOnly(finalCoverLetter)
+                    }
+                },
                 shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = SolarAmber,
@@ -732,16 +836,76 @@ private fun TailoredCvsTabContent(
                     .testTag("career_apply_now_button")
             ) {
                 Icon(
-                    imageVector = if (isApplied) Icons.Filled.CheckCircle else Icons.Filled.Send,
+                    imageVector = when {
+                        recruiterEmail.isNotBlank() -> Icons.Outlined.Email
+                        validExternalUrl != null -> Icons.Filled.OpenInNew
+                        else -> Icons.Filled.ContentCopy
+                    },
                     contentDescription = null,
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    text = if (isApplied) strings.careerAppliedBadge else strings.careerApplyNowAction,
+                    text = when {
+                        recruiterEmail.isNotBlank() -> strings.careerSendViaEmailAction
+                        validExternalUrl != null -> strings.careerOpenAndApplyAction
+                        else -> strings.careerCopyAction
+                    },
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
+            }
+            Spacer(Modifier.height(8.dp))
+            if (isApplied) {
+                Button(
+                    onClick = {},
+                    enabled = false,
+                    shape = RoundedCornerShape(14.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        disabledContainerColor = shiftColors.leaveFill,
+                        disabledContentColor = shiftColors.leaveContent
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
+                        .testTag("career_mark_applied_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.CheckCircle,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = strings.careerAppliedBadge,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            } else {
+                OutlinedButton(
+                    onClick = { onMarkApplied(selectedJob) },
+                    shape = RoundedCornerShape(14.dp),
+                    border = BorderStroke(1.dp, shiftColors.leaveBorder),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
+                        .testTag("career_mark_applied_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.CheckCircle,
+                        contentDescription = null,
+                        tint = shiftColors.leaveAccent,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        text = strings.careerMarkAsAppliedAction,
+                        color = shiftColors.leaveContent,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
             Spacer(Modifier.height(12.dp))
         }
