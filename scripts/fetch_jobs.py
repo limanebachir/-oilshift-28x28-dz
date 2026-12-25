@@ -5,11 +5,13 @@ import re
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 
 OUTPUT_PATH = "data/jobs.json"
 MIN_MATCH_SCORE = 95
 MAX_JOBS = 60
+MAX_RSS_AGE_DAYS = 14
 JOOBLE_API_KEY = os.environ.get("JOOBLE_API_KEY", "").strip()
 
 BLACKLIST_KEYWORDS = [
@@ -217,6 +219,22 @@ def detect_source(url: str, fallback: str = "Web") -> str:
 
 
 
+def parse_pub_date(raw: str) -> datetime | None:
+    text = (raw or "").strip()
+    if not text:
+        return None
+    try:
+        dt = parsedate_to_datetime(text)
+        return (dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt).astimezone(timezone.utc)
+    except Exception:
+        pass
+    try:
+        dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        return (dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt).astimezone(timezone.utc)
+    except Exception:
+        return None
+
+
 def make_job_record(
     title: str,
     company: str,
@@ -225,11 +243,12 @@ def make_job_record(
     description: str,
     source: str,
     score: int,
+    published_at: str = "",
 ) -> dict:
     clean_title = strip_html(title)[:180]
     clean_desc = strip_html(description)[:600]
     job_id = "live_" + hashlib.md5(f"{clean_title}|{url}".encode("utf-8")).hexdigest()[:10]
-    return {
+    record = {
         "id": job_id,
         "title": clean_title,
         "company": company or source,
@@ -249,13 +268,20 @@ def make_job_record(
             "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation",
         ],
     }
+    if published_at:
+        record["published_at"] = published_at
+    return record
+
 
 def fetch_rss_jobs() -> list:
     results = []
     headers = {"User-Agent": "Mozilla/5.0"}
+    cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_RSS_AGE_DAYS)
+    skipped_old = 0
     for query in RSS_QUERIES:
-        encoded = urllib.parse.quote(query)
-        rss_url = f"https://news.google.com/rss/search?q={encoded}&hl=en-US&gl=US&ceid=US:en"
+        fresh_query = f"{query} when:7d"
+        encoded = urllib.parse.quote(fresh_query)
+        rss_url = f"https://news.google.com/rss/search?q={encoded}&hl=en-US&gl=US&ceid=US:en&tbs=qdr:w"
         try:
             req = urllib.request.Request(rss_url, headers=headers)
             with urllib.request.urlopen(req, timeout=20) as resp:
@@ -265,6 +291,11 @@ def fetch_rss_jobs() -> list:
                 title = (item.findtext("title") or "").strip()
                 link = (item.findtext("link") or "").strip()
                 desc = (item.findtext("description") or "").strip()
+                pub_date_raw = (item.findtext("pubDate") or "").strip()
+                pub_dt = parse_pub_date(pub_date_raw)
+                if pub_dt is None or pub_dt < cutoff:
+                    skipped_old += 1
+                    continue
                 if not title or is_blacklisted(f"{title} {desc}", link):
                     continue
                 score = compute_match_score(title, desc)
@@ -274,11 +305,13 @@ def fetch_rss_jobs() -> list:
                 if not loc:
                     loc = "Middle East / GCC"
                 src = detect_source(link, "Google News RSS")
+                published_iso = pub_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
                 results.append(
-                    make_job_record(title, src, loc, link, desc, src, score)
+                    make_job_record(title, src, loc, link, desc, src, score, published_at=published_iso)
                 )
         except Exception as e:
             print(f"[RSS WARN] {query[:50]}... -> {e}")
+    print(f"[RSS] Kept {len(results)} fresh items (skipped {skipped_old} missing/older than {MAX_RSS_AGE_DAYS}d)")
     return results
 
 
