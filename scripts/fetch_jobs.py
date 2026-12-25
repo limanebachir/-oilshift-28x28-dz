@@ -322,6 +322,18 @@ def fetch_jooble_jobs() -> list:
 
 def main() -> None:
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+
+    old_first_seen = {}
+    if os.path.exists(OUTPUT_PATH):
+        try:
+            with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
+                old_data = json.load(f)
+                for j in old_data.get("jobs", []):
+                    old_first_seen[j.get("id")] = j.get("first_seen")
+        except Exception:
+            pass
+
+    now_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     combined = fetch_rss_jobs() + fetch_jooble_jobs()
 
     deduped = {}
@@ -330,9 +342,15 @@ def main() -> None:
         if key not in deduped or job["match_score"] > deduped[key]["match_score"]:
             deduped[key] = job
 
-    final_jobs = sorted(
-        deduped.values(), key=lambda x: x["match_score"], reverse=True
-    )[:MAX_JOBS]
+    final_jobs = list(deduped.values())
+    for job in final_jobs:
+        job["first_seen"] = old_first_seen.get(job["id"]) or now_date
+
+    final_jobs.sort(
+        key=lambda x: (x.get("first_seen", ""), x.get("match_score", 0)),
+        reverse=True,
+    )
+    final_jobs = final_jobs[:MAX_JOBS]
 
     output = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -343,7 +361,6 @@ def main() -> None:
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
     print(f"Saved {len(final_jobs)} jobs to {OUTPUT_PATH}")
-
 
 if __name__ == "__main__":
     main()
