@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-24T23:42:27Z",
+  "updated_at": "2026-12-25T04:56:57Z",
   "source": "github-actions",
-  "count": 57,
+  "count": 58,
   "jobs": [
     {
       "id": "live_4cf7cf8986",
@@ -117,10 +117,10 @@
       ]
     },
     {
-      "id": "live_959fb9c8e0",
-      "title": "I am working in partnership with a large contractor in Saudi Arabia to recruit for an Oil & Gas operator in the region. We are recruiting in large numbers across the following disc",
+      "id": "live_4561e503da",
+      "title": "Qatar Energy / DOPET Offshore — E&I (Electrical) Supervisor Interview Q&A 1. What are the main responsibilities of an Electrical Supervisor offshore? To supervise electrical instal",
       "company": "Google News RSS",
-      "location": "Saudi Arabia",
+      "location": "Qatar",
       "region": "Gulf",
       "rotation": "Full-Time",
       "source": "Google News RSS",
@@ -128,14 +128,13 @@
       "salary_range": "Competitive",
       "tags": [
         "Electrical",
-        "Drilling",
-        "Oil & Gas"
+        "E&I"
       ],
-      "summary": "I am working in partnership with a large contractor in Saudi Arabia to recruit for an Oil & Gas operator in the region. We are recruiting in large numbers across the following disciplines: Rig Superintendent Rig HSE Coordinator Rig Electric",
-      "description": "I am working in partnership with a large contractor in Saudi Arabia to recruit for an Oil & Gas operator in the region. We are recruiting in large numbers across the following disciplines: Rig Superintendent Rig HSE Coordinator Rig Electrician Rig Mechanic Rig    LinkedIn",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxONEZ1b0J0NVNNNkNrSGJjSEtkQ0taT1JuWkl1MlphWmhvSnFmdmVLVGxfTjJ1UXFFR0VNTGRkUHExVktHSzNrYUt1clRkVUprb1o3VFFIcUsxdmpOT19jNENqVVNFZ2N5cHk1OE1WQzlockpvcGNmaHhzUmFXVU9SaS16cFU5a0hvWkg4eU5Nb1QzWmRGdFZ2YnpKWHZySUV0TTh6SmdPUVhkQzMyV285U2l4U3FFOHJCN0JSOXRNajh0TUV5c04tT0xqWVY?oc=5",
+      "summary": "Qatar Energy / DOPET Offshore — E&I (Electrical) Supervisor Interview Q&A 1. What are the main responsibilities of an Electrical Supervisor offshore? To supervise electrical installation, testing, and commissioning activities ensuring compl",
+      "description": "Qatar Energy / DOPET Offshore — E&I (Electrical) Supervisor Interview Q&A 1. What are the main responsibilities of an Electrical Supervisor offshore? To supervise electrical installation, testing, and commissioning activities ensuring compliance with Qatar En    LinkedIn",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPenZCRU5UMGloejFVRUp3RHJxS01ycnE3NnNWQzB1LWEzc3hrMmtQYlRWVmdQMlpVajlOQzNMWnc5VXFhWjRPazVHd2lkVVNJX0Vvam5oMWp0aFpWVUFnalNIdE5TblZUX0FvQlFlSldCNzZpeC1aSFhUZDI3Nk1ZbkFtcjMwQlBtV2tXY0x6anB1bUJVR0ZWb3o3T0FDblUxVTZCZU1rRzNmOWlJdzhjZTF0NzJnaXNOX0ZUSzVIdlJWcDROVFlF?oc=5",
       "tailored_bullets": [
-        "Direct experience aligned with I am working in partnership with a large contractor in Saudi Arabia to recruit for an Oil & Gas operator in the region. We are recruiting in large numbers across the following disc",
+        "Direct experience aligned with Qatar Energy / DOPET Offshore — E&I (Electrical) Supervisor Interview Q&A 1. What are the main responsibilities of an Electrical Supervisor offshore? To supervise electrical instal",
         "19+ years of onshore drilling rig electrical maintenance & supervision",
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ]
@@ -164,29 +163,6 @@
       ]
     },
     {
-      "id": "live_4561e503da",
-      "title": "Qatar Energy / DOPET Offshore — E&I (Electrical) Supervisor Interview Q&A 1. What are the main responsibilities of an Electrical Supervisor offshore? To supervise electrical instal",
-      "company": "Google News RSS",
-      "location": "Qatar",
-      "region": "Gulf",
-      "rotation": "Full-Time",
-      "source": "Google News RSS",
-      "match_score": 98,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical",
-        "E&I"
-      ],
-      "summary": "Qatar Energy / DOPET Offshore — E&I (Electrical) Supervisor Interview Q&A 1. What are the main responsibilities of an Electrical Supervisor offshore? To supervise electrical installation, testing, and commissioning activities ensuring compl",
-      "description": "Qatar Energy / DOPET Offshore — E&I (Electrical) Supervisor Interview Q&A 1. What are the main responsibilities of an Electrical Supervisor offshore? To supervise electrical installation, testing, and commissioning activities ensuring compliance with Qatar En    LinkedIn",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPenZCRU5UMGloejFVRUp3RHJxS01ycnE3NnNWQzB1LWEzc3hrMmtQYlRWVmdQMlpVajlOQzNMWnc5VXFhWjRPazVHd2lkVVNJX0Vvam5oMWp0aFpWVUFnalNIdE5TblZUX0FvQlFlSldCNzZpeC1aSFhUZDI3Nk1ZbkFtcjMwQlBtV2tXY0x6anB1bUJVR0ZWb3o3T0FDblUxVTZCZU1rRzNmOWlJdzhjZTF0NzJnaXNOX0ZUSzVIdlJWcDROVFlF?oc=5",
-      "tailored_bullets": [
-        "Direct experience aligned with Qatar Energy / DOPET Offshore — E&I (Electrical) Supervisor Interview Q&A 1. What are the main responsibilities of an Electrical Supervisor offshore? To supervise electrical instal",
-        "19+ years of onshore drilling rig electrical maintenance & supervision",
-        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
-      ]
-    },
-    {
       "id": "live_cbc4296815",
       "title": "Now Hiring (Saudi Aramco Approved Candidates Only): PETROJET – KSA Branch Open Positions in Quality Control & Inspection: • QC Civil Supervisor • QC E&I Supervisor • QC Piping Supe",
       "company": "Google News RSS",
@@ -205,29 +181,6 @@
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUXVMdEJSeVhoQlNRODA4ZE5nSG0wWGtxcG5WYms5SDRkN2o5Y182UmhGSkRPQ2VfVWxQbEdyR3hSZl81cmhrdTJPU01sTGVsVGdScXhJNDFjdFYwcl9xeFJsUnp0NjF2bHZULU51b3dNVU1kLWVEYWs3MVZVVTFHNXE3SjF1Rk9wLTBBbk5YTFc0a3lhV1hiM3cyZTBmaFl5MC02Z0NhbUZMekhnSjduRmxGaWZVenh3?oc=5",
       "tailored_bullets": [
         "Direct experience aligned with Now Hiring (Saudi Aramco Approved Candidates Only): PETROJET – KSA Branch Open Positions in Quality Control & Inspection: • QC Civil Supervisor • QC E&I Supervisor • QC Piping Supe",
-        "19+ years of onshore drilling rig electrical maintenance & supervision",
-        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
-      ]
-    },
-    {
-      "id": "live_320e68f094",
-      "title": "Rig Electrician Jobs with Saudi Aramco (Asc) - Rigzone",
-      "company": "Google News RSS",
-      "location": "Saudi Arabia",
-      "region": "Gulf",
-      "rotation": "Full-Time",
-      "source": "Google News RSS",
-      "match_score": 98,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical",
-        "Drilling"
-      ],
-      "summary": "Rig Electrician Jobs with Saudi Aramco (Asc)    Rigzone",
-      "description": "Rig Electrician Jobs with Saudi Aramco (Asc)    Rigzone",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1vRzBlLUhneWt4eVh5eWhhY3Q4bnNtMjk4N28zYjFsZjRnd2h3M2JWVkh0Mm5zWE1XUjFWamZHdlgwUk02ZFd4NS1rd1pnRjZDVXp3MXNEYlVPSEY4ZV9lTlYxUTkxVFBqandTa1lTeEl1NjhaUmpBZw?oc=5",
-      "tailored_bullets": [
-        "Direct experience aligned with Rig Electrician Jobs with Saudi Aramco (Asc) - Rigzone",
         "19+ years of onshore drilling rig electrical maintenance & supervision",
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ]
@@ -551,6 +504,50 @@
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE01OU9YRXQ4aFJHTUdNaFVzQUt5YlE0dTdKTVlKREJhY0RPU2d4cUtsR2NJaGdUUldUMnAtLThoWGE0LWZHTUtJT2FKQzlwX2ZaeHdpVmI4U0RRanF3VkVTYTMydVhCTXBsRzZvR0JZTkRBaVE1N0E?oc=5",
       "tailored_bullets": [
         "Direct experience aligned with Rig Electrician‏ في ‏Helmerich & Payne‏ — ‏الشرقية السعودية - LinkedIn",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ]
+    },
+    {
+      "id": "live_7c58783fff",
+      "title": "Electrical Supervisor / HVAC Supervisor‏ في ‏STEP Bermuda‏ — ‏أبو ظبي, الإمارات العربية المتحدة - LinkedIn",
+      "company": "Google News RSS",
+      "location": "UAE",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Google News RSS",
+      "match_score": 96,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "Electrical Supervisor / HVAC Supervisor‏ في ‏STEP Bermuda‏ — ‏أبو ظبي, الإمارات العربية المتحدة    LinkedIn",
+      "description": "Electrical Supervisor / HVAC Supervisor‏ في ‏STEP Bermuda‏ — ‏أبو ظبي, الإمارات العربية المتحدة    LinkedIn",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQUR5NWlTNGw4WGVTODhVWFZBRWY0cWNUNGY0bkZRUEtPdHVxLTVPY0hhWDJXRWNaUTJDUVgyQlBSUl9NVkFibFJ4TUFROG9nbE1yQzZLLW0tOEVabVNyYUI0MUdlT3NSVHplenJxODRRaGhONFR5aTFXc2tvMi03czZTbWRLeExhM09yZ1BvZUtuNUZvNDY5Z3JTMFQtZHc?oc=5",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor / HVAC Supervisor‏ في ‏STEP Bermuda‏ — ‏أبو ظبي, الإمارات العربية المتحدة - LinkedIn",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ]
+    },
+    {
+      "id": "live_1c1dec288f",
+      "title": "🚨 Qatar Offshore Jobs 2026 – Hiring Now! 🚨 👉 Interested Candidates Apply Here: https://lnkd.in/g--pm73n PCTL Consultancy is recruiting experienced offshore professionals for Qatar ",
+      "company": "Google News RSS",
+      "location": "Qatar",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Google News RSS",
+      "match_score": 96,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "🚨 Qatar Offshore Jobs 2026 – Hiring Now! 🚨 👉 Interested Candidates Apply Here: https://lnkd.in/g--pm73n PCTL Consultancy is recruiting experienced offshore professionals for Qatar on a 28/28 rotation basis. 🔹 Electrical Supervisor 🔹 Lead El",
+      "description": "🚨 Qatar Offshore Jobs 2026 – Hiring Now! 🚨 👉 Interested Candidates Apply Here: https://lnkd.in/g--pm73n PCTL Consultancy is recruiting experienced offshore professionals for Qatar on a 28/28 rotation basis. 🔹 Electrical Supervisor 🔹 Lead Electrical Technici    LinkedIn",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOWlRhZ0RlUGNmVWNpVUttc3FYS2c3X0dEb3VLT05pX2NYWlFYWjdBOE9PZUlleVpPZlRHa3dsQzVxRmxGeDhLZlRoNjJ1bXdDc3hPcWNGR0ZBY2hvLW8xbmIyV2pIZ21vc0xpZmFZWV9sOVV4bmFEbG1ESU9ld1dodmc2bzZiemEydDBuUmFwNl9DcUNQSnJ6bmJIYl9tbXVOeUt5dW9LMGpwZFBKX0kxZjNEenl5TnZsaUJkS243UEFaWERwekY4dQ?oc=5",
+      "tailored_bullets": [
+        "Direct experience aligned with 🚨 Qatar Offshore Jobs 2026 – Hiring Now! 🚨 👉 Interested Candidates Apply Here: https://lnkd.in/g--pm73n PCTL Consultancy is recruiting experienced offshore professionals for Qatar ",
         "19+ years of onshore drilling rig electrical maintenance & supervision",
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ]
@@ -1277,6 +1274,29 @@
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4zRUw4RmZQWGRVOHJEamdDc0hJOXBMRGNpSFlHSmplTjk5Z1NGTHNZeE9Nd2lPcGo0bmVrT2tkSmNxZjIyTkxzZ3AwSU5oZUpjMmU1QkRyZEtONEVaYWJYVjF5WE1IMk1z?oc=5",
       "tailored_bullets": [
         "Direct experience aligned with RIG Electrician Jobs in Kuwait - 19 Vacancies Dec 2026 - Naukrigulf",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ]
+    },
+    {
+      "id": "live_19ca04067c",
+      "title": "Electrical Supervisor Jobs in Kuwait - 17 Vacancies Dec 2026 - Naukrigulf",
+      "company": "Google News RSS",
+      "location": "Kuwait",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Google News RSS",
+      "match_score": 96,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling"
+      ],
+      "summary": "Electrical Supervisor Jobs in Kuwait - 17 Vacancies Dec 2026    Naukrigulf",
+      "description": "Electrical Supervisor Jobs in Kuwait - 17 Vacancies Dec 2026    Naukrigulf",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA0MWwxVzFYUUc1QWtpN1pHdnlGdTVjbE03QjdsV19vRm9tOEJCM2kzeHZ4ZndDWUt5VW5rWU90aXcyc1Jramp0dlBQcGtYV2hPTDk1NHBNV2RBSGoyRVktNHdYc2NwdGtnTGQ0V3ZkUHg?oc=5",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor Jobs in Kuwait - 17 Vacancies Dec 2026 - Naukrigulf",
         "19+ years of onshore drilling rig electrical maintenance & supervision",
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ]
