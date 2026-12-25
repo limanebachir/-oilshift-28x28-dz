@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25T10:36:10Z",
+  "updated_at": "2026-12-25T12:00:04Z",
   "source": "github-actions",
-  "count": 9,
+  "count": 10,
   "jobs": [
     {
       "id": "live_2d6002e210",
@@ -223,6 +223,31 @@
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ],
       "published_at": "2026-12-23T10:29:09Z",
+      "first_seen": "2026-12-25"
+    },
+    {
+      "id": "live_4e6cf05d67",
+      "title": "Electrical Supervisor Jobs in Saudi Arabia - 168 Vacancies Dec 2026 - Naukrigulf",
+      "company": "Google News RSS",
+      "location": "Saudi Arabia",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Google News RSS",
+      "match_score": 96,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling"
+      ],
+      "summary": "Electrical Supervisor Jobs in Saudi Arabia - 168 Vacancies Dec 2026    Naukrigulf",
+      "description": "Electrical Supervisor Jobs in Saudi Arabia - 168 Vacancies Dec 2026    Naukrigulf",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5UMHI0WkVwRmNBSHdVcTB4eThNLTlDM1UwWHMtY05CeEpYdjBZUThtOVZlbkI5c2pSS1k1WXQ0MzlMakpoa3hKRmZ1VV9fMm9QUm9IRkF3eHNIWU9ocEdoOGZkYlhHYkZienhnYUpTbXRHY3VzYXctQQ?oc=5",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor Jobs in Saudi Arabia - 168 Vacancies Dec 2026 - Naukrigulf",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-25T08:39:26Z",
       "first_seen": "2026-12-25"
     }
   ]
