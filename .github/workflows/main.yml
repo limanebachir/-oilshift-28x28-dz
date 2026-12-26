@@ -27,6 +27,10 @@ jobs:
           cp ~/.android/debug.keystore ./debug.keystore
           cp ~/.android/debug.keystore ./app/debug.keystore
 
+      - name: Get SHA-1 fingerprint
+        run: |
+          keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android | grep -E "SHA1|SHA256"
+
       - name: Make gradlew executable
         run: chmod +x gradlew
 
