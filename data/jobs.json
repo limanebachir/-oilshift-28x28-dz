@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-26T16:37:12Z",
+  "updated_at": "2026-12-26T20:39:59Z",
   "source": "github-actions",
-  "count": 15,
+  "count": 14,
   "jobs": [
     {
       "id": "live_5ff9d3e21e",
@@ -25,31 +25,6 @@
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ],
       "published_at": "2026-12-23T12:19:36Z",
-      "first_seen": "2026-12-26"
-    },
-    {
-      "id": "live_31c9236b44",
-      "title": "RIG Electrician Jobs in Saudi Arabia - 165 Vacancies Dec 2026 - Naukrigulf",
-      "company": "Google News RSS",
-      "location": "Saudi Arabia",
-      "region": "Gulf",
-      "rotation": "Full-Time",
-      "source": "Google News RSS",
-      "match_score": 96,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical",
-        "Drilling"
-      ],
-      "summary": "RIG Electrician Jobs in Saudi Arabia - 165 Vacancies Dec 2026 Naukrigulf",
-      "description": "RIG Electrician Jobs in Saudi Arabia - 165 Vacancies Dec 2026 Naukrigulf",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9veGhuUGNleEo3aDBscVo3Y0QtdVIxVUhJZ0NNWFNueUhMX3FSLXVXUHg1U1VxMnpqSFFiYkxLR192bjB5WHZrNmkzLVNOU3kzU1RjRjJadUdRWWpZNndQUUVoS3VlRWxCUXE5RXZPdEU?oc=5",
-      "tailored_bullets": [
-        "Direct experience aligned with RIG Electrician Jobs in Saudi Arabia - 165 Vacancies Dec 2026 - Naukrigulf",
-        "19+ years of onshore drilling rig electrical maintenance & supervision",
-        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
-      ],
-      "published_at": "2026-12-23T10:29:09Z",
       "first_seen": "2026-12-26"
     },
     {
