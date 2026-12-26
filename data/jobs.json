@@ -1,8 +1,33 @@
 {
-  "updated_at": "2026-12-25T23:21:01Z",
+  "updated_at": "2026-12-26T03:15:55Z",
   "source": "github-actions",
   "count": 9,
   "jobs": [
+    {
+      "id": "live_406703ccfb",
+      "title": "RIG Electrician Jobs in Saudi Arabia - 165 Vacancies Dec 2026 - Naukrigulf",
+      "company": "Google News RSS",
+      "location": "Saudi Arabia",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Google News RSS",
+      "match_score": 96,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "Drilling"
+      ],
+      "summary": "RIG Electrician Jobs in Saudi Arabia - 165 Vacancies Dec 2026    Naukrigulf",
+      "description": "RIG Electrician Jobs in Saudi Arabia - 165 Vacancies Dec 2026    Naukrigulf",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9veGhuUGNleEo3aDBscVo3Y0QtdVIxVUhJZ0NNWFNueUhMX3FSLXVXUHg1U1VxMnpqSFFiYkxLR192bjB5WHZrNmkzLVNOU3kzU1RjRjJadUdRWWpZNndQUUVoS3VlRWxCUXE5RXZPdEU?oc=5",
+      "tailored_bullets": [
+        "Direct experience aligned with RIG Electrician Jobs in Saudi Arabia - 165 Vacancies Dec 2026 - Naukrigulf",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-23T10:29:09Z",
+      "first_seen": "2026-12-26"
+    },
     {
       "id": "live_2d6002e210",
       "title": "Electrical Supervisor‏ في ‏Hire Rightt - Executive Search & HR Advisory - LinkedIn",
@@ -150,30 +175,6 @@
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ],
       "published_at": "2026-12-21T08:00:00Z",
-      "first_seen": "2026-12-25"
-    },
-    {
-      "id": "live_3d6fea623e",
-      "title": "E&I Supervisor at NES Global Talent - Abu Dhabi - Bayt.com",
-      "company": "Google News RSS",
-      "location": "UAE",
-      "region": "Gulf",
-      "rotation": "Full-Time",
-      "source": "Google News RSS",
-      "match_score": 96,
-      "salary_range": "Competitive",
-      "tags": [
-        "E&I"
-      ],
-      "summary": "E&I Supervisor at NES Global Talent - Abu Dhabi    Bayt.com",
-      "description": "E&I Supervisor at NES Global Talent - Abu Dhabi    Bayt.com",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1EbnRxdjE5c1gzdVVaZHNhUkY5RENqa0twQnZ3QmNXaFM0SmUxbGNpN3c2UHZZTldZNUFVblgtUFduZGNxVVhMOUtBdGZYcTdMd2Z2NlBfLTB2VGUwdjZGUElJTTRUMjVh?oc=5",
-      "tailored_bullets": [
-        "Direct experience aligned with E&I Supervisor at NES Global Talent - Abu Dhabi - Bayt.com",
-        "19+ years of onshore drilling rig electrical maintenance & supervision",
-        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
-      ],
-      "published_at": "2026-12-23T05:08:04Z",
       "first_seen": "2026-12-25"
     },
     {
