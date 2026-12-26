@@ -7,6 +7,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -375,7 +376,8 @@ fun RigCareerCommandCenter(
 
                 CareerInnerTab.TRACKER -> TrackerTabContent(
                     applications = state.applications,
-                    strings = strings
+                    strings = strings,
+                    onMarkReplyRead = { appId -> viewModel.markReplyRead(appId) }
                 )
             }
         }
@@ -413,6 +415,12 @@ private fun MatchesTabContent(
     ) {
         itemsIndexed(matches, key = { index, job -> "${job.id}_$index" }) { _, job ->
             val isApplied = job.id in appliedJobIds
+            val channel = remember(job) { CareerTextFormatter.resolveApplyChannel(job) }
+            val (channelLabel, channelBg, channelFg) = when (channel) {
+                "email" -> Triple("Email", shiftColors.leaveFill, shiftColors.leaveContent)
+                "linkedin" -> Triple("LinkedIn", shiftColors.workFill, shiftColors.workContent)
+                else -> Triple("Web", shiftColors.customFill, shiftColors.customBadge)
+            }
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = MaterialTheme.colorScheme.surfaceContainer,
@@ -481,6 +489,12 @@ private fun MatchesTabContent(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
+                        CompactPill(
+                            text = channelLabel,
+                            bg = channelBg,
+                            fg = channelFg,
+                            icon = if (channel == "email") Icons.Outlined.Email else Icons.Filled.OpenInNew
+                        )
                         CompactPill(
                             text = job.rotation,
                             bg = shiftColors.leaveFill,
@@ -609,6 +623,9 @@ private fun TailoredCvsTabContent(
     }
     val recruiterEmail = remember(selectedJob) {
         CareerTextFormatter.resolveRecruiterEmail(selectedJob)
+    }
+    val applyChannel = remember(selectedJob) {
+        CareerTextFormatter.resolveApplyChannel(selectedJob)
     }
     val validExternalUrl = remember(selectedJob.applyUrl) {
         selectedJob.applyUrl.trim().takeIf {
@@ -809,6 +826,38 @@ private fun TailoredCvsTabContent(
                     Text(strings.careerDownloadAction, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
+            if (recruiterEmail.isNotBlank()) {
+                Spacer(Modifier.height(10.dp))
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = shiftColors.leaveFill,
+                    border = BorderStroke(1.dp, shiftColors.leaveBorder),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Email,
+                            contentDescription = null,
+                            tint = shiftColors.leaveAccent,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                            Text(
+                                text = recruiterEmail,
+                                style = MaterialTheme.typography.labelLarge,
+                                color = shiftColors.leaveContent,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+            }
             Spacer(Modifier.height(10.dp))
             Button(
                 onClick = {
@@ -848,6 +897,7 @@ private fun TailoredCvsTabContent(
                 Text(
                     text = when {
                         recruiterEmail.isNotBlank() -> strings.careerSendViaEmailAction
+                        applyChannel == "linkedin" && validExternalUrl != null -> "${strings.careerOpenAndApplyAction} (LinkedIn)"
                         validExternalUrl != null -> strings.careerOpenAndApplyAction
                         else -> strings.careerCopyAction
                     },
@@ -915,7 +965,8 @@ private fun TailoredCvsTabContent(
 @Composable
 private fun TrackerTabContent(
     applications: List<ApplicationRecord>,
-    strings: AppStrings
+    strings: AppStrings,
+    onMarkReplyRead: (String) -> Unit
 ) {
     val shiftColors = LocalShiftColors.current
 
@@ -954,9 +1005,13 @@ private fun TrackerTabContent(
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = MaterialTheme.colorScheme.surfaceContainer,
-                border = BorderStroke(1.dp, shiftColors.subtleDivider),
+                border = BorderStroke(
+                    width = if (record.hasUnreadReply) 1.5.dp else 1.dp,
+                    color = if (record.hasUnreadReply) SolarAmber else shiftColors.subtleDivider
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
+                    .clickable(enabled = record.hasUnreadReply) { onMarkReplyRead(record.id) }
                     .testTag("career_tracker_card_${record.id}")
             ) {
                 Column(
@@ -980,6 +1035,17 @@ private fun TrackerTabContent(
                                 color = shiftColors.workAccent,
                                 fontWeight = FontWeight.SemiBold
                             )
+                            if (record.applyEmail.isNotBlank()) {
+                                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                                    Text(
+                                        text = record.applyEmail,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = shiftColors.leaveAccent,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
                             Text(
                                 text = "${strings.careerSentDatePrefix}: ${record.sentDate}",
                                 style = MaterialTheme.typography.labelSmall,
@@ -987,18 +1053,37 @@ private fun TrackerTabContent(
                             )
                         }
                         Spacer(Modifier.width(8.dp))
-                        Surface(
-                            shape = RoundedCornerShape(999.dp),
-                            color = badgeBg,
-                            border = BorderStroke(1.dp, badgeBorder)
+                        Column(
+                            horizontalAlignment = Alignment.End,
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            Text(
-                                text = badgeLabel,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = badgeFg,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                            )
+                            Surface(
+                                shape = RoundedCornerShape(999.dp),
+                                color = badgeBg,
+                                border = BorderStroke(1.dp, badgeBorder)
+                            ) {
+                                Text(
+                                    text = badgeLabel,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = badgeFg,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                )
+                            }
+                            if (record.hasUnreadReply) {
+                                Surface(
+                                    shape = RoundedCornerShape(999.dp),
+                                    color = SolarAmber
+                                ) {
+                                    Text(
+                                        text = "● New Reply",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = Color(0xFF0B1120),
+                                        fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                                    )
+                                }
+                            }
                         }
                     }
 
