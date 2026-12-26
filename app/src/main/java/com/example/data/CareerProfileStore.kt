@@ -176,6 +176,10 @@ class CareerProfileStore(context: Context) {
                         put("status", rec.status.apiValue)
                         put("reply_preview", rec.replyPreview)
                         put("ai_suggestion", rec.aiSuggestion)
+                        put("apply_email", rec.applyEmail)
+                        put("message_id", rec.messageId)
+                        put("thread_id", rec.threadId)
+                        put("has_unread_reply", rec.hasUnreadReply)
                     }
                 )
             }
@@ -199,7 +203,11 @@ class CareerProfileStore(context: Context) {
                                 sentDate = obj.optString("sent_date", ""),
                                 status = ApplicationStatus.fromRaw(obj.optString("status")),
                                 replyPreview = obj.optString("reply_preview", ""),
-                                aiSuggestion = obj.optString("ai_suggestion", "")
+                                aiSuggestion = obj.optString("ai_suggestion", ""),
+                                applyEmail = obj.optString("apply_email", "").trim(),
+                                messageId = obj.optString("message_id", "").trim(),
+                                threadId = obj.optString("thread_id", "").trim(),
+                                hasUnreadReply = obj.optBoolean("has_unread_reply", false)
                             )
                         )
                     }
@@ -228,6 +236,8 @@ class CareerProfileStore(context: Context) {
                         put("published_at", job.publishedAt)
                         put("region", job.region)
                         put("recruiter_email", job.recruiterEmail)
+                        put("apply_email", job.applyEmail)
+                        put("apply_channel", job.applyChannel)
                     }
                 )
             }
