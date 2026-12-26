@@ -36,6 +36,15 @@ BLACKLIST_KEYWORDS = [
     "reuters",
 ]
 
+EMAIL_REGEX = re.compile(r"[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}")
+IGNORED_EMAIL_DOMAINS = (
+    "example.com",
+    "sentry.io",
+    "wixpress.com",
+    "google.com",
+    "gstatic.com",
+)
+
 RSS_QUERIES = [
     'site:linkedin.com/jobs ("Electrical Supervisor" OR "Chief Electrician" OR "Rig Electrician") ("Saudi Arabia" OR "UAE" OR "Kuwait" OR "Qatar" OR "Oman" OR "Bahrain")',
     'site:linkedin.com/jobs ("E&I Supervisor" OR "Electrical Engineer" OR "PLC" OR "ATEX" OR "SCR" OR "VFD") ("Oil" OR "Gas" OR "Drilling" OR "Rig") ("Saudi" OR "UAE" OR "Kuwait" OR "Qatar" OR "Oman" OR "Bahrain")',
@@ -53,7 +62,7 @@ RSS_QUERIES = [
     'site:gulftalent.com ("Electrical Supervisor" OR "Chief Electrician" OR "Rig Electrician" OR "E&I") ("Saudi" OR "UAE" OR "Kuwait" OR "Qatar" OR "Oman" OR "Bahrain")',
     'site:naukrigulf.com ("Electrical" OR "E&I" OR "Drilling" OR "Rig") ("Oil" OR "Gas")',
     'site:energyjobline.com ("Electrical" OR "E&I") ("Middle East" OR "UAE" OR "Saudi" OR "Kuwait" OR "Qatar" OR "Oman" OR "Bahrain")',
-    '(site:careers.aramco.com OR site:jobs.slb.com OR site:jobs.halliburton.com OR site:careers.bakerhughes.com OR site:careers.qatarenergy.qa OR site:careers.oq.com) ("Electrical" OR "Electrician" OR "E&I")',
+    '(site:careers.aramco.com OR site:careers.adnoc.ae OR site:careers.pdo.co.om OR site:careers.kockw.com OR site:jobs.slb.com OR site:jobs.halliburton.com OR site:careers.bakerhughes.com OR site:careers.qatarenergy.qa OR site:careers.oq.com) ("Electrical" OR "Electrician" OR "E&I")',
 ]
 
 JOOBLE_LOCATIONS = ["UAE", "Saudi Arabia", "Qatar", "Kuwait", "Oman", "Bahrain"]
@@ -63,9 +72,31 @@ JOOBLE_KEYWORDS = [
     "Rig Electrician",
     "E&I Supervisor",
 ]
+
+
 def is_blacklisted(text: str, url: str = "") -> bool:
     combined = f"{text} {url}".lower()
     return any(b in combined for b in BLACKLIST_KEYWORDS)
+
+
+def extract_apply_email(text: str) -> str:
+    if not text:
+        return ""
+    for match in EMAIL_REGEX.findall(text):
+        email = match.strip().strip(".,;:()[]{}").lower()
+        domain = email.split("@")[-1]
+        if any(domain.endswith(ignored) for ignored in IGNORED_EMAIL_DOMAINS):
+            continue
+        return email
+    return ""
+
+
+def detect_apply_channel(url: str, apply_email: str) -> str:
+    if apply_email:
+        return "email"
+    if "linkedin.com" in (url or "").lower():
+        return "linkedin"
+    return "web"
 
 
 def detect_gulf_location(text: str) -> str:
@@ -215,8 +246,17 @@ def detect_source(url: str, fallback: str = "Web") -> str:
         return "NaukriGulf"
     if "energyjobline.com" in low:
         return "EnergyJobline"
+    if "aramco.com" in low:
+        return "Saudi Aramco"
+    if "adnoc.ae" in low:
+        return "ADNOC"
+    if "qatarenergy.qa" in low:
+        return "QatarEnergy"
+    if "pdo.co.om" in low:
+        return "PDO"
+    if "kockw.com" in low:
+        return "KOC"
     return fallback
-
 
 
 def parse_pub_date(raw: str) -> datetime | None:
@@ -247,6 +287,8 @@ def make_job_record(
 ) -> dict:
     clean_title = strip_html(title)[:180]
     clean_desc = strip_html(description)[:600]
+    apply_email = extract_apply_email(f"{title} {clean_desc}")
+    apply_channel = detect_apply_channel(url, apply_email)
     job_id = "live_" + hashlib.md5(f"{clean_title}|{url}".encode("utf-8")).hexdigest()[:10]
     record = {
         "id": job_id,
@@ -262,6 +304,8 @@ def make_job_record(
         "summary": clean_desc[:240],
         "description": clean_desc,
         "url": url,
+        "apply_email": apply_email,
+        "apply_channel": apply_channel,
         "tailored_bullets": [
             f"Direct experience aligned with {clean_title}",
             "19+ years of onshore drilling rig electrical maintenance & supervision",
@@ -394,6 +438,7 @@ def main() -> None:
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
     print(f"Saved {len(final_jobs)} jobs to {OUTPUT_PATH}")
+
 
 if __name__ == "__main__":
     main()
