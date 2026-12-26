@@ -205,7 +205,9 @@ data class JobMatch(
     val applyUrl: String = "",
     val publishedAt: String = "",
     val region: String = "",
-    val recruiterEmail: String = ""
+    val recruiterEmail: String = "",
+    val applyEmail: String = "",
+    val applyChannel: String = "web"
 )
 
 data class ApplicationRecord(
@@ -217,7 +219,11 @@ data class ApplicationRecord(
     val sentDate: String,
     val status: ApplicationStatus,
     val replyPreview: String,
-    val aiSuggestion: String
+    val aiSuggestion: String,
+    val applyEmail: String = "",
+    val messageId: String = "",
+    val threadId: String = "",
+    val hasUnreadReply: Boolean = false
 )
 
 private data class SampleJobTemplate(
@@ -840,7 +846,8 @@ object CareerTextFormatter {
     }
 
     fun resolveRecruiterEmail(job: JobMatch): String {
-        return extractEmailAddress(job.recruiterEmail)
+        return extractEmailAddress(job.applyEmail)
+            .ifBlank { extractEmailAddress(job.recruiterEmail) }
             .ifBlank {
                 if (job.applyUrl.trim().startsWith("mailto:", ignoreCase = true)) {
                     extractEmailAddress(job.applyUrl)
@@ -849,6 +856,15 @@ object CareerTextFormatter {
                 }
             }
             .ifBlank { extractEmailAddress(job.summary) }
+    }
+
+    fun resolveApplyChannel(job: JobMatch): String {
+        val resolvedEmail = resolveRecruiterEmail(job)
+        if (resolvedEmail.isNotEmpty()) return "email"
+        val channel = job.applyChannel.trim().lowercase()
+        if (channel == "email" || channel == "linkedin" || channel == "web") return channel
+        if (job.applyUrl.contains("linkedin.com", ignoreCase = true)) return "linkedin"
+        return "web"
     }
 
     fun buildMailtoUriString(
