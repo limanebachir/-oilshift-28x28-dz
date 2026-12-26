@@ -337,9 +337,16 @@ class CareerViewModel : ViewModel() {
         }
     }
 
-    fun applyToJob(job: JobMatch, replyPlaceholder: String, suggestionPlaceholder: String) {
+    fun applyToJob(
+        job: JobMatch,
+        replyPlaceholder: String,
+        suggestionPlaceholder: String,
+        messageId: String = "",
+        threadId: String = ""
+    ) {
         var nextAppliedIds: Set<String>? = null
         var nextApplications: List<ApplicationRecord>? = null
+        val resolvedEmail = CareerTextFormatter.resolveRecruiterEmail(job)
         _uiState.update { state ->
             if (job.id in state.appliedJobIds) return@update state
             val newRecord = ApplicationRecord(
@@ -351,7 +358,11 @@ class CareerViewModel : ViewModel() {
                 sentDate = ShiftDate.today().toIsoString(),
                 status = ApplicationStatus.SENT,
                 replyPreview = replyPlaceholder,
-                aiSuggestion = suggestionPlaceholder
+                aiSuggestion = suggestionPlaceholder,
+                applyEmail = resolvedEmail,
+                messageId = messageId,
+                threadId = threadId,
+                hasUnreadReply = false
             )
             val updatedIds = state.appliedJobIds + job.id
             val updatedApps = listOf(newRecord) + state.applications
@@ -363,6 +374,18 @@ class CareerViewModel : ViewModel() {
             )
         }
         nextAppliedIds?.let { profileStore?.saveAppliedJobIds(it) }
+        nextApplications?.let { profileStore?.saveApplications(it) }
+    }
+
+    fun markReplyRead(applicationId: String) {
+        var nextApplications: List<ApplicationRecord>? = null
+        _uiState.update { state ->
+            val updated = state.applications.map { app ->
+                if (app.id == applicationId) app.copy(hasUnreadReply = false) else app
+            }
+            nextApplications = updated
+            state.copy(applications = updated)
+        }
         nextApplications?.let { profileStore?.saveApplications(it) }
     }
 
