@@ -9,260 +9,291 @@ import com.example.model.ShiftDate
 
 /**
  * Complete 3-language instant localization (Arabic RTL, French LTR, English LTR).
+ *
+ * Implemented as an interface with singleton object implementations rather than a single
+ * large data class constructor to stay well under the DEX 255-argument-register limit
+ * (preventing ART VerifyError on <clinit> as localization grows).
  */
-data class AppStrings(
-    val appTitle: String,
-    val appSubtitle: String,
-    val creditsBanner: String,
-    val creditsTitle: String,
-    val creditsAuthor: String,
+interface AppStrings {
+    val appTitle: String
+    val appSubtitle: String
+    val creditsBanner: String
+    val creditsTitle: String
+    val creditsAuthor: String
     // Navigation tabs
-    val navCalendar: String,
-    val navHolidays: String,
-    val navAlarms: String,
-    val navCareer: String,
-    val navSettings: String,
+    val navCalendar: String
+    val navHolidays: String
+    val navAlarms: String
+    val navCareer: String
+    val navSettings: String
     // Onboarding
-    val welcomeTitle: String,
-    val welcomeSubtitle: String,
-    val firstNameLabel: String,
-    val lastNameLabel: String,
-    val workStartLabel: String,
-    val workEndLabel: String,
-    val preferredLanguageLabel: String,
-    val rotationCardTitle: String,
-    val rotationPresetsLabel: String,
-    val workDaysLabel: String,
-    val calculatedCycleFormat: String, // e.g. "%d Work / %d Leave"
-    val leaveDaysLabel: String,
-    val startUsingApp: String,
-    val validationNameRequired: String,
-    val validationDateOrder: String,
+    val welcomeTitle: String
+    val welcomeSubtitle: String
+    val firstNameLabel: String
+    val lastNameLabel: String
+    val workStartLabel: String
+    val workEndLabel: String
+    val preferredLanguageLabel: String
+    val rotationCardTitle: String
+    val rotationPresetsLabel: String
+    val workDaysLabel: String
+    val calculatedCycleFormat: String // e.g. "%d Work / %d Leave"
+    val leaveDaysLabel: String
+    val startUsingApp: String
+    val validationNameRequired: String
+    val validationDateOrder: String
     // Dashboard & Relève
-    val greetingMorning: String,
-    val greetingAfternoon: String,
-    val greetingEvening: String,
-    val statusInWork: String,
-    val statusInLeave: String,
-    val dayOfFormat: String, // "Day %1$d of %2$d"
-    val daysUntilReleve: String, // "%d days until Relève"
-    val releveTomorrow: String,
-    val releveToday: String,
-    val nextReleveDateLabel: String,
-    val workShortCode: String,
-    val leaveShortCode: String,
-    val workLegend: String,
-    val leaveLegend: String,
-    val religiousLegend: String,
-    val nationalLegend: String,
-    val todayButton: String,
-    val selectYear: String,
+    val greetingMorning: String
+    val greetingAfternoon: String
+    val greetingEvening: String
+    val statusInWork: String
+    val statusInLeave: String
+    val dayOfFormat: String // "Day %1$d of %2$d"
+    val daysUntilReleve: String // "%d days until Relève"
+    val releveTomorrow: String
+    val releveToday: String
+    val nextReleveDateLabel: String
+    val workShortCode: String
+    val leaveShortCode: String
+    val workLegend: String
+    val leaveLegend: String
+    val religiousLegend: String
+    val nationalLegend: String
+    val todayButton: String
+    val selectYear: String
     // Holiday Conflict Checker
-    val conflictCheckerTitle: String,
-    val conflictCheckerSubtitle: String,
-    val onDutyBadge: String,
-    val onLeaveBadge: String,
-    val noUpcomingMajorHolidays: String,
+    val conflictCheckerTitle: String
+    val conflictCheckerSubtitle: String
+    val onDutyBadge: String
+    val onLeaveBadge: String
+    val noUpcomingMajorHolidays: String
     // Day detail & Notes
-    val dayDetailsTitle: String,
-    val workDayNumber: String,
-    val leaveDayNumber: String,
-    val holidaysOnThisDay: String,
-    val notesAndAppointments: String,
-    val noNotesForDay: String,
-    val addNoteOrAppointment: String,
-    val editNoteTitle: String,
-    val noteTitleLabel: String,
-    val noteDetailsLabel: String,
-    val reminderTimeLabel: String,
-    val smartAlertsHeader: String,
-    val alert10DaysLabel: String,
-    val alert2DaysLabel: String,
-    val alertDayOfLabel: String,
-    val countdownRemainingFormat: String, // "باقي %d يوم"
-    val countdownToday: String,
-    val countdownTomorrow: String,
-    val countdownPassedFormat: String,
-    val saveAction: String,
-    val cancelAction: String,
-    val deleteAction: String,
-    val editAction: String,
+    val dayDetailsTitle: String
+    val workDayNumber: String
+    val leaveDayNumber: String
+    val holidaysOnThisDay: String
+    val notesAndAppointments: String
+    val noNotesForDay: String
+    val addNoteOrAppointment: String
+    val editNoteTitle: String
+    val noteTitleLabel: String
+    val noteDetailsLabel: String
+    val reminderTimeLabel: String
+    val smartAlertsHeader: String
+    val alert10DaysLabel: String
+    val alert2DaysLabel: String
+    val alertDayOfLabel: String
+    val countdownRemainingFormat: String // "باقي %d يوم"
+    val countdownToday: String
+    val countdownTomorrow: String
+    val countdownPassedFormat: String
+    val saveAction: String
+    val cancelAction: String
+    val deleteAction: String
+    val editAction: String
     // Alert banners & ringing modal
-    val activeAlertsTitle: String,
-    val alertStage10Days: String,
-    val alertStage2Days: String,
-    val alertStageToday: String,
-    val snoozeAction: String,
-    val dismissAction: String,
-    val ringingNowTitle: String,
-    val stopAlarmAction: String,
-    val testBellAction: String,
+    val activeAlertsTitle: String
+    val alertStage10Days: String
+    val alertStage2Days: String
+    val alertStageToday: String
+    val snoozeAction: String
+    val dismissAction: String
+    val ringingNowTitle: String
+    val stopAlarmAction: String
+    val testBellAction: String
     // Holidays Manager
-    val holidaysHeaderTitle: String,
-    val holidaysHeaderSubtitle: String,
-    val filterAll: String,
-    val filterNational: String,
-    val filterReligious: String,
-    val filterCustom: String,
-    val addCustomEvent: String,
-    val editHolidayTitle: String,
-    val holidayNameLabel: String,
-    val holidayDateLabel: String,
-    val holidayTypeLabel: String,
-    val shiftDateHint: String,
-    val plusOneDay: String,
-    val minusOneDay: String,
-    val restoreDefaultHolidays: String,
+    val holidaysHeaderTitle: String
+    val holidaysHeaderSubtitle: String
+    val filterAll: String
+    val filterNational: String
+    val filterReligious: String
+    val filterCustom: String
+    val addCustomEvent: String
+    val editHolidayTitle: String
+    val holidayNameLabel: String
+    val holidayDateLabel: String
+    val holidayTypeLabel: String
+    val shiftDateHint: String
+    val plusOneDay: String
+    val minusOneDay: String
+    val restoreDefaultHolidays: String
     // Alarms tab
-    val alarmsHeaderTitle: String,
-    val alarmsHeaderSubtitle: String,
-    val addAlarmButton: String,
-    val editAlarmTitle: String,
-    val alarmLabelHint: String,
-    val workShiftOnlyLabel: String,
-    val workShiftOnlyDesc: String,
-    val repeatDaysLabel: String,
-    val alarmToneLabel: String,
-    val toneRigBell: String,
-    val toneRadarPulse: String,
-    val toneWarmChime: String,
-    val testSoundButton: String,
-    val stopSoundButton: String,
-    val activeOnWorkDays: String,
-    val activeEveryCycle: String,
-    val pausedOnLeaveHint: String,
-    val noAlarmsEmpty: String,
+    val alarmsHeaderTitle: String
+    val alarmsHeaderSubtitle: String
+    val addAlarmButton: String
+    val editAlarmTitle: String
+    val alarmLabelHint: String
+    val workShiftOnlyLabel: String
+    val workShiftOnlyDesc: String
+    val repeatDaysLabel: String
+    val alarmToneLabel: String
+    val toneRigBell: String
+    val toneRadarPulse: String
+    val toneWarmChime: String
+    val testSoundButton: String
+    val stopSoundButton: String
+    val activeOnWorkDays: String
+    val activeEveryCycle: String
+    val pausedOnLeaveHint: String
+    val noAlarmsEmpty: String
     // Settings
-    val settingsTitle: String,
-    val profileSection: String,
-    val editProfileButton: String,
-    val appearanceSection: String,
-    val darkModeLabel: String,
-    val darkModeDesc: String,
-    val languageSection: String,
-    val calendarTypeSection: String,
-    val calendarGregorian: String,
-    val calendarHijri: String,
-    val hijriEraSuffix: String,
-    val scheduleExportSection: String,
-    val export6MonthButton: String,
-    val export6MonthDesc: String,
-    val schedulePreviewTitle: String,
-    val shareScheduleAction: String,
-    val notificationPermTitle: String,
-    val notificationPermDesc: String,
-    val enableNotificationsAction: String,
-    val notificationsEnabledBadge: String,
-    val offlineReadyBadge: String,
+    val settingsTitle: String
+    val profileSection: String
+    val editProfileButton: String
+    val appearanceSection: String
+    val darkModeLabel: String
+    val darkModeDesc: String
+    val languageSection: String
+    val calendarTypeSection: String
+    val calendarGregorian: String
+    val calendarHijri: String
+    val hijriEraSuffix: String
+    val scheduleExportSection: String
+    val export6MonthButton: String
+    val export6MonthDesc: String
+    val schedulePreviewTitle: String
+    val shareScheduleAction: String
+    val notificationPermTitle: String
+    val notificationPermDesc: String
+    val enableNotificationsAction: String
+    val notificationsEnabledBadge: String
+    val offlineReadyBadge: String
     // Career Server URL (Settings)
-    val careerServerSection: String,
-    val careerServerLabel: String,
-    val careerServerHint: String,
-    val careerServerSaveAction: String,
-    val careerServerSavedMsg: String,
-    val careerServerOfflineNote: String,
+    val careerServerSection: String
+    val careerServerLabel: String
+    val careerServerHint: String
+    val careerServerSaveAction: String
+    val careerServerSavedMsg: String
+    val careerServerOfflineNote: String
+    // Google OAuth / Gmail Integration (Settings)
+    val gmailOAuthSection: String
+    val gmailOAuthDesc: String
+    val gmailConnectedBadge: String
+    val gmailNotConnectedBadge: String
+    val gmailScopesLabel: String
+    val gmailConnectAction: String
+    val gmailReconnectAction: String
+    val gmailDisconnectAction: String
+    val gmailConnectedToast: String
+    val gmailDisconnectedToast: String
+    val gmailAuthFailedPrefix: String
     // RigCareer AI - Hero
-    val careerHeroTitle: String,
-    val careerHeroBadge: String,
-    val careerHeroSubtitle: String,
-    val careerHeroFeature1: String,
-    val careerHeroFeature2: String,
-    val careerHeroFeature3: String,
-    val careerHeroCta: String,
+    val careerHeroTitle: String
+    val careerHeroBadge: String
+    val careerHeroSubtitle: String
+    val careerHeroFeature1: String
+    val careerHeroFeature2: String
+    val careerHeroFeature3: String
+    val careerHeroCta: String
     // RigCareer AI - Wizard
-    val careerWizardTitle: String,
-    val careerWizardSubtitle: String,
-    val careerFullNameLabel: String,
-    val careerEmailLabel: String,
-    val careerEmailPlaceholder: String,
-    val careerLinkedInLabel: String,
-    val careerLinkedInPlaceholder: String,
-    val careerSpecialtyLabel: String,
-    val careerSpecialtyPlaceholder: String,
-    val careerBrowseRolesAction: String,
-    val careerRolePickerTitle: String,
-    val careerRoleSearchHint: String,
-    val careerNoRolesFound: String,
-    val careerDeptDrilling: String,
-    val careerDeptElectrical: String,
-    val careerDeptMechanical: String,
-    val careerDeptHse: String,
-    val careerDeptProduction: String,
-    val careerDeptLogistics: String,
-    val careerExperienceLabel: String,
-    val careerSkillsHeader: String,
-    val careerSkillCatSafety: String,
-    val careerSkillCatOperations: String,
-    val careerSkillCatTechnical: String,
-    val careerCustomSkillLabel: String,
-    val careerCustomSkillHint: String,
-    val careerAddSkillAction: String,
-    val careerRegionHeader: String,
-    val careerRegionAlgeria: String,
-    val careerRegionGulf: String,
-    val careerRegionWorldwide: String,
-    val careerRegionAll: String,
-    val careerCvHeader: String,
-    val careerUploadCvButton: String,
-    val careerCvAttachedFormat: String,
-    val careerCvPasteLabel: String,
-    val careerCvPastePlaceholder: String,
-    val careerNotesLabel: String,
-    val careerNotesPlaceholder: String,
-    val careerLaunchCta: String,
-    val careerSearchingLabel: String,
-    val careerValidationHint: String,
-    val careerResetProfileAction: String,
-    val careerProfileSavedToast: String,
+    val careerWizardTitle: String
+    val careerWizardSubtitle: String
+    val careerFullNameLabel: String
+    val careerEmailLabel: String
+    val careerEmailPlaceholder: String
+    val careerLinkedInLabel: String
+    val careerLinkedInPlaceholder: String
+    val careerSpecialtyLabel: String
+    val careerSpecialtyPlaceholder: String
+    val careerBrowseRolesAction: String
+    val careerRolePickerTitle: String
+    val careerRoleSearchHint: String
+    val careerNoRolesFound: String
+    val careerDeptDrilling: String
+    val careerDeptElectrical: String
+    val careerDeptMechanical: String
+    val careerDeptHse: String
+    val careerDeptProduction: String
+    val careerDeptLogistics: String
+    val careerExperienceLabel: String
+    val careerSkillsHeader: String
+    val careerSkillCatSafety: String
+    val careerSkillCatOperations: String
+    val careerSkillCatTechnical: String
+    val careerCustomSkillLabel: String
+    val careerCustomSkillHint: String
+    val careerAddSkillAction: String
+    val careerRegionHeader: String
+    val careerRegionAlgeria: String
+    val careerRegionGulf: String
+    val careerRegionWorldwide: String
+    val careerRegionAll: String
+    val careerCvHeader: String
+    val careerUploadCvButton: String
+    val careerCvAttachedFormat: String
+    val careerCvPasteLabel: String
+    val careerCvPastePlaceholder: String
+    val careerNotesLabel: String
+    val careerNotesPlaceholder: String
+    val careerLaunchCta: String
+    val careerSearchingLabel: String
+    val careerValidationHint: String
+    val careerResetProfileAction: String
+    val careerProfileSavedToast: String
     // RigCareer AI - Command Center
-    val careerEditProfileAction: String,
-    val careerRefreshAction: String,
-    val careerOfflinePreviewBadge: String,
-    val careerLiveServerBadge: String,
-    val careerLiveAutoUpdatedBadge: String,
-    val careerLastUpdatedPrefix: String,
-    val careerOpenJobLink: String,
-    val careerServerFallbackNotice: String,
-    val careerTabMatches: String,
-    val careerTabCvs: String,
-    val careerTabTracker: String,
-    val careerMatchLabel: String,
-    val careerViewCvAndApply: String,
-    val careerAppliedBadge: String,
-    val careerSourcePrefix: String,
-    val careerTailoredBulletsHeader: String,
-    val careerCoverLetterHeader: String,
-    val careerCopyAction: String,
-    val careerShareAction: String,
-    val careerDownloadAction: String,
-    val careerApplyNowAction: String,
-    val careerSendViaEmailAction: String,
-    val careerOpenAndApplyAction: String,
-    val careerMarkAsAppliedAction: String,
-    val careerCandidateHeaderLabel: String,
-    val careerCoverCopiedOpeningToast: String,
-    val careerOpeningEmailToast: String,
-    val careerNoEmailAppToast: String,
-    val careerNoApplyTargetToast: String,
-    val careerCopiedMessage: String,
-    val careerSavedMessage: String,
-    val careerAppliedSuccessMessage: String,
-    val careerNoMatchesEmpty: String,
-    val careerNoApplicationsEmpty: String,
-    val careerStatusSent: String,
-    val careerStatusInReview: String,
-    val careerStatusInterview: String,
-    val careerReplyPreviewHeader: String,
-    val careerAiSuggestionHeader: String,
-    val careerSentDatePrefix: String,
-    val careerLocalReplyPlaceholder: String,
-    val careerLocalSuggestionPlaceholder: String,
+    val careerEditProfileAction: String
+    val careerRefreshAction: String
+    val careerOfflinePreviewBadge: String
+    val careerLiveServerBadge: String
+    val careerLiveAutoUpdatedBadge: String
+    val careerLastUpdatedPrefix: String
+    val careerOpenJobLink: String
+    val careerServerFallbackNotice: String
+    val careerTabMatches: String
+    val careerTabCvs: String
+    val careerTabTracker: String
+    val careerMatchLabel: String
+    val careerViewCvAndApply: String
+    val careerAppliedBadge: String
+    val careerSourcePrefix: String
+    val careerTailoredBulletsHeader: String
+    val careerCoverLetterHeader: String
+    val careerCopyAction: String
+    val careerShareAction: String
+    val careerDownloadAction: String
+    val careerApplyNowAction: String
+    val careerSendViaEmailAction: String
+    val careerOpenAndApplyAction: String
+    val careerMarkAsAppliedAction: String
+    val careerCandidateHeaderLabel: String
+    val careerCoverCopiedOpeningToast: String
+    val careerOpeningEmailToast: String
+    val careerNoEmailAppToast: String
+    val careerNoApplyTargetToast: String
+    val careerCvPdfHeader: String
+    val careerSelectCvPdfAction: String
+    val careerChangeCvPdfAction: String
+    val careerRemoveCvPdfAction: String
+    val careerCvPdfSavedToast: String
+    val careerCvPdfRemovedToast: String
+    val careerCvPdfRequiredToast: String
+    val careerRecipientEmailLabel: String
+    val careerRecipientEmailPlaceholder: String
+    val careerRecipientEmailRequiredToast: String
+    val careerSendAutoGmailAction: String
+    val careerSendingGmailLabel: String
+    val careerGmailSentSuccessToast: String
+    val careerGmailSendFailedPrefix: String
+    val careerGmailTokenExpiredToast: String
+    val careerCopiedMessage: String
+    val careerSavedMessage: String
+    val careerAppliedSuccessMessage: String
+    val careerNoMatchesEmpty: String
+    val careerNoApplicationsEmpty: String
+    val careerStatusSent: String
+    val careerStatusInReview: String
+    val careerStatusInterview: String
+    val careerReplyPreviewHeader: String
+    val careerAiSuggestionHeader: String
+    val careerSentDatePrefix: String
+    val careerLocalReplyPlaceholder: String
+    val careerLocalSuggestionPlaceholder: String
     // Calendar arrays
-    val monthNames: List<String>,
-    val hijriMonthNames: List<String>,
-    val weekdayShort: List<String>, // Mon..Sun (index 0 = Mon, 6 = Sun)
+    val monthNames: List<String>
+    val hijriMonthNames: List<String>
+    val weekdayShort: List<String> // Mon..Sun (index 0 = Mon, 6 = Sun)
     val weekdayLetter: List<String> // Mon..Sun single letter
-) {
+
     fun holidayName(holiday: HolidayEntity, language: AppLanguage): String = when (language) {
         AppLanguage.AR -> holiday.nameAr.ifBlank { holiday.nameEn }
         AppLanguage.FR -> holiday.nameFr.ifBlank { holiday.nameEn }
@@ -330,743 +361,821 @@ object OilShiftStrings {
         AppLanguage.EN -> English
     }
 
-    private val Arabic = AppStrings(
-        appTitle = "رزنامة المناوبة",
-        appSubtitle = "جميع أنظمة المناوبة لعمال قطاع النفط والغاز",
-        creditsBanner = "من إعداد: اليمان بشير — تطبيق مخصص لمساعدة عمال قطاع النفط والغاز بنظام المناوبة",
-        creditsTitle = "حول التطبيق",
-        creditsAuthor = "اليمان بشير",
-        navCalendar = "الرزنامة",
-        navHolidays = "الأعياد",
-        navAlarms = "المنبه",
-        navCareer = "الفرص AI",
-        navSettings = "الإعدادات",
-        welcomeTitle = "مرحباً بك في رزنامة المناوبة",
-        welcomeSubtitle = "اضبط جدول مناوبتك (28×28، 21×30، 14×14، 42×21 أو نظام مخصص) لمتابعة العمل والعطلة والأعياد والمنبه بدون إنترنت.",
-        firstNameLabel = "الاسم",
-        lastNameLabel = "اللقب",
-        workStartLabel = "تاريخ بداية العمل (الوردية الحالية)",
-        workEndLabel = "تاريخ بداية العطلة / التبديل (Relève)",
-        preferredLanguageLabel = "اللغة المفضلة",
-        rotationCardTitle = "نظام الدورة",
-        rotationPresetsLabel = "أنظمة سريعة",
-        workDaysLabel = "عدد أيام العمل",
-        calculatedCycleFormat = "نظام الدورة: %1\$d يوم عمل / %2\$d يوم عطلة",
-        leaveDaysLabel = "عدد أيام العطلة",
-        startUsingApp = "ابدأ استخدام الرزنامة",
-        validationNameRequired = "يرجى إدخال الاسم واللقب",
-        validationDateOrder = "تاريخ النهاية يجب أن يكون بعد تاريخ البداية",
-        greetingMorning = "صباح الخير",
-        greetingAfternoon = "مساء الخير",
-        greetingEvening = "مساء النور",
-        statusInWork = "في العمل (الموقع)",
-        statusInLeave = "في العطلة (الراحة)",
-        dayOfFormat = "اليوم %1\$d من %2\$d",
-        daysUntilReleve = "باقي %d يوم على التبديل (Relève)",
-        releveTomorrow = "التبديل (Relève) غداً!",
-        releveToday = "اليوم يوم التبديل!",
-        nextReleveDateLabel = "تاريخ التبديل القادم",
-        workShortCode = "عمل",
-        leaveShortCode = "راحة",
-        workLegend = "العمل",
-        leaveLegend = "العطلة",
-        religiousLegend = "ديني",
-        nationalLegend = "وطني",
-        todayButton = "اليوم",
-        selectYear = "اختر السنة",
-        conflictCheckerTitle = "فاحص تعارض الأعياد القادمة",
-        conflictCheckerSubtitle = "هل ستكون في العمل أم في العطلة خلال المناسبات الكبرى؟",
-        onDutyBadge = "في العمل",
-        onLeaveBadge = "في العطلة",
-        noUpcomingMajorHolidays = "لا توجد أعياد كبرى مبرمجة قريباً",
-        dayDetailsTitle = "تفاصيل اليوم",
-        workDayNumber = "يوم عمل رقم %1\$d من %2\$d",
-        leaveDayNumber = "يوم عطلة رقم %1\$d من %2\$d",
-        holidaysOnThisDay = "المناسبات في هذا اليوم",
-        notesAndAppointments = "الملاحظات والمواعيد",
-        noNotesForDay = "لا توجد ملاحظات أو مواعيد لهذا اليوم",
-        addNoteOrAppointment = "إضافة ملاحظة / موعد",
-        editNoteTitle = "تعديل الملاحظة / الموعد",
-        noteTitleLabel = "عنوان الموعد أو الملاحظة",
-        noteDetailsLabel = "تفاصيل إضافية (اختياري)",
-        reminderTimeLabel = "وقت التنبيه",
-        smartAlertsHeader = "التنبيهات الذكية التلقائية",
-        alert10DaysLabel = "تنبيه قبل 10 أيام",
-        alert2DaysLabel = "تنبيه قبل يومين",
-        alertDayOfLabel = "تنبيه ورنين يوم الموعد",
-        countdownRemainingFormat = "باقي %d يوم",
-        countdownToday = "اليوم!",
-        countdownTomorrow = "غداً (باقي 1 يوم)",
-        countdownPassedFormat = "مضى منذ %d يوم",
-        saveAction = "حفظ",
-        cancelAction = "إلغاء",
-        deleteAction = "حذف",
-        editAction = "تعديل",
-        activeAlertsTitle = "تنبيهات المواعيد النشطة",
-        alertStage10Days = "تذكير قبل 10 أيام",
-        alertStage2Days = "تذكير قبل يومين",
-        alertStageToday = "موعد اليوم!",
-        snoozeAction = "غفوة (5 د)",
-        dismissAction = "إيقاف",
-        ringingNowTitle = "تنبيه نشط الآن!",
-        stopAlarmAction = "إيقاف الرنين",
-        testBellAction = "تجربة الجرس",
-        holidaysHeaderTitle = "إدارة الأعياد والمناسبات",
-        holidaysHeaderSubtitle = "عدّل تواريخ الأعياد الهجرية (±1 يوم) أو أضف مناسباتك العائلية",
-        filterAll = "الكل",
-        filterNational = "وطني",
-        filterReligious = "ديني",
-        filterCustom = "عائلي/خاص",
-        addCustomEvent = "إضافة مناسبة",
-        editHolidayTitle = "تعديل المناسبة",
-        holidayNameLabel = "اسم المناسبة",
-        holidayDateLabel = "التاريخ",
-        holidayTypeLabel = "النوع",
-        shiftDateHint = "ضبط سريع (±1 يوم للأعياد الهجرية):",
-        plusOneDay = "+1 يوم",
-        minusOneDay = "-1 يوم",
-        restoreDefaultHolidays = "استعادة الأعياد الافتراضية",
-        alarmsHeaderTitle = "منبه العمل والورديات",
-        alarmsHeaderSubtitle = "منبهات ذكية تعمل تلقائياً أثناء أيام العمل فقط عند الرغبة",
-        addAlarmButton = "إضافة منبه",
-        editAlarmTitle = "إعداد المنبه",
-        alarmLabelHint = "تسمية المنبه (مثال: الاستيقاظ للمناوبة)",
-        workShiftOnlyLabel = "أيام العمل فقط (28 يوم)",
-        workShiftOnlyDesc = "يتوقف المنبه تلقائياً أثناء أيام العطلة والراحة",
-        repeatDaysLabel = "أيام التكرار",
-        alarmToneLabel = "نغمة المنبه",
-        toneRigBell = "جرس الحقل القوي",
-        toneRadarPulse = "نبض الرادار الحاد",
-        toneWarmChime = "نغمة الفجر الهادئة",
-        testSoundButton = "تجربة الصوت",
-        stopSoundButton = "إيقاف الصوت",
-        activeOnWorkDays = "أيام العمل فقط",
-        activeEveryCycle = "جميع الأيام",
-        pausedOnLeaveHint = "أنت حالياً في العطلة — المنبهات المخصصة للعمل متوقفة مؤقتاً",
-        noAlarmsEmpty = "لا توجد منبهات بعد. أضف منبهك الصباحي للوردية.",
-        settingsTitle = "الإعدادات والملف الشخصي",
-        profileSection = "الملف الشخصي ونظام الدورة",
-        editProfileButton = "تعديل البيانات وتواريخ المناوبة",
-        appearanceSection = "المظهر والراحة البصرية",
-        darkModeLabel = "الوضع الليلي (مثالي للورديات الليلية)",
-        darkModeDesc = "ألوان داكنة مريحة للعين في مواقع العمل",
-        languageSection = "اللغة / Language / Langue",
-        calendarTypeSection = "نوع التقويم",
-        calendarGregorian = "ميلادي",
-        calendarHijri = "هجري",
-        hijriEraSuffix = "هـ",
-        scheduleExportSection = "مشاركة وتصدير جدول 6 أشهر",
-        export6MonthButton = "عرض ومشاركة جدول 6 أشهر القادمة",
-        export6MonthDesc = "ملخص واضح لجميع فترات العمل والعطلة القادمة للطباعة أو الإرسال",
-        schedulePreviewTitle = "جدول المناوبة للأشهر 6 القادمة",
-        shareScheduleAction = "مشاركة / حفظ الملخص",
-        notificationPermTitle = "إشعارات النظام",
-        notificationPermDesc = "تفعيل الإشعارات للتنبيهات التلقائية ومنبه العمل",
-        enableNotificationsAction = "تفعيل الإشعارات",
-        notificationsEnabledBadge = "الإشعارات مفعّلة",
-        offlineReadyBadge = "يعمل 100% بدون إنترنت",
-        careerServerSection = "خادم البحث الذكي (RigCareer AI)",
-        careerServerLabel = "رابط الخادم (Server URL)",
-        careerServerHint = "https://your-job-finder-server.com",
-        careerServerSaveAction = "حفظ الرابط",
-        careerServerSavedMsg = "تم حفظ رابط الخادم بنجاح",
-        careerServerOfflineNote = "عند تركه فارغاً، يعمل مسار الذكي بوضع المعاينة التجريبية بدون إنترنت.",
-        careerHeroTitle = "مسار الذكي | AI",
-        careerHeroBadge = "وكيل التوظيف لقطاع النفط والغاز",
-        careerHeroSubtitle = "يفحص وكيل الذكاء الاصطناعي وظائف الحفر في الخليج والعالم، يخصّص سيرتك الذاتية لكل فرصة، يرسل الطلبات ويتابع ردود الشركات تلقائياً.",
-        careerHeroFeature1 = "فحص ذكي لفرص الخليج والعالم (28/28)",
-        careerHeroFeature2 = "تخصيص السيرة الذاتية ورسالة التغطية لكل شركة",
-        careerHeroFeature3 = "تتبع حالة الطلبات والردود واقتراحات المتابعة",
-        careerHeroCta = "ابدأ الآن",
-        careerWizardTitle = "ملفك المهني الذكي",
-        careerWizardSubtitle = "أدخل بياناتك ومهاراتك الميدانية ليبدأ البحث وتخصيص السيرة الذاتية.",
-        careerFullNameLabel = "الاسم الكامل",
-        careerEmailLabel = "البريد الإلكتروني (Outlook / Gmail)",
-        careerEmailPlaceholder = "name@outlook.com / name@gmail.com",
-        careerLinkedInLabel = "رابط حساب LinkedIn (اختياري)",
-        careerLinkedInPlaceholder = "https://linkedin.com/in/your-profile",
-        careerSpecialtyLabel = "المسمى الوظيفي / التخصص",
-        careerSpecialtyPlaceholder = "مثال: حفار، مسؤول سلامة HSE، ميكانيكي، مشغل إنتاج...",
-        careerBrowseRolesAction = "تصفح الوظائف",
-        careerRolePickerTitle = "اختر وظيفتك أو تخصصك",
-        careerRoleSearchHint = "ابحث عن وظيفة (Driller, HSE, Mechanic...)",
-        careerNoRolesFound = "لا توجد نتيجة مطابقة — يمكنك كتابة تخصصك بحرية.",
-        careerDeptDrilling = "الحفر وطاقم الحفارة",
-        careerDeptElectrical = "الكهرباء والأتمتة",
-        careerDeptMechanical = "الميكانيك والصيانة",
-        careerDeptHse = "الصحة والسلامة والبيئة (HSE)",
-        careerDeptProduction = "الإنتاج والمكامن",
-        careerDeptLogistics = "اللوجستيات والدعم",
-        careerExperienceLabel = "سنوات الخبرة",
-        careerSkillsHeader = "المهارات والشهادات (متعددة التخصصات)",
-        careerSkillCatSafety = "السلامة والشهادات العامة",
-        careerSkillCatOperations = "العمليات الميدانية",
-        careerSkillCatTechnical = "المهارات التقنية",
-        careerCustomSkillLabel = "أضف مهارة مخصصة",
-        careerCustomSkillHint = "مثال: Drilling Rig Supervisor, CompEx...",
-        careerAddSkillAction = "إضافة",
-        careerRegionHeader = "المنطقة المستهدفة",
-        careerRegionAlgeria = "الجزائر",
-        careerRegionGulf = "الخليج",
-        careerRegionWorldwide = "العالم",
-        careerRegionAll = "الكل",
-        careerCvHeader = "السيرة الذاتية (CV)",
-        careerUploadCvButton = "رفع ملف CV (PDF / TXT)",
-        careerCvAttachedFormat = "تم إرفاق: %s",
-        careerCvPasteLabel = "أو الصق نص السيرة الذاتية هنا",
-        careerCvPastePlaceholder = "ملخص الخبرة، أنواع الحفارات، الشهادات...",
-        careerNotesLabel = "ملاحظات وتفضيلات الذكاء الاصطناعي",
-        careerNotesPlaceholder = "مثال: مناوبة 28/28 فقط، حد أدنى للراتب، دول مستبعدة...",
-        careerLaunchCta = "أطلق البحث الذكي",
-        careerSearchingLabel = "جاري البحث ومطابقة الفرص...",
-        careerValidationHint = "يمكنك البدء مباشرة أو إضافة بريدك وتخصصك لنتائج أدق.",
-        careerResetProfileAction = "مسح البيانات وإعادة البدء",
-        careerProfileSavedToast = "تم حفظ بياناتك بنجاح",
-        careerEditProfileAction = "تعديل الملف",
-        careerRefreshAction = "تحديث",
-        careerOfflinePreviewBadge = "وضع المعاينة المحلية",
-        careerLiveServerBadge = "متصل بالخادم المباشر",
-        careerLiveAutoUpdatedBadge = "متصل · محدّث تلقائياً",
-        careerLastUpdatedPrefix = "آخر تحديث",
-        careerOpenJobLink = "فتح الإعلان",
-        careerServerFallbackNotice = "تعذر الاتصال بالإنترنت أو الخادم — يتم عرض نتائج معاينة محلية.",
-        careerTabMatches = "الفرص المطابقة",
-        careerTabCvs = "خزنة السير الذاتية",
-        careerTabTracker = "متتبع الردود",
-        careerMatchLabel = "تطابق",
-        careerViewCvAndApply = "عرض السيرة والتقديم",
-        careerAppliedBadge = "تم التقديم",
-        careerSourcePrefix = "المصدر",
-        careerTailoredBulletsHeader = "نقاط السيرة الذاتية المخصّصة",
-        careerCoverLetterHeader = "رسالة التغطية (Cover Letter)",
-        careerCopyAction = "نسخ",
-        careerShareAction = "مشاركة",
-        careerDownloadAction = "حفظ",
-        careerApplyNowAction = "تقديم الآن",
-        careerSendViaEmailAction = "إرسال عبر البريد (Outlook / Gmail)",
-        careerOpenAndApplyAction = "نسخ الرسالة وفتح رابط الوظيفة",
-        careerMarkAsAppliedAction = "تحديد كـ تم التقديم",
-        careerCandidateHeaderLabel = "معلومات التواصل في السيرة الذاتية",
-        careerCoverCopiedOpeningToast = "تم نسخ رسالة التغطية! جارٍ فتح صفحة الوظيفة...",
-        careerOpeningEmailToast = "جارٍ فتح تطبيق البريد الإلكتروني...",
-        careerNoEmailAppToast = "لا يوجد تطبيق بريد — تم نسخ رسالة التغطية إلى الحافظة",
-        careerNoApplyTargetToast = "تم نسخ رسالة التغطية إلى الحافظة",
-        careerCopiedMessage = "تم النسخ إلى الحافظة",
-        careerSavedMessage = "تم حفظ الملف بنجاح",
-        careerAppliedSuccessMessage = "تم تسجيل طلب التقديم في متتبع الردود",
-        careerNoMatchesEmpty = "لا توجد عروض مطابقة لتخصصك وخبرتك حالياً — سيتم التحديث تلقائياً",
-        careerNoApplicationsEmpty = "لا توجد طلبات مسجلة بعد. قدّم على إحدى الفرص المطابقة.",
-        careerStatusSent = "تم الإرسال",
-        careerStatusInReview = "قيد المراجعة",
-        careerStatusInterview = "مقابلة",
-        careerReplyPreviewHeader = "معاينة الرد",
-        careerAiSuggestionHeader = "اقتراح المسار الذكي",
-        careerSentDatePrefix = "تاريخ الإرسال",
-        careerLocalReplyPlaceholder = "تم تسجيل طلبك بنجاح مع السيرة الذاتية المخصّصة ورسالة التغطية. بانتظار رد مسؤول التوظيف.",
-        careerLocalSuggestionPlaceholder = "احتفظ بنسخ رقمية من شهادات H2S و ATEX وتأكد من جاهزيتك للمناوبة 28/28.",
-        monthNames = listOf(
+    private object Arabic : AppStrings {
+        override val appTitle = "رزنامة المناوبة"
+        override val appSubtitle = "جميع أنظمة المناوبة لعمال قطاع النفط والغاز"
+        override val creditsBanner = "من إعداد: اليمان بشير — تطبيق مخصص لمساعدة عمال قطاع النفط والغاز بنظام المناوبة"
+        override val creditsTitle = "حول التطبيق"
+        override val creditsAuthor = "اليمان بشير"
+        override val navCalendar = "الرزنامة"
+        override val navHolidays = "الأعياد"
+        override val navAlarms = "المنبه"
+        override val navCareer = "الفرص AI"
+        override val navSettings = "الإعدادات"
+        override val welcomeTitle = "مرحباً بك في رزنامة المناوبة"
+        override val welcomeSubtitle = "اضبط جدول مناوبتك (28×28، 21×30، 14×14، 42×21 أو نظام مخصص) لمتابعة العمل والعطلة والأعياد والمنبه بدون إنترنت."
+        override val firstNameLabel = "الاسم"
+        override val lastNameLabel = "اللقب"
+        override val workStartLabel = "تاريخ بداية العمل (الوردية الحالية)"
+        override val workEndLabel = "تاريخ بداية العطلة / التبديل (Relève)"
+        override val preferredLanguageLabel = "اللغة المفضلة"
+        override val rotationCardTitle = "نظام الدورة"
+        override val rotationPresetsLabel = "أنظمة سريعة"
+        override val workDaysLabel = "عدد أيام العمل"
+        override val calculatedCycleFormat = "نظام الدورة: %1\$d يوم عمل / %2\$d يوم عطلة"
+        override val leaveDaysLabel = "عدد أيام العطلة"
+        override val startUsingApp = "ابدأ استخدام الرزنامة"
+        override val validationNameRequired = "يرجى إدخال الاسم واللقب"
+        override val validationDateOrder = "تاريخ النهاية يجب أن يكون بعد تاريخ البداية"
+        override val greetingMorning = "صباح الخير"
+        override val greetingAfternoon = "مساء الخير"
+        override val greetingEvening = "مساء النور"
+        override val statusInWork = "في العمل (الموقع)"
+        override val statusInLeave = "في العطلة (الراحة)"
+        override val dayOfFormat = "اليوم %1\$d من %2\$d"
+        override val daysUntilReleve = "باقي %d يوم على التبديل (Relève)"
+        override val releveTomorrow = "التبديل (Relève) غداً!"
+        override val releveToday = "اليوم يوم التبديل!"
+        override val nextReleveDateLabel = "تاريخ التبديل القادم"
+        override val workShortCode = "عمل"
+        override val leaveShortCode = "راحة"
+        override val workLegend = "العمل"
+        override val leaveLegend = "العطلة"
+        override val religiousLegend = "ديني"
+        override val nationalLegend = "وطني"
+        override val todayButton = "اليوم"
+        override val selectYear = "اختر السنة"
+        override val conflictCheckerTitle = "فاحص تعارض الأعياد القادمة"
+        override val conflictCheckerSubtitle = "هل ستكون في العمل أم في العطلة خلال المناسبات الكبرى؟"
+        override val onDutyBadge = "في العمل"
+        override val onLeaveBadge = "في العطلة"
+        override val noUpcomingMajorHolidays = "لا توجد أعياد كبرى مبرمجة قريباً"
+        override val dayDetailsTitle = "تفاصيل اليوم"
+        override val workDayNumber = "يوم عمل رقم %1\$d من %2\$d"
+        override val leaveDayNumber = "يوم عطلة رقم %1\$d من %2\$d"
+        override val holidaysOnThisDay = "المناسبات في هذا اليوم"
+        override val notesAndAppointments = "الملاحظات والمواعيد"
+        override val noNotesForDay = "لا توجد ملاحظات أو مواعيد لهذا اليوم"
+        override val addNoteOrAppointment = "إضافة ملاحظة / موعد"
+        override val editNoteTitle = "تعديل الملاحظة / الموعد"
+        override val noteTitleLabel = "عنوان الموعد أو الملاحظة"
+        override val noteDetailsLabel = "تفاصيل إضافية (اختياري)"
+        override val reminderTimeLabel = "وقت التنبيه"
+        override val smartAlertsHeader = "التنبيهات الذكية التلقائية"
+        override val alert10DaysLabel = "تنبيه قبل 10 أيام"
+        override val alert2DaysLabel = "تنبيه قبل يومين"
+        override val alertDayOfLabel = "تنبيه ورنين يوم الموعد"
+        override val countdownRemainingFormat = "باقي %d يوم"
+        override val countdownToday = "اليوم!"
+        override val countdownTomorrow = "غداً (باقي 1 يوم)"
+        override val countdownPassedFormat = "مضى منذ %d يوم"
+        override val saveAction = "حفظ"
+        override val cancelAction = "إلغاء"
+        override val deleteAction = "حذف"
+        override val editAction = "تعديل"
+        override val activeAlertsTitle = "تنبيهات المواعيد النشطة"
+        override val alertStage10Days = "تذكير قبل 10 أيام"
+        override val alertStage2Days = "تذكير قبل يومين"
+        override val alertStageToday = "موعد اليوم!"
+        override val snoozeAction = "غفوة (5 د)"
+        override val dismissAction = "إيقاف"
+        override val ringingNowTitle = "تنبيه نشط الآن!"
+        override val stopAlarmAction = "إيقاف الرنين"
+        override val testBellAction = "تجربة الجرس"
+        override val holidaysHeaderTitle = "إدارة الأعياد والمناسبات"
+        override val holidaysHeaderSubtitle = "عدّل تواريخ الأعياد الهجرية (±1 يوم) أو أضف مناسباتك العائلية"
+        override val filterAll = "الكل"
+        override val filterNational = "وطني"
+        override val filterReligious = "ديني"
+        override val filterCustom = "عائلي/خاص"
+        override val addCustomEvent = "إضافة مناسبة"
+        override val editHolidayTitle = "تعديل المناسبة"
+        override val holidayNameLabel = "اسم المناسبة"
+        override val holidayDateLabel = "التاريخ"
+        override val holidayTypeLabel = "النوع"
+        override val shiftDateHint = "ضبط سريع (±1 يوم للأعياد الهجرية):"
+        override val plusOneDay = "+1 يوم"
+        override val minusOneDay = "-1 يوم"
+        override val restoreDefaultHolidays = "استعادة الأعياد الافتراضية"
+        override val alarmsHeaderTitle = "منبه العمل والورديات"
+        override val alarmsHeaderSubtitle = "منبهات ذكية تعمل تلقائياً أثناء أيام العمل فقط عند الرغبة"
+        override val addAlarmButton = "إضافة منبه"
+        override val editAlarmTitle = "إعداد المنبه"
+        override val alarmLabelHint = "تسمية المنبه (مثال: الاستيقاظ للمناوبة)"
+        override val workShiftOnlyLabel = "أيام العمل فقط (28 يوم)"
+        override val workShiftOnlyDesc = "يتوقف المنبه تلقائياً أثناء أيام العطلة والراحة"
+        override val repeatDaysLabel = "أيام التكرار"
+        override val alarmToneLabel = "نغمة المنبه"
+        override val toneRigBell = "جرس الحقل القوي"
+        override val toneRadarPulse = "نبض الرادار الحاد"
+        override val toneWarmChime = "نغمة الفجر الهادئة"
+        override val testSoundButton = "تجربة الصوت"
+        override val stopSoundButton = "إيقاف الصوت"
+        override val activeOnWorkDays = "أيام العمل فقط"
+        override val activeEveryCycle = "جميع الأيام"
+        override val pausedOnLeaveHint = "أنت حالياً في العطلة — المنبهات المخصصة للعمل متوقفة مؤقتاً"
+        override val noAlarmsEmpty = "لا توجد منبهات بعد. أضف منبهك الصباحي للوردية."
+        override val settingsTitle = "الإعدادات والملف الشخصي"
+        override val profileSection = "الملف الشخصي ونظام الدورة"
+        override val editProfileButton = "تعديل البيانات وتواريخ المناوبة"
+        override val appearanceSection = "المظهر والراحة البصرية"
+        override val darkModeLabel = "الوضع الليلي (مثالي للورديات الليلية)"
+        override val darkModeDesc = "ألوان داكنة مريحة للعين في مواقع العمل"
+        override val languageSection = "اللغة / Language / Langue"
+        override val calendarTypeSection = "نوع التقويم"
+        override val calendarGregorian = "ميلادي"
+        override val calendarHijri = "هجري"
+        override val hijriEraSuffix = "هـ"
+        override val scheduleExportSection = "مشاركة وتصدير جدول 6 أشهر"
+        override val export6MonthButton = "عرض ومشاركة جدول 6 أشهر القادمة"
+        override val export6MonthDesc = "ملخص واضح لجميع فترات العمل والعطلة القادمة للطباعة أو الإرسال"
+        override val schedulePreviewTitle = "جدول المناوبة للأشهر 6 القادمة"
+        override val shareScheduleAction = "مشاركة / حفظ الملخص"
+        override val notificationPermTitle = "إشعارات النظام"
+        override val notificationPermDesc = "تفعيل الإشعارات للتنبيهات التلقائية ومنبه العمل"
+        override val enableNotificationsAction = "تفعيل الإشعارات"
+        override val notificationsEnabledBadge = "الإشعارات مفعّلة"
+        override val offlineReadyBadge = "يعمل 100% بدون إنترنت"
+        override val careerServerSection = "خادم البحث الذكي (RigCareer AI)"
+        override val careerServerLabel = "رابط الخادم (Server URL)"
+        override val careerServerHint = "https://your-job-finder-server.com"
+        override val careerServerSaveAction = "حفظ الرابط"
+        override val careerServerSavedMsg = "تم حفظ رابط الخادم بنجاح"
+        override val careerServerOfflineNote = "عند تركه فارغاً، يعمل مسار الذكي بوضع المعاينة التجريبية بدون إنترنت."
+        override val gmailOAuthSection = "ربط حساب Google / Gmail"
+        override val gmailOAuthDesc = "اسمح للتطبيق بالوصول إلى Gmail للقراءة (gmail.readonly) وإرسال طلبات التوظيف مع ملف CV آلياً (gmail.send)."
+        override val gmailConnectedBadge = "متصل بـ Gmail"
+        override val gmailNotConnectedBadge = "غير متصل"
+        override val gmailScopesLabel = "الصلاحيات: gmail.readonly • gmail.send"
+        override val gmailConnectAction = "تسجيل الدخول بـ Google (Gmail)"
+        override val gmailReconnectAction = "إعادة ربط الحساب / تحديث الصلاحيات"
+        override val gmailDisconnectAction = "فصل الحساب"
+        override val gmailConnectedToast = "تم ربط حساب Gmail بصلاحيتي القراءة والإرسال"
+        override val gmailDisconnectedToast = "تم فصل حساب Google"
+        override val gmailAuthFailedPrefix = "تعذر تسجيل الدخول بـ Google"
+        override val careerHeroTitle = "مسار الذكي | AI"
+        override val careerHeroBadge = "وكيل التوظيف لقطاع النفط والغاز"
+        override val careerHeroSubtitle = "يفحص وكيل الذكاء الاصطناعي وظائف الحفر في الخليج والعالم، يخصّص سيرتك الذاتية لكل فرصة، يرسل الطلبات ويتابع ردود الشركات تلقائياً."
+        override val careerHeroFeature1 = "فحص ذكي لفرص الخليج والعالم (28/28)"
+        override val careerHeroFeature2 = "تخصيص السيرة الذاتية ورسالة التغطية لكل شركة"
+        override val careerHeroFeature3 = "تتبع حالة الطلبات والردود واقتراحات المتابعة"
+        override val careerHeroCta = "ابدأ الآن"
+        override val careerWizardTitle = "ملفك المهني الذكي"
+        override val careerWizardSubtitle = "أدخل بياناتك ومهاراتك الميدانية ليبدأ البحث وتخصيص السيرة الذاتية."
+        override val careerFullNameLabel = "الاسم الكامل"
+        override val careerEmailLabel = "البريد الإلكتروني (Outlook / Gmail)"
+        override val careerEmailPlaceholder = "name@outlook.com / name@gmail.com"
+        override val careerLinkedInLabel = "رابط حساب LinkedIn (اختياري)"
+        override val careerLinkedInPlaceholder = "https://linkedin.com/in/your-profile"
+        override val careerSpecialtyLabel = "المسمى الوظيفي / التخصص"
+        override val careerSpecialtyPlaceholder = "مثال: حفار، مسؤول سلامة HSE، ميكانيكي، مشغل إنتاج..."
+        override val careerBrowseRolesAction = "تصفح الوظائف"
+        override val careerRolePickerTitle = "اختر وظيفتك أو تخصصك"
+        override val careerRoleSearchHint = "ابحث عن وظيفة (Driller, HSE, Mechanic...)"
+        override val careerNoRolesFound = "لا توجد نتيجة مطابقة — يمكنك كتابة تخصصك بحرية."
+        override val careerDeptDrilling = "الحفر وطاقم الحفارة"
+        override val careerDeptElectrical = "الكهرباء والأتمتة"
+        override val careerDeptMechanical = "الميكانيك والصيانة"
+        override val careerDeptHse = "الصحة والسلامة والبيئة (HSE)"
+        override val careerDeptProduction = "الإنتاج والمكامن"
+        override val careerDeptLogistics = "اللوجستيات والدعم"
+        override val careerExperienceLabel = "سنوات الخبرة"
+        override val careerSkillsHeader = "المهارات والشهادات (متعددة التخصصات)"
+        override val careerSkillCatSafety = "السلامة والشهادات العامة"
+        override val careerSkillCatOperations = "العمليات الميدانية"
+        override val careerSkillCatTechnical = "المهارات التقنية"
+        override val careerCustomSkillLabel = "أضف مهارة مخصصة"
+        override val careerCustomSkillHint = "مثال: Drilling Rig Supervisor, CompEx..."
+        override val careerAddSkillAction = "إضافة"
+        override val careerRegionHeader = "المنطقة المستهدفة"
+        override val careerRegionAlgeria = "الجزائر"
+        override val careerRegionGulf = "الخليج"
+        override val careerRegionWorldwide = "العالم"
+        override val careerRegionAll = "الكل"
+        override val careerCvHeader = "السيرة الذاتية (CV)"
+        override val careerUploadCvButton = "رفع ملف CV (PDF / TXT)"
+        override val careerCvAttachedFormat = "تم إرفاق: %s"
+        override val careerCvPasteLabel = "أو الصق نص السيرة الذاتية هنا"
+        override val careerCvPastePlaceholder = "ملخص الخبرة، أنواع الحفارات، الشهادات..."
+        override val careerNotesLabel = "ملاحظات وتفضيلات الذكاء الاصطناعي"
+        override val careerNotesPlaceholder = "مثال: مناوبة 28/28 فقط، حد أدنى للراتب، دول مستبعدة..."
+        override val careerLaunchCta = "أطلق البحث الذكي"
+        override val careerSearchingLabel = "جاري البحث ومطابقة الفرص..."
+        override val careerValidationHint = "يمكنك البدء مباشرة أو إضافة بريدك وتخصصك لنتائج أدق."
+        override val careerResetProfileAction = "مسح البيانات وإعادة البدء"
+        override val careerProfileSavedToast = "تم حفظ بياناتك بنجاح"
+        override val careerEditProfileAction = "تعديل الملف"
+        override val careerRefreshAction = "تحديث"
+        override val careerOfflinePreviewBadge = "وضع المعاينة المحلية"
+        override val careerLiveServerBadge = "متصل بالخادم المباشر"
+        override val careerLiveAutoUpdatedBadge = "متصل · محدّث تلقائياً"
+        override val careerLastUpdatedPrefix = "آخر تحديث"
+        override val careerOpenJobLink = "فتح الإعلان"
+        override val careerServerFallbackNotice = "تعذر الاتصال بالإنترنت أو الخادم — يتم عرض نتائج معاينة محلية."
+        override val careerTabMatches = "الفرص المطابقة"
+        override val careerTabCvs = "خزنة السير الذاتية"
+        override val careerTabTracker = "متتبع الردود"
+        override val careerMatchLabel = "تطابق"
+        override val careerViewCvAndApply = "عرض السيرة والتقديم"
+        override val careerAppliedBadge = "تم التقديم"
+        override val careerSourcePrefix = "المصدر"
+        override val careerTailoredBulletsHeader = "نقاط السيرة الذاتية المخصّصة"
+        override val careerCoverLetterHeader = "رسالة التغطية (Cover Letter)"
+        override val careerCopyAction = "نسخ"
+        override val careerShareAction = "مشاركة"
+        override val careerDownloadAction = "حفظ"
+        override val careerApplyNowAction = "تقديم الآن"
+        override val careerSendViaEmailAction = "إرسال عبر البريد (Outlook / Gmail)"
+        override val careerOpenAndApplyAction = "نسخ الرسالة وفتح رابط الوظيفة"
+        override val careerMarkAsAppliedAction = "تحديد كـ تم التقديم"
+        override val careerCandidateHeaderLabel = "معلومات التواصل في السيرة الذاتية"
+        override val careerCoverCopiedOpeningToast = "تم نسخ رسالة التغطية! جارٍ فتح صفحة الوظيفة..."
+        override val careerOpeningEmailToast = "جارٍ فتح تطبيق البريد الإلكتروني..."
+        override val careerNoEmailAppToast = "لا يوجد تطبيق بريد — تم نسخ رسالة التغطية إلى الحافظة"
+        override val careerNoApplyTargetToast = "تم نسخ رسالة التغطية إلى الحافظة"
+        override val careerCvPdfHeader = "ملف السيرة الذاتية المرفق (CV PDF)"
+        override val careerSelectCvPdfAction = "اختيار وحفظ ملف CV (PDF)"
+        override val careerChangeCvPdfAction = "تغيير"
+        override val careerRemoveCvPdfAction = "حذف"
+        override val careerCvPdfSavedToast = "تم حفظ ملف السيرة الذاتية (PDF) لاستخدامه تلقائياً"
+        override val careerCvPdfRemovedToast = "تم حذف ملف السيرة الذاتية المحفوظ"
+        override val careerCvPdfRequiredToast = "يرجى اختيار ملف السيرة الذاتية (CV PDF) أولاً"
+        override val careerRecipientEmailLabel = "إيميل الشركة / مسؤول التوظيف"
+        override val careerRecipientEmailPlaceholder = "hr@company.com"
+        override val careerRecipientEmailRequiredToast = "يرجى إدخال أو لصق إيميل الشركة بشكل صحيح"
+        override val careerSendAutoGmailAction = "إرسال الطلب مع CV آلياً عبر Gmail"
+        override val careerSendingGmailLabel = "جارٍ الإرسال عبر Gmail..."
+        override val careerGmailSentSuccessToast = "تم إرسال الطلب مع CV بنجاح عبر Gmail وتحديث الحالة إلى تم التقديم!"
+        override val careerGmailSendFailedPrefix = "فشل الإرسال عبر Gmail"
+        override val careerGmailTokenExpiredToast = "انتهت صلاحية جلسة Google — يرجى إعادة الموافقة لإكمال الإرسال"
+        override val careerCopiedMessage = "تم النسخ إلى الحافظة"
+        override val careerSavedMessage = "تم حفظ الملف بنجاح"
+        override val careerAppliedSuccessMessage = "تم تسجيل طلب التقديم في متتبع الردود"
+        override val careerNoMatchesEmpty = "لا توجد عروض مطابقة لتخصصك وخبرتك حالياً — سيتم التحديث تلقائياً"
+        override val careerNoApplicationsEmpty = "لا توجد طلبات مسجلة بعد. قدّم على إحدى الفرص المطابقة."
+        override val careerStatusSent = "تم الإرسال"
+        override val careerStatusInReview = "قيد المراجعة"
+        override val careerStatusInterview = "مقابلة"
+        override val careerReplyPreviewHeader = "معاينة الرد"
+        override val careerAiSuggestionHeader = "اقتراح المسار الذكي"
+        override val careerSentDatePrefix = "تاريخ الإرسال"
+        override val careerLocalReplyPlaceholder = "تم تسجيل طلبك بنجاح مع السيرة الذاتية المخصّصة ورسالة التغطية. بانتظار رد مسؤول التوظيف."
+        override val careerLocalSuggestionPlaceholder = "احتفظ بنسخ رقمية من شهادات H2S و ATEX وتأكد من جاهزيتك للمناوبة 28/28."
+        override val monthNames = listOf(
             "جانفي", "فيفري", "مارس", "أفريل", "ماي", "جوان",
             "جويلية", "أوت", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
-        ),
-        hijriMonthNames = listOf(
+        )
+        override val hijriMonthNames = listOf(
             "محرم", "صفر", "ربيع الأول", "ربيع الثاني", "جمادى الأولى", "جمادى الآخرة",
             "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"
-        ),
-        weekdayShort = listOf("إث", "ثل", "أر", "خم", "جم", "سب", "أح"),
-        weekdayLetter = listOf("ن", "ث", "ر", "خ", "ج", "س", "ح")
-    )
+        )
+        override val weekdayShort = listOf("إث", "ثل", "أر", "خم", "جم", "سب", "أح")
+        override val weekdayLetter = listOf("ن", "ث", "ر", "خ", "ج", "س", "ح")
+    }
 
-    private val French = AppStrings(
-        appTitle = "OilShift Rotation",
-        appSubtitle = "Tous les cycles de rotation • Secteur Pétrolier",
-        creditsBanner = "Préparé par : Limane Bachir — Application dédiée aux travailleurs du secteur pétrolier",
-        creditsTitle = "À propos",
-        creditsAuthor = "Limane Bachir",
-        navCalendar = "Calendrier",
-        navHolidays = "Fêtes",
-        navAlarms = "Réveils",
-        navCareer = "Emploi IA",
-        navSettings = "Paramètres",
-        welcomeTitle = "Bienvenue sur OilShift",
-        welcomeSubtitle = "Configurez votre cycle (28x28, 21x30, 14x14, 42x21 ou personnalisé) pour suivre vos rotations, fêtes et réveils hors ligne.",
-        firstNameLabel = "Prénom",
-        lastNameLabel = "Nom",
-        workStartLabel = "Début du travail (rotation actuelle)",
-        workEndLabel = "Date de début de congé / Relève",
-        preferredLanguageLabel = "Langue préférée",
-        rotationCardTitle = "Système de rotation",
-        rotationPresetsLabel = "Cycles rapides",
-        workDaysLabel = "Jours de travail",
-        calculatedCycleFormat = "Cycle : %1\$d j Travail / %2\$d j Congé",
-        leaveDaysLabel = "Jours de congé",
-        startUsingApp = "Démarrer mon calendrier",
-        validationNameRequired = "Veuillez saisir votre prénom et nom",
-        validationDateOrder = "La date de fin doit être après la date de début",
-        greetingMorning = "Bonjour",
-        greetingAfternoon = "Bon après-midi",
-        greetingEvening = "Bonsoir",
-        statusInWork = "En Mission (Travail)",
-        statusInLeave = "En Congé (Repos)",
-        dayOfFormat = "Jour %1\$d sur %2\$d",
-        daysUntilReleve = "%d jours avant la relève",
-        releveTomorrow = "Relève demain !",
-        releveToday = "Jour de relève !",
-        nextReleveDateLabel = "Prochaine relève",
-        workShortCode = "Trav.",
-        leaveShortCode = "Repos",
-        workLegend = "Travail (T)",
-        leaveLegend = "Congé (C)",
-        religiousLegend = "Religieux",
-        nationalLegend = "National",
-        todayButton = "Aujourd'hui",
-        selectYear = "Choisir l'année",
-        conflictCheckerTitle = "Vérificateur des Fêtes Majeures",
-        conflictCheckerSubtitle = "Serez-vous en mission ou en congé lors des prochaines fêtes ?",
-        onDutyBadge = "AU TRAVAIL",
-        onLeaveBadge = "EN CONGÉ",
-        noUpcomingMajorHolidays = "Aucune grande fête programmée prochainement",
-        dayDetailsTitle = "Détails du jour",
-        workDayNumber = "Jour de Travail n°%1\$d sur %2\$d",
-        leaveDayNumber = "Jour de Congé n°%1\$d sur %2\$d",
-        holidaysOnThisDay = "Jours fériés & fêtes",
-        notesAndAppointments = "Notes & Rendez-vous",
-        noNotesForDay = "Aucune note ou rendez-vous ce jour",
-        addNoteOrAppointment = "Ajouter note / RDV",
-        editNoteTitle = "Modifier note / RDV",
-        noteTitleLabel = "Titre du rendez-vous ou note",
-        noteDetailsLabel = "Détails supplémentaires (optionnel)",
-        reminderTimeLabel = "Heure du rappel",
-        smartAlertsHeader = "Rappels automatiques multi-étapes",
-        alert10DaysLabel = "Alerte 10 jours avant",
-        alert2DaysLabel = "Alerte 2 jours avant",
-        alertDayOfLabel = "Alarme le jour même",
-        countdownRemainingFormat = "Dans %d jours",
-        countdownToday = "Aujourd'hui !",
-        countdownTomorrow = "Demain (1 jour)",
-        countdownPassedFormat = "Passé il y a %d j",
-        saveAction = "Enregistrer",
-        cancelAction = "Annuler",
-        deleteAction = "Supprimer",
-        editAction = "Modifier",
-        activeAlertsTitle = "Alertes de rendez-vous actives",
-        alertStage10Days = "Rappel J-10",
-        alertStage2Days = "Rappel J-2",
-        alertStageToday = "Rendez-vous aujourd'hui !",
-        snoozeAction = "Répéter (5m)",
-        dismissAction = "Ignorer",
-        ringingNowTitle = "Alarme active !",
-        stopAlarmAction = "Arrêter la sonnerie",
-        testBellAction = "Tester la sonnerie",
-        holidaysHeaderTitle = "Gestion des Fêtes & Jours Fériés",
-        holidaysHeaderSubtitle = "Ajustez les dates lunaires (±1 jour) ou ajoutez vos événements familiaux",
-        filterAll = "Tous",
-        filterNational = "National",
-        filterReligious = "Religieux",
-        filterCustom = "Famille",
-        addCustomEvent = "Nouvel événement",
-        editHolidayTitle = "Modifier l'événement",
-        holidayNameLabel = "Nom de la fête",
-        holidayDateLabel = "Date",
-        holidayTypeLabel = "Catégorie",
-        shiftDateHint = "Ajustement rapide (±1 jour lunaire) :",
-        plusOneDay = "+1 jour",
-        minusOneDay = "-1 jour",
-        restoreDefaultHolidays = "Restaurer les fêtes par défaut",
-        alarmsHeaderTitle = "Réveil Chantier & Travail",
-        alarmsHeaderSubtitle = "Réveils intelligents synchronisés automatiquement avec vos jours de mission",
-        addAlarmButton = "Nouveau réveil",
-        editAlarmTitle = "Configurer le réveil",
-        alarmLabelHint = "Libellé (ex : Réveil chantier 05h30)",
-        workShiftOnlyLabel = "Jours de travail uniquement",
-        workShiftOnlyDesc = "Désactivé automatiquement pendant vos jours de congé",
-        repeatDaysLabel = "Jours de répétition",
-        alarmToneLabel = "Sonnerie intégrée",
-        toneRigBell = "Cloche Chantier",
-        toneRadarPulse = "Impulsion Radar",
-        toneWarmChime = "Carillon Doux",
-        testSoundButton = "Tester",
-        stopSoundButton = "Arrêter",
-        activeOnWorkDays = "Jours Travail seul.",
-        activeEveryCycle = "Tout le cycle",
-        pausedOnLeaveHint = "Vous êtes en congé — les réveils « Travail uniquement » sont en pause",
-        noAlarmsEmpty = "Aucun réveil configuré. Ajoutez votre réveil de chantier.",
-        settingsTitle = "Paramètres & Profil",
-        profileSection = "Profil & Cycle de rotation",
-        editProfileButton = "Modifier le profil et les dates",
-        appearanceSection = "Apparence",
-        darkModeLabel = "Mode Sombre (idéal quart de nuit)",
-        darkModeDesc = "Palette douce anti-fatigue pour les équipes de nuit",
-        languageSection = "Langue / اللغة / Language",
-        calendarTypeSection = "Type de calendrier",
-        calendarGregorian = "Grégorien",
-        calendarHijri = "Hégirien",
-        hijriEraSuffix = "H",
-        scheduleExportSection = "Exporter / Partager le planning (6 mois)",
-        export6MonthButton = "Voir et partager les 6 prochains mois",
-        export6MonthDesc = "Résumé clair de vos prochaines rotations Travail / Congé",
-        schedulePreviewTitle = "Planning des 6 prochains mois",
-        shareScheduleAction = "Partager le résumé",
-        notificationPermTitle = "Notifications système",
-        notificationPermDesc = "Autoriser les notifications pour les rappels et réveils",
-        enableNotificationsAction = "Activer",
-        notificationsEnabledBadge = "Activées",
-        offlineReadyBadge = "100% Hors-ligne",
-        careerServerSection = "Serveur Carrière IA (Job Finder)",
-        careerServerLabel = "URL du serveur",
-        careerServerHint = "https://votre-serveur-job-finder.com",
-        careerServerSaveAction = "Enregistrer l'URL",
-        careerServerSavedMsg = "URL du serveur enregistrée",
-        careerServerOfflineNote = "Laissez vide pour utiliser le mode aperçu hors ligne avec des offres réalistes.",
-        careerHeroTitle = "Carrière IA",
-        careerHeroBadge = "Agent Carrière Pétrole & Gaz",
-        careerHeroSubtitle = "Notre agent IA analyse les offres de forage du Golfe et du monde, adapte votre CV à chaque poste, envoie les candidatures et suit les réponses.",
-        careerHeroFeature1 = "Scan intelligent des offres Golfe & Monde (28/28)",
-        careerHeroFeature2 = "CV et lettre de motivation adaptés par entreprise",
-        careerHeroFeature3 = "Suivi des candidatures et suggestions de relance",
-        careerHeroCta = "Commencer",
-        careerWizardTitle = "Profil Professionnel IA",
-        careerWizardSubtitle = "Renseignez votre parcours et vos compétences terrain pour lancer la recherche.",
-        careerFullNameLabel = "Nom complet",
-        careerEmailLabel = "Adresse e-mail (Outlook / Gmail)",
-        careerEmailPlaceholder = "nom@outlook.com / nom@gmail.com",
-        careerLinkedInLabel = "URL du profil LinkedIn (optionnel)",
-        careerLinkedInPlaceholder = "https://linkedin.com/in/votre-profil",
-        careerSpecialtyLabel = "Poste / Spécialité",
-        careerSpecialtyPlaceholder = "Ex : Foreur, HSE, Mécanicien, Opérateur Production...",
-        careerBrowseRolesAction = "Parcourir les métiers",
-        careerRolePickerTitle = "Choisir un poste / spécialité",
-        careerRoleSearchHint = "Rechercher (Driller, HSE, Mechanic...)",
-        careerNoRolesFound = "Aucun résultat — saisissez votre poste librement.",
-        careerDeptDrilling = "Forage & Équipe Rig",
-        careerDeptElectrical = "Électricité & Automatisation",
-        careerDeptMechanical = "Mécanique & Maintenance",
-        careerDeptHse = "HSE & Sécurité",
-        careerDeptProduction = "Production & Réservoir",
-        careerDeptLogistics = "Logistique & Support",
-        careerExperienceLabel = "Années d'expérience",
-        careerSkillsHeader = "Compétences & Certifications",
-        careerSkillCatSafety = "Sécurité / Certificats généraux",
-        careerSkillCatOperations = "Opérations terrain",
-        careerSkillCatTechnical = "Technique",
-        careerCustomSkillLabel = "Ajouter une compétence",
-        careerCustomSkillHint = "Ex : CompEx, IWCF Level 4...",
-        careerAddSkillAction = "Ajouter",
-        careerRegionHeader = "Zone cible",
-        careerRegionAlgeria = "Algérie",
-        careerRegionGulf = "Golfe",
-        careerRegionWorldwide = "Monde",
-        careerRegionAll = "Tous",
-        careerCvHeader = "CV (Curriculum Vitae)",
-        careerUploadCvButton = "Importer un CV (PDF / TXT)",
-        careerCvAttachedFormat = "Fichier joint : %s",
-        careerCvPasteLabel = "Ou collez le texte de votre CV",
-        careerCvPastePlaceholder = "Résumé de l'expérience, rigs, certifications...",
-        careerNotesLabel = "Notes & préférences IA",
-        careerNotesPlaceholder = "Ex : rotation 28/28 uniquement, salaire min., pays exclus...",
-        careerLaunchCta = "Lancer la recherche",
-        careerSearchingLabel = "Recherche et matching en cours...",
-        careerValidationHint = "Ajoutez votre email et spécialité pour un matching optimal.",
-        careerResetProfileAction = "Réinitialiser le profil",
-        careerProfileSavedToast = "Profil enregistré avec succès",
-        careerEditProfileAction = "Modifier profil",
-        careerRefreshAction = "Actualiser",
-        careerOfflinePreviewBadge = "Mode aperçu hors ligne",
-        careerLiveServerBadge = "Connecté au serveur",
-        careerLiveAutoUpdatedBadge = "En ligne · Mis à jour auto.",
-        careerLastUpdatedPrefix = "Dernière MAJ",
-        careerOpenJobLink = "Ouvrir l'offre",
-        careerServerFallbackNotice = "Réseau ou serveur indisponible — affichage de l'aperçu local.",
-        careerTabMatches = "Offres",
-        careerTabCvs = "CV Adaptés",
-        careerTabTracker = "Suivi",
-        careerMatchLabel = "Match",
-        careerViewCvAndApply = "Voir CV & Postuler",
-        careerAppliedBadge = "Envoyée",
-        careerSourcePrefix = "Source",
-        careerTailoredBulletsHeader = "Points clés CV adaptés",
-        careerCoverLetterHeader = "Lettre de motivation (EN)",
-        careerCopyAction = "Copier",
-        careerShareAction = "Partager",
-        careerDownloadAction = "Enregistrer",
-        careerApplyNowAction = "Postuler",
-        careerSendViaEmailAction = "Envoyer par e-mail",
-        careerOpenAndApplyAction = "Copier & Ouvrir l'offre",
-        careerMarkAsAppliedAction = "Marquer comme envoyée",
-        careerCandidateHeaderLabel = "Coordonnées sur le CV",
-        careerCoverCopiedOpeningToast = "Lettre copiée ! Ouverture de l'offre...",
-        careerOpeningEmailToast = "Ouverture de votre application e-mail...",
-        careerNoEmailAppToast = "Aucune app e-mail — lettre copiée dans le presse-papiers",
-        careerNoApplyTargetToast = "Lettre de motivation copiée dans le presse-papiers",
-        careerCopiedMessage = "Copié dans le presse-papiers",
-        careerSavedMessage = "Fichier enregistré",
-        careerAppliedSuccessMessage = "Candidature ajoutée au suivi",
-        careerNoMatchesEmpty = "Aucune offre ne correspond exactement à votre poste et expérience pour le moment — mise à jour automatique.",
-        careerNoApplicationsEmpty = "Aucune candidature suivie pour le moment.",
-        careerStatusSent = "Envoyée",
-        careerStatusInReview = "En révision",
-        careerStatusInterview = "Entretien",
-        careerReplyPreviewHeader = "Aperçu de la réponse",
-        careerAiSuggestionHeader = "Suggestion IA",
-        careerSentDatePrefix = "Envoyée le",
-        careerLocalReplyPlaceholder = "Votre candidature avec CV adapté et lettre a été enregistrée. En attente du retour RH.",
-        careerLocalSuggestionPlaceholder = "Gardez vos certificats H2S et ATEX prêts pour une mobilisation 28/28.",
-        monthNames = listOf(
+    private object French : AppStrings {
+        override val appTitle = "OilShift Rotation"
+        override val appSubtitle = "Tous les cycles de rotation • Secteur Pétrolier"
+        override val creditsBanner = "Préparé par : Limane Bachir — Application dédiée aux travailleurs du secteur pétrolier"
+        override val creditsTitle = "À propos"
+        override val creditsAuthor = "Limane Bachir"
+        override val navCalendar = "Calendrier"
+        override val navHolidays = "Fêtes"
+        override val navAlarms = "Réveils"
+        override val navCareer = "Emploi IA"
+        override val navSettings = "Paramètres"
+        override val welcomeTitle = "Bienvenue sur OilShift"
+        override val welcomeSubtitle = "Configurez votre cycle (28x28, 21x30, 14x14, 42x21 ou personnalisé) pour suivre vos rotations, fêtes et réveils hors ligne."
+        override val firstNameLabel = "Prénom"
+        override val lastNameLabel = "Nom"
+        override val workStartLabel = "Début du travail (rotation actuelle)"
+        override val workEndLabel = "Date de début de congé / Relève"
+        override val preferredLanguageLabel = "Langue préférée"
+        override val rotationCardTitle = "Système de rotation"
+        override val rotationPresetsLabel = "Cycles rapides"
+        override val workDaysLabel = "Jours de travail"
+        override val calculatedCycleFormat = "Cycle : %1\$d j Travail / %2\$d j Congé"
+        override val leaveDaysLabel = "Jours de congé"
+        override val startUsingApp = "Démarrer mon calendrier"
+        override val validationNameRequired = "Veuillez saisir votre prénom et nom"
+        override val validationDateOrder = "La date de fin doit être après la date de début"
+        override val greetingMorning = "Bonjour"
+        override val greetingAfternoon = "Bon après-midi"
+        override val greetingEvening = "Bonsoir"
+        override val statusInWork = "En Mission (Travail)"
+        override val statusInLeave = "En Congé (Repos)"
+        override val dayOfFormat = "Jour %1\$d sur %2\$d"
+        override val daysUntilReleve = "%d jours avant la relève"
+        override val releveTomorrow = "Relève demain !"
+        override val releveToday = "Jour de relève !"
+        override val nextReleveDateLabel = "Prochaine relève"
+        override val workShortCode = "Trav."
+        override val leaveShortCode = "Repos"
+        override val workLegend = "Travail (T)"
+        override val leaveLegend = "Congé (C)"
+        override val religiousLegend = "Religieux"
+        override val nationalLegend = "National"
+        override val todayButton = "Aujourd'hui"
+        override val selectYear = "Choisir l'année"
+        override val conflictCheckerTitle = "Vérificateur des Fêtes Majeures"
+        override val conflictCheckerSubtitle = "Serez-vous en mission ou en congé lors des prochaines fêtes ?"
+        override val onDutyBadge = "AU TRAVAIL"
+        override val onLeaveBadge = "EN CONGÉ"
+        override val noUpcomingMajorHolidays = "Aucune grande fête programmée prochainement"
+        override val dayDetailsTitle = "Détails du jour"
+        override val workDayNumber = "Jour de Travail n°%1\$d sur %2\$d"
+        override val leaveDayNumber = "Jour de Congé n°%1\$d sur %2\$d"
+        override val holidaysOnThisDay = "Jours fériés & fêtes"
+        override val notesAndAppointments = "Notes & Rendez-vous"
+        override val noNotesForDay = "Aucune note ou rendez-vous ce jour"
+        override val addNoteOrAppointment = "Ajouter note / RDV"
+        override val editNoteTitle = "Modifier note / RDV"
+        override val noteTitleLabel = "Titre du rendez-vous ou note"
+        override val noteDetailsLabel = "Détails supplémentaires (optionnel)"
+        override val reminderTimeLabel = "Heure du rappel"
+        override val smartAlertsHeader = "Rappels automatiques multi-étapes"
+        override val alert10DaysLabel = "Alerte 10 jours avant"
+        override val alert2DaysLabel = "Alerte 2 jours avant"
+        override val alertDayOfLabel = "Alarme le jour même"
+        override val countdownRemainingFormat = "Dans %d jours"
+        override val countdownToday = "Aujourd'hui !"
+        override val countdownTomorrow = "Demain (1 jour)"
+        override val countdownPassedFormat = "Passé il y a %d j"
+        override val saveAction = "Enregistrer"
+        override val cancelAction = "Annuler"
+        override val deleteAction = "Supprimer"
+        override val editAction = "Modifier"
+        override val activeAlertsTitle = "Alertes de rendez-vous actives"
+        override val alertStage10Days = "Rappel J-10"
+        override val alertStage2Days = "Rappel J-2"
+        override val alertStageToday = "Rendez-vous aujourd'hui !"
+        override val snoozeAction = "Répéter (5m)"
+        override val dismissAction = "Ignorer"
+        override val ringingNowTitle = "Alarme active !"
+        override val stopAlarmAction = "Arrêter la sonnerie"
+        override val testBellAction = "Tester la sonnerie"
+        override val holidaysHeaderTitle = "Gestion des Fêtes & Jours Fériés"
+        override val holidaysHeaderSubtitle = "Ajustez les dates lunaires (±1 jour) ou ajoutez vos événements familiaux"
+        override val filterAll = "Tous"
+        override val filterNational = "National"
+        override val filterReligious = "Religieux"
+        override val filterCustom = "Famille"
+        override val addCustomEvent = "Nouvel événement"
+        override val editHolidayTitle = "Modifier l'événement"
+        override val holidayNameLabel = "Nom de la fête"
+        override val holidayDateLabel = "Date"
+        override val holidayTypeLabel = "Catégorie"
+        override val shiftDateHint = "Ajustement rapide (±1 jour lunaire) :"
+        override val plusOneDay = "+1 jour"
+        override val minusOneDay = "-1 jour"
+        override val restoreDefaultHolidays = "Restaurer les fêtes par défaut"
+        override val alarmsHeaderTitle = "Réveil Chantier & Travail"
+        override val alarmsHeaderSubtitle = "Réveils intelligents synchronisés automatiquement avec vos jours de mission"
+        override val addAlarmButton = "Nouveau réveil"
+        override val editAlarmTitle = "Configurer le réveil"
+        override val alarmLabelHint = "Libellé (ex : Réveil chantier 05h30)"
+        override val workShiftOnlyLabel = "Jours de travail uniquement"
+        override val workShiftOnlyDesc = "Désactivé automatiquement pendant vos jours de congé"
+        override val repeatDaysLabel = "Jours de répétition"
+        override val alarmToneLabel = "Sonnerie intégrée"
+        override val toneRigBell = "Cloche Chantier"
+        override val toneRadarPulse = "Impulsion Radar"
+        override val toneWarmChime = "Carillon Doux"
+        override val testSoundButton = "Tester"
+        override val stopSoundButton = "Arrêter"
+        override val activeOnWorkDays = "Jours Travail seul."
+        override val activeEveryCycle = "Tout le cycle"
+        override val pausedOnLeaveHint = "Vous êtes en congé — les réveils « Travail uniquement » sont en pause"
+        override val noAlarmsEmpty = "Aucun réveil configuré. Ajoutez votre réveil de chantier."
+        override val settingsTitle = "Paramètres & Profil"
+        override val profileSection = "Profil & Cycle de rotation"
+        override val editProfileButton = "Modifier le profil et les dates"
+        override val appearanceSection = "Apparence"
+        override val darkModeLabel = "Mode Sombre (idéal quart de nuit)"
+        override val darkModeDesc = "Palette douce anti-fatigue pour les équipes de nuit"
+        override val languageSection = "Langue / اللغة / Language"
+        override val calendarTypeSection = "Type de calendrier"
+        override val calendarGregorian = "Grégorien"
+        override val calendarHijri = "Hégirien"
+        override val hijriEraSuffix = "H"
+        override val scheduleExportSection = "Exporter / Partager le planning (6 mois)"
+        override val export6MonthButton = "Voir et partager les 6 prochains mois"
+        override val export6MonthDesc = "Résumé clair de vos prochaines rotations Travail / Congé"
+        override val schedulePreviewTitle = "Planning des 6 prochains mois"
+        override val shareScheduleAction = "Partager le résumé"
+        override val notificationPermTitle = "Notifications système"
+        override val notificationPermDesc = "Autoriser les notifications pour les rappels et réveils"
+        override val enableNotificationsAction = "Activer"
+        override val notificationsEnabledBadge = "Activées"
+        override val offlineReadyBadge = "100% Hors-ligne"
+        override val careerServerSection = "Serveur Carrière IA (Job Finder)"
+        override val careerServerLabel = "URL du serveur"
+        override val careerServerHint = "https://votre-serveur-job-finder.com"
+        override val careerServerSaveAction = "Enregistrer l'URL"
+        override val careerServerSavedMsg = "URL du serveur enregistrée"
+        override val careerServerOfflineNote = "Laissez vide pour utiliser le mode aperçu hors ligne avec des offres réalistes."
+        override val gmailOAuthSection = "Compte Google / Gmail (OAuth)"
+        override val gmailOAuthDesc = "Autorisez Gmail en lecture (gmail.readonly) et envoi (gmail.send) pour postuler automatiquement avec votre CV PDF."
+        override val gmailConnectedBadge = "Gmail connecté"
+        override val gmailNotConnectedBadge = "Non connecté"
+        override val gmailScopesLabel = "Portées : gmail.readonly • gmail.send"
+        override val gmailConnectAction = "Se connecter avec Google (Gmail)"
+        override val gmailReconnectAction = "Reconnecter / Actualiser les droits"
+        override val gmailDisconnectAction = "Déconnecter"
+        override val gmailConnectedToast = "Compte Gmail connecté (lecture + envoi)"
+        override val gmailDisconnectedToast = "Compte Google déconnecté"
+        override val gmailAuthFailedPrefix = "Échec de connexion Google"
+        override val careerHeroTitle = "Carrière IA"
+        override val careerHeroBadge = "Agent Carrière Pétrole & Gaz"
+        override val careerHeroSubtitle = "Notre agent IA analyse les offres de forage du Golfe et du monde, adapte votre CV à chaque poste, envoie les candidatures et suit les réponses."
+        override val careerHeroFeature1 = "Scan intelligent des offres Golfe & Monde (28/28)"
+        override val careerHeroFeature2 = "CV et lettre de motivation adaptés par entreprise"
+        override val careerHeroFeature3 = "Suivi des candidatures et suggestions de relance"
+        override val careerHeroCta = "Commencer"
+        override val careerWizardTitle = "Profil Professionnel IA"
+        override val careerWizardSubtitle = "Renseignez votre parcours et vos compétences terrain pour lancer la recherche."
+        override val careerFullNameLabel = "Nom complet"
+        override val careerEmailLabel = "Adresse e-mail (Outlook / Gmail)"
+        override val careerEmailPlaceholder = "nom@outlook.com / nom@gmail.com"
+        override val careerLinkedInLabel = "URL du profil LinkedIn (optionnel)"
+        override val careerLinkedInPlaceholder = "https://linkedin.com/in/votre-profil"
+        override val careerSpecialtyLabel = "Poste / Spécialité"
+        override val careerSpecialtyPlaceholder = "Ex : Foreur, HSE, Mécanicien, Opérateur Production..."
+        override val careerBrowseRolesAction = "Parcourir les métiers"
+        override val careerRolePickerTitle = "Choisir un poste / spécialité"
+        override val careerRoleSearchHint = "Rechercher (Driller, HSE, Mechanic...)"
+        override val careerNoRolesFound = "Aucun résultat — saisissez votre poste librement."
+        override val careerDeptDrilling = "Forage & Équipe Rig"
+        override val careerDeptElectrical = "Électricité & Automatisation"
+        override val careerDeptMechanical = "Mécanique & Maintenance"
+        override val careerDeptHse = "HSE & Sécurité"
+        override val careerDeptProduction = "Production & Réservoir"
+        override val careerDeptLogistics = "Logistique & Support"
+        override val careerExperienceLabel = "Années d'expérience"
+        override val careerSkillsHeader = "Compétences & Certifications"
+        override val careerSkillCatSafety = "Sécurité / Certificats généraux"
+        override val careerSkillCatOperations = "Opérations terrain"
+        override val careerSkillCatTechnical = "Technique"
+        override val careerCustomSkillLabel = "Ajouter une compétence"
+        override val careerCustomSkillHint = "Ex : CompEx, IWCF Level 4..."
+        override val careerAddSkillAction = "Ajouter"
+        override val careerRegionHeader = "Zone cible"
+        override val careerRegionAlgeria = "Algérie"
+        override val careerRegionGulf = "Golfe"
+        override val careerRegionWorldwide = "Monde"
+        override val careerRegionAll = "Tous"
+        override val careerCvHeader = "CV (Curriculum Vitae)"
+        override val careerUploadCvButton = "Importer un CV (PDF / TXT)"
+        override val careerCvAttachedFormat = "Fichier joint : %s"
+        override val careerCvPasteLabel = "Ou collez le texte de votre CV"
+        override val careerCvPastePlaceholder = "Résumé de l'expérience, rigs, certifications..."
+        override val careerNotesLabel = "Notes & préférences IA"
+        override val careerNotesPlaceholder = "Ex : rotation 28/28 uniquement, salaire min., pays exclus..."
+        override val careerLaunchCta = "Lancer la recherche"
+        override val careerSearchingLabel = "Recherche et matching en cours..."
+        override val careerValidationHint = "Ajoutez votre email et spécialité pour un matching optimal."
+        override val careerResetProfileAction = "Réinitialiser le profil"
+        override val careerProfileSavedToast = "Profil enregistré avec succès"
+        override val careerEditProfileAction = "Modifier profil"
+        override val careerRefreshAction = "Actualiser"
+        override val careerOfflinePreviewBadge = "Mode aperçu hors ligne"
+        override val careerLiveServerBadge = "Connecté au serveur"
+        override val careerLiveAutoUpdatedBadge = "En ligne · Mis à jour auto."
+        override val careerLastUpdatedPrefix = "Dernière MAJ"
+        override val careerOpenJobLink = "Ouvrir l'offre"
+        override val careerServerFallbackNotice = "Réseau ou serveur indisponible — affichage de l'aperçu local."
+        override val careerTabMatches = "Offres"
+        override val careerTabCvs = "CV Adaptés"
+        override val careerTabTracker = "Suivi"
+        override val careerMatchLabel = "Match"
+        override val careerViewCvAndApply = "Voir CV & Postuler"
+        override val careerAppliedBadge = "Envoyée"
+        override val careerSourcePrefix = "Source"
+        override val careerTailoredBulletsHeader = "Points clés CV adaptés"
+        override val careerCoverLetterHeader = "Lettre de motivation (EN)"
+        override val careerCopyAction = "Copier"
+        override val careerShareAction = "Partager"
+        override val careerDownloadAction = "Enregistrer"
+        override val careerApplyNowAction = "Postuler"
+        override val careerSendViaEmailAction = "Envoyer par e-mail"
+        override val careerOpenAndApplyAction = "Copier & Ouvrir l'offre"
+        override val careerMarkAsAppliedAction = "Marquer comme envoyée"
+        override val careerCandidateHeaderLabel = "Coordonnées sur le CV"
+        override val careerCoverCopiedOpeningToast = "Lettre copiée ! Ouverture de l'offre..."
+        override val careerOpeningEmailToast = "Ouverture de votre application e-mail..."
+        override val careerNoEmailAppToast = "Aucune app e-mail — lettre copiée dans le presse-papiers"
+        override val careerNoApplyTargetToast = "Lettre de motivation copiée dans le presse-papiers"
+        override val careerCvPdfHeader = "CV PDF enregistré (pièce jointe)"
+        override val careerSelectCvPdfAction = "Choisir et enregistrer mon CV (PDF)"
+        override val careerChangeCvPdfAction = "Changer"
+        override val careerRemoveCvPdfAction = "Supprimer"
+        override val careerCvPdfSavedToast = "CV PDF enregistré pour vos candidatures"
+        override val careerCvPdfRemovedToast = "CV PDF supprimé"
+        override val careerCvPdfRequiredToast = "Veuillez d'abord sélectionner votre CV (PDF)"
+        override val careerRecipientEmailLabel = "E-mail de l'entreprise / recruteur"
+        override val careerRecipientEmailPlaceholder = "hr@company.com"
+        override val careerRecipientEmailRequiredToast = "Veuillez saisir un e-mail valide"
+        override val careerSendAutoGmailAction = "Envoyer CV + lettre via Gmail"
+        override val careerSendingGmailLabel = "Envoi via Gmail..."
+        override val careerGmailSentSuccessToast = "Candidature envoyée via Gmail et marquée comme envoyée !"
+        override val careerGmailSendFailedPrefix = "Échec de l'envoi Gmail"
+        override val careerGmailTokenExpiredToast = "Session Google expirée — veuillez réautoriser"
+        override val careerCopiedMessage = "Copié dans le presse-papiers"
+        override val careerSavedMessage = "Fichier enregistré"
+        override val careerAppliedSuccessMessage = "Candidature ajoutée au suivi"
+        override val careerNoMatchesEmpty = "Aucune offre ne correspond exactement à votre poste et expérience pour le moment — mise à jour automatique."
+        override val careerNoApplicationsEmpty = "Aucune candidature suivie pour le moment."
+        override val careerStatusSent = "Envoyée"
+        override val careerStatusInReview = "En révision"
+        override val careerStatusInterview = "Entretien"
+        override val careerReplyPreviewHeader = "Aperçu de la réponse"
+        override val careerAiSuggestionHeader = "Suggestion IA"
+        override val careerSentDatePrefix = "Envoyée le"
+        override val careerLocalReplyPlaceholder = "Votre candidature avec CV adapté et lettre a été enregistrée. En attente du retour RH."
+        override val careerLocalSuggestionPlaceholder = "Gardez vos certificats H2S et ATEX prêts pour une mobilisation 28/28."
+        override val monthNames = listOf(
             "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
             "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"
-        ),
-        hijriMonthNames = listOf(
+        )
+        override val hijriMonthNames = listOf(
             "Mouharram", "Safar", "Rabia al-Awwal", "Rabia al-Thani",
             "Joumada al-Oula", "Joumada al-Thania", "Rajab", "Chaabane",
             "Ramadan", "Chawwal", "Dhou al-Qi'da", "Dhou al-Hijja"
-        ),
-        weekdayShort = listOf("Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"),
-        weekdayLetter = listOf("L", "M", "M", "J", "V", "S", "D")
-    )
+        )
+        override val weekdayShort = listOf("Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim")
+        override val weekdayLetter = listOf("L", "M", "M", "J", "V", "S", "D")
+    }
 
-    private val English = AppStrings(
-        appTitle = "OilShift Rotation",
-        appSubtitle = "Flexible Oil & Gas Rotational Schedules",
-        creditsBanner = "Prepared by: Limane Bachir — Dedicated to Oil & Gas rotational shift workers",
-        creditsTitle = "About OilShift",
-        creditsAuthor = "Limane Bachir",
-        navCalendar = "Calendar",
-        navHolidays = "Holidays",
-        navAlarms = "Alarms",
-        navCareer = "Career AI",
-        navSettings = "Settings",
-        welcomeTitle = "Welcome to OilShift",
-        welcomeSubtitle = "Set any oilfield rotation (28x28, 21x30, 14x14, 42x21, or custom) to track work & leave cycles, holidays, and rig alarms offline.",
-        firstNameLabel = "First Name",
-        lastNameLabel = "Last Name",
-        workStartLabel = "Work Shift Start Date",
-        workEndLabel = "Leave Start / Relève Date",
-        preferredLanguageLabel = "Preferred Language",
-        rotationCardTitle = "Rotation Cycle",
-        rotationPresetsLabel = "Quick Presets",
-        workDaysLabel = "Work Days",
-        calculatedCycleFormat = "Cycle: %1\$d Days Work / %2\$d Days Off",
-        leaveDaysLabel = "Leave Days",
-        startUsingApp = "Start My Schedule",
-        validationNameRequired = "Please enter your first and last name",
-        validationDateOrder = "End date must be after start date",
-        greetingMorning = "Good Morning",
-        greetingAfternoon = "Good Afternoon",
-        greetingEvening = "Good Evening",
-        statusInWork = "On Duty (Work Shift)",
-        statusInLeave = "On Leave (Rest)",
-        dayOfFormat = "Day %1\$d of %2\$d",
-        daysUntilReleve = "%d days left until Relève",
-        releveTomorrow = "Rotation (Relève) tomorrow!",
-        releveToday = "Changeover day!",
-        nextReleveDateLabel = "Next Rotation (Relève)",
-        workShortCode = "Work",
-        leaveShortCode = "Rest",
-        workLegend = "Work",
-        leaveLegend = "Leave",
-        religiousLegend = "Religious",
-        nationalLegend = "National",
-        todayButton = "Today",
-        selectYear = "Select Year",
-        conflictCheckerTitle = "Holiday Conflict Checker",
-        conflictCheckerSubtitle = "Check whether you'll be on duty or on leave for major holidays",
-        onDutyBadge = "ON DUTY",
-        onLeaveBadge = "ON LEAVE",
-        noUpcomingMajorHolidays = "No upcoming major holidays scheduled",
-        dayDetailsTitle = "Day Details",
-        workDayNumber = "Work Day #%1\$d of %2\$d",
-        leaveDayNumber = "Leave Day #%1\$d of %2\$d",
-        holidaysOnThisDay = "Holidays on this date",
-        notesAndAppointments = "Notes & Appointments",
-        noNotesForDay = "No personal notes or appointments for this date",
-        addNoteOrAppointment = "Add Note / Appointment",
-        editNoteTitle = "Edit Note / Appointment",
-        noteTitleLabel = "Appointment or Note Title",
-        noteDetailsLabel = "Additional Details (optional)",
-        reminderTimeLabel = "Alert Time",
-        smartAlertsHeader = "Automated Multi-Stage Alerts",
-        alert10DaysLabel = "Alert 10 days before",
-        alert2DaysLabel = "Alert 2 days before",
-        alertDayOfLabel = "Ring alarm on event day",
-        countdownRemainingFormat = "%d days remaining",
-        countdownToday = "Today!",
-        countdownTomorrow = "Tomorrow (1 day left)",
-        countdownPassedFormat = "%d days ago",
-        saveAction = "Save",
-        cancelAction = "Cancel",
-        deleteAction = "Delete",
-        editAction = "Edit",
-        activeAlertsTitle = "Active Appointment Alerts",
-        alertStage10Days = "10-Day Advance Alert",
-        alertStage2Days = "2-Day Advance Alert",
-        alertStageToday = "Happening Today!",
-        snoozeAction = "Snooze (5m)",
-        dismissAction = "Dismiss",
-        ringingNowTitle = "Alert Ringing Now!",
-        stopAlarmAction = "Stop Alarm",
-        testBellAction = "Test Chime",
-        holidaysHeaderTitle = "Holidays Manager",
-        holidaysHeaderSubtitle = "Adjust lunar dates (±1 day) or add custom family events",
-        filterAll = "All",
-        filterNational = "National",
-        filterReligious = "Religious",
-        filterCustom = "Custom",
-        addCustomEvent = "Add Event",
-        editHolidayTitle = "Edit Holiday",
-        holidayNameLabel = "Event Name",
-        holidayDateLabel = "Date",
-        holidayTypeLabel = "Category",
-        shiftDateHint = "Quick adjust (±1 day for lunar sighting):",
-        plusOneDay = "+1 Day",
-        minusOneDay = "-1 Day",
-        restoreDefaultHolidays = "Restore Default Holidays",
-        alarmsHeaderTitle = "Work Wake-Up Alarms",
-        alarmsHeaderSubtitle = "Smart alarms that automatically respect your 28x28 work shift",
-        addAlarmButton = "Add Alarm",
-        editAlarmTitle = "Configure Alarm",
-        alarmLabelHint = "Label (e.g., Rig Shift Wake-Up)",
-        workShiftOnlyLabel = "Only during Work Shift days",
-        workShiftOnlyDesc = "Automatically silenced while you are on leave",
-        repeatDaysLabel = "Repeat Days",
-        alarmToneLabel = "Built-in Ringtone",
-        toneRigBell = "Rig Wake Bell",
-        toneRadarPulse = "Radar Pulse",
-        toneWarmChime = "Dawn Chime",
-        testSoundButton = "Test",
-        stopSoundButton = "Stop",
-        activeOnWorkDays = "Work Shift Only",
-        activeEveryCycle = "Every Cycle",
-        pausedOnLeaveHint = "You are currently on leave — Work-only alarms are paused automatically",
-        noAlarmsEmpty = "No alarms yet. Add a daily wake-up alarm for your shift.",
-        settingsTitle = "Settings & Profile",
-        profileSection = "Worker Profile & Rotation",
-        editProfileButton = "Edit Profile & Shift Dates",
-        appearanceSection = "Appearance",
-        darkModeLabel = "Dark Mode (ideal for night shifts)",
-        darkModeDesc = "Low-glare deep petroleum palette for rig environments",
-        languageSection = "Language / اللغة / Langue",
-        calendarTypeSection = "Calendar Type",
-        calendarGregorian = "Gregorian",
-        calendarHijri = "Hijri",
-        hijriEraSuffix = "AH",
-        scheduleExportSection = "Export / Share 6-Month Schedule",
-        export6MonthButton = "View & Share 6-Month Rotation",
-        export6MonthDesc = "Clean summary of upcoming Work and Leave periods",
-        schedulePreviewTitle = "Upcoming 6-Month Schedule",
-        shareScheduleAction = "Share / Print Summary",
-        notificationPermTitle = "System Notifications",
-        notificationPermDesc = "Enable notifications for shift alarms and multi-stage reminders",
-        enableNotificationsAction = "Enable",
-        notificationsEnabledBadge = "Enabled",
-        offlineReadyBadge = "100% Offline Ready",
-        careerServerSection = "RigCareer AI Server",
-        careerServerLabel = "Server URL",
-        careerServerHint = "https://your-job-finder-server.com",
-        careerServerSaveAction = "Save URL",
-        careerServerSavedMsg = "Server URL saved",
-        careerServerOfflineNote = "Leave blank to run RigCareer AI in offline preview mode with realistic drilling jobs.",
-        careerHeroTitle = "RigCareer AI",
-        careerHeroBadge = "Oil & Gas Career Agent",
-        careerHeroSubtitle = "The AI agent scans Gulf & Worldwide drilling jobs, tailors your CV for every role, sends applications, and tracks recruiter replies automatically.",
-        careerHeroFeature1 = "Scans Gulf & Worldwide drilling openings (28/28)",
-        careerHeroFeature2 = "Tailors CV bullets & Cover Letter per operator",
-        careerHeroFeature3 = "Tracks replies with smart AI follow-up tips",
-        careerHeroCta = "Start Now",
-        careerWizardTitle = "Smart Profile Wizard",
-        careerWizardSubtitle = "Enter your rig background and skills so the agent can match and tailor roles for you.",
-        careerFullNameLabel = "Full Name",
-        careerEmailLabel = "Email Address (Outlook / Gmail)",
-        careerEmailPlaceholder = "name@outlook.com / name@gmail.com",
-        careerLinkedInLabel = "LinkedIn Profile URL",
-        careerLinkedInPlaceholder = "https://linkedin.com/in/your-profile",
-        careerSpecialtyLabel = "Job Title / Specialty",
-        careerSpecialtyPlaceholder = "e.g., Driller, HSE Officer, Rig Mechanic, Production Operator...",
-        careerBrowseRolesAction = "Browse Roles",
-        careerRolePickerTitle = "Select Role / Specialty",
-        careerRoleSearchHint = "Search roles (Driller, HSE, Mechanic...)",
-        careerNoRolesFound = "No preset matched — you can type any specialty freely.",
-        careerDeptDrilling = "Drilling & Rig Crew",
-        careerDeptElectrical = "Electrical & Automation",
-        careerDeptMechanical = "Mechanical & Maintenance",
-        careerDeptHse = "HSE & Safety",
-        careerDeptProduction = "Production & Reservoir",
-        careerDeptLogistics = "Logistics & Support",
-        careerExperienceLabel = "Years of Experience",
-        careerSkillsHeader = "Multi-Discipline Skills & Certifications",
-        careerSkillCatSafety = "General / Safety Certs",
-        careerSkillCatOperations = "Operations",
-        careerSkillCatTechnical = "Technical",
-        careerCustomSkillLabel = "Add custom skill",
-        careerCustomSkillHint = "e.g., CompEx, SAP PM, Well Testing...",
-        careerAddSkillAction = "Add",
-        careerRegionHeader = "Target Region",
-        careerRegionAlgeria = "Algeria",
-        careerRegionGulf = "Gulf",
-        careerRegionWorldwide = "Worldwide",
-        careerRegionAll = "All",
-        careerCvHeader = "Resume / CV",
-        careerUploadCvButton = "Upload CV (PDF / TXT)",
-        careerCvAttachedFormat = "Attached: %s",
-        careerCvPasteLabel = "Or paste your CV text",
-        careerCvPastePlaceholder = "Summary, rig HP ratings, electrical systems, certifications...",
-        careerNotesLabel = "Notes & AI Preferences",
-        careerNotesPlaceholder = "e.g., 28/28 rotation only, minimum salary, excluded countries...",
-        careerLaunchCta = "Launch AI Hunt",
-        careerSearchingLabel = "Scanning rigs & tailoring matches...",
-        careerValidationHint = "Add your email and specialty for sharper job matching.",
-        careerResetProfileAction = "Reset Saved Profile",
-        careerProfileSavedToast = "Profile saved successfully",
-        careerEditProfileAction = "Edit Profile",
-        careerRefreshAction = "Refresh",
-        careerOfflinePreviewBadge = "Offline Preview Mode",
-        careerLiveServerBadge = "Live Server Connected",
-        careerLiveAutoUpdatedBadge = "Live · Auto-updated",
-        careerLastUpdatedPrefix = "Updated",
-        careerOpenJobLink = "Open Job",
-        careerServerFallbackNotice = "Network or server unreachable — showing local preview matches.",
-        careerTabMatches = "Matches",
-        careerTabCvs = "Tailored CVs",
-        careerTabTracker = "Tracker",
-        careerMatchLabel = "Match",
-        careerViewCvAndApply = "View CV & Apply",
-        careerAppliedBadge = "Applied",
-        careerSourcePrefix = "Source",
-        careerTailoredBulletsHeader = "Tailored CV Bullets",
-        careerCoverLetterHeader = "English Cover Letter",
-        careerCopyAction = "Copy",
-        careerShareAction = "Share",
-        careerDownloadAction = "Download",
-        careerApplyNowAction = "Apply Now",
-        careerSendViaEmailAction = "Apply via Email (Outlook / Gmail)",
-        careerOpenAndApplyAction = "Copy Letter & Open Job",
-        careerMarkAsAppliedAction = "Mark as Applied",
-        careerCandidateHeaderLabel = "CV Contact Header",
-        careerCoverCopiedOpeningToast = "Cover letter copied! Opening job page...",
-        careerOpeningEmailToast = "Opening your email app...",
-        careerNoEmailAppToast = "No email app found — cover letter copied",
-        careerNoApplyTargetToast = "Cover letter copied to clipboard",
-        careerCopiedMessage = "Copied to clipboard",
-        careerSavedMessage = "File saved successfully",
-        careerAppliedSuccessMessage = "Application logged in Tracker",
-        careerNoMatchesEmpty = "No jobs currently match your exact specialty and experience — updates automatically.",
-        careerNoApplicationsEmpty = "No applications tracked yet. Apply to a matched role first.",
-        careerStatusSent = "Sent",
-        careerStatusInReview = "In Review",
-        careerStatusInterview = "Interview",
-        careerReplyPreviewHeader = "Email Reply Preview",
-        careerAiSuggestionHeader = "AI Suggestion",
-        careerSentDatePrefix = "Sent",
-        careerLocalReplyPlaceholder = "Application submitted with your tailored CV and cover letter. Awaiting recruiter response.",
-        careerLocalSuggestionPlaceholder = "Keep H2S, ATEX, and IWCF documents ready for quick 28/28 mobilization.",
-        monthNames = listOf(
+    private object English : AppStrings {
+        override val appTitle = "OilShift Rotation"
+        override val appSubtitle = "Flexible Oil & Gas Rotational Schedules"
+        override val creditsBanner = "Prepared by: Limane Bachir — Dedicated to Oil & Gas rotational shift workers"
+        override val creditsTitle = "About OilShift"
+        override val creditsAuthor = "Limane Bachir"
+        override val navCalendar = "Calendar"
+        override val navHolidays = "Holidays"
+        override val navAlarms = "Alarms"
+        override val navCareer = "Career AI"
+        override val navSettings = "Settings"
+        override val welcomeTitle = "Welcome to OilShift"
+        override val welcomeSubtitle = "Set any oilfield rotation (28x28, 21x30, 14x14, 42x21, or custom) to track work & leave cycles, holidays, and rig alarms offline."
+        override val firstNameLabel = "First Name"
+        override val lastNameLabel = "Last Name"
+        override val workStartLabel = "Work Shift Start Date"
+        override val workEndLabel = "Leave Start / Relève Date"
+        override val preferredLanguageLabel = "Preferred Language"
+        override val rotationCardTitle = "Rotation Cycle"
+        override val rotationPresetsLabel = "Quick Presets"
+        override val workDaysLabel = "Work Days"
+        override val calculatedCycleFormat = "Cycle: %1\$d Days Work / %2\$d Days Off"
+        override val leaveDaysLabel = "Leave Days"
+        override val startUsingApp = "Start My Schedule"
+        override val validationNameRequired = "Please enter your first and last name"
+        override val validationDateOrder = "End date must be after start date"
+        override val greetingMorning = "Good Morning"
+        override val greetingAfternoon = "Good Afternoon"
+        override val greetingEvening = "Good Evening"
+        override val statusInWork = "On Duty (Work Shift)"
+        override val statusInLeave = "On Leave (Rest)"
+        override val dayOfFormat = "Day %1\$d of %2\$d"
+        override val daysUntilReleve = "%d days left until Relève"
+        override val releveTomorrow = "Rotation (Relève) tomorrow!"
+        override val releveToday = "Changeover day!"
+        override val nextReleveDateLabel = "Next Rotation (Relève)"
+        override val workShortCode = "Work"
+        override val leaveShortCode = "Rest"
+        override val workLegend = "Work"
+        override val leaveLegend = "Leave"
+        override val religiousLegend = "Religious"
+        override val nationalLegend = "National"
+        override val todayButton = "Today"
+        override val selectYear = "Select Year"
+        override val conflictCheckerTitle = "Holiday Conflict Checker"
+        override val conflictCheckerSubtitle = "Check whether you'll be on duty or on leave for major holidays"
+        override val onDutyBadge = "ON DUTY"
+        override val onLeaveBadge = "ON LEAVE"
+        override val noUpcomingMajorHolidays = "No upcoming major holidays scheduled"
+        override val dayDetailsTitle = "Day Details"
+        override val workDayNumber = "Work Day #%1\$d of %2\$d"
+        override val leaveDayNumber = "Leave Day #%1\$d of %2\$d"
+        override val holidaysOnThisDay = "Holidays on this date"
+        override val notesAndAppointments = "Notes & Appointments"
+        override val noNotesForDay = "No personal notes or appointments for this date"
+        override val addNoteOrAppointment = "Add Note / Appointment"
+        override val editNoteTitle = "Edit Note / Appointment"
+        override val noteTitleLabel = "Appointment or Note Title"
+        override val noteDetailsLabel = "Additional Details (optional)"
+        override val reminderTimeLabel = "Alert Time"
+        override val smartAlertsHeader = "Automated Multi-Stage Alerts"
+        override val alert10DaysLabel = "Alert 10 days before"
+        override val alert2DaysLabel = "Alert 2 days before"
+        override val alertDayOfLabel = "Ring alarm on event day"
+        override val countdownRemainingFormat = "%d days remaining"
+        override val countdownToday = "Today!"
+        override val countdownTomorrow = "Tomorrow (1 day left)"
+        override val countdownPassedFormat = "%d days ago"
+        override val saveAction = "Save"
+        override val cancelAction = "Cancel"
+        override val deleteAction = "Delete"
+        override val editAction = "Edit"
+        override val activeAlertsTitle = "Active Appointment Alerts"
+        override val alertStage10Days = "10-Day Advance Alert"
+        override val alertStage2Days = "2-Day Advance Alert"
+        override val alertStageToday = "Happening Today!"
+        override val snoozeAction = "Snooze (5m)"
+        override val dismissAction = "Dismiss"
+        override val ringingNowTitle = "Alert Ringing Now!"
+        override val stopAlarmAction = "Stop Alarm"
+        override val testBellAction = "Test Chime"
+        override val holidaysHeaderTitle = "Holidays Manager"
+        override val holidaysHeaderSubtitle = "Adjust lunar dates (±1 day) or add custom family events"
+        override val filterAll = "All"
+        override val filterNational = "National"
+        override val filterReligious = "Religious"
+        override val filterCustom = "Custom"
+        override val addCustomEvent = "Add Event"
+        override val editHolidayTitle = "Edit Holiday"
+        override val holidayNameLabel = "Event Name"
+        override val holidayDateLabel = "Date"
+        override val holidayTypeLabel = "Category"
+        override val shiftDateHint = "Quick adjust (±1 day for lunar sighting):"
+        override val plusOneDay = "+1 Day"
+        override val minusOneDay = "-1 Day"
+        override val restoreDefaultHolidays = "Restore Default Holidays"
+        override val alarmsHeaderTitle = "Work Wake-Up Alarms"
+        override val alarmsHeaderSubtitle = "Smart alarms that automatically respect your 28x28 work shift"
+        override val addAlarmButton = "Add Alarm"
+        override val editAlarmTitle = "Configure Alarm"
+        override val alarmLabelHint = "Label (e.g., Rig Shift Wake-Up)"
+        override val workShiftOnlyLabel = "Only during Work Shift days"
+        override val workShiftOnlyDesc = "Automatically silenced while you are on leave"
+        override val repeatDaysLabel = "Repeat Days"
+        override val alarmToneLabel = "Built-in Ringtone"
+        override val toneRigBell = "Rig Wake Bell"
+        override val toneRadarPulse = "Radar Pulse"
+        override val toneWarmChime = "Dawn Chime"
+        override val testSoundButton = "Test"
+        override val stopSoundButton = "Stop"
+        override val activeOnWorkDays = "Work Shift Only"
+        override val activeEveryCycle = "Every Cycle"
+        override val pausedOnLeaveHint = "You are currently on leave — Work-only alarms are paused automatically"
+        override val noAlarmsEmpty = "No alarms yet. Add a daily wake-up alarm for your shift."
+        override val settingsTitle = "Settings & Profile"
+        override val profileSection = "Worker Profile & Rotation"
+        override val editProfileButton = "Edit Profile & Shift Dates"
+        override val appearanceSection = "Appearance"
+        override val darkModeLabel = "Dark Mode (ideal for night shifts)"
+        override val darkModeDesc = "Low-glare deep petroleum palette for rig environments"
+        override val languageSection = "Language / اللغة / Langue"
+        override val calendarTypeSection = "Calendar Type"
+        override val calendarGregorian = "Gregorian"
+        override val calendarHijri = "Hijri"
+        override val hijriEraSuffix = "AH"
+        override val scheduleExportSection = "Export / Share 6-Month Schedule"
+        override val export6MonthButton = "View & Share 6-Month Rotation"
+        override val export6MonthDesc = "Clean summary of upcoming Work and Leave periods"
+        override val schedulePreviewTitle = "Upcoming 6-Month Schedule"
+        override val shareScheduleAction = "Share / Print Summary"
+        override val notificationPermTitle = "System Notifications"
+        override val notificationPermDesc = "Enable notifications for shift alarms and multi-stage reminders"
+        override val enableNotificationsAction = "Enable"
+        override val notificationsEnabledBadge = "Enabled"
+        override val offlineReadyBadge = "100% Offline Ready"
+        override val careerServerSection = "RigCareer AI Server"
+        override val careerServerLabel = "Server URL"
+        override val careerServerHint = "https://your-job-finder-server.com"
+        override val careerServerSaveAction = "Save URL"
+        override val careerServerSavedMsg = "Server URL saved"
+        override val careerServerOfflineNote = "Leave blank to run RigCareer AI in offline preview mode with realistic drilling jobs."
+        override val gmailOAuthSection = "Google / Gmail Account (OAuth)"
+        override val gmailOAuthDesc = "Grant Gmail read (gmail.readonly) and send (gmail.send) permissions to automatically email your tailored CV PDF."
+        override val gmailConnectedBadge = "Gmail Connected"
+        override val gmailNotConnectedBadge = "Not Connected"
+        override val gmailScopesLabel = "Scopes: gmail.readonly • gmail.send"
+        override val gmailConnectAction = "Sign in with Google (Gmail)"
+        override val gmailReconnectAction = "Reconnect / Refresh Scopes"
+        override val gmailDisconnectAction = "Disconnect"
+        override val gmailConnectedToast = "Gmail connected with read & send permissions"
+        override val gmailDisconnectedToast = "Google account disconnected"
+        override val gmailAuthFailedPrefix = "Google sign-in failed"
+        override val careerHeroTitle = "RigCareer AI"
+        override val careerHeroBadge = "Oil & Gas Career Agent"
+        override val careerHeroSubtitle = "The AI agent scans Gulf & Worldwide drilling jobs, tailors your CV for every role, sends applications, and tracks recruiter replies automatically."
+        override val careerHeroFeature1 = "Scans Gulf & Worldwide drilling openings (28/28)"
+        override val careerHeroFeature2 = "Tailors CV bullets & Cover Letter per operator"
+        override val careerHeroFeature3 = "Tracks replies with smart AI follow-up tips"
+        override val careerHeroCta = "Start Now"
+        override val careerWizardTitle = "Smart Profile Wizard"
+        override val careerWizardSubtitle = "Enter your rig background and skills so the agent can match and tailor roles for you."
+        override val careerFullNameLabel = "Full Name"
+        override val careerEmailLabel = "Email Address (Outlook / Gmail)"
+        override val careerEmailPlaceholder = "name@outlook.com / name@gmail.com"
+        override val careerLinkedInLabel = "LinkedIn Profile URL"
+        override val careerLinkedInPlaceholder = "https://linkedin.com/in/your-profile"
+        override val careerSpecialtyLabel = "Job Title / Specialty"
+        override val careerSpecialtyPlaceholder = "e.g., Driller, HSE Officer, Rig Mechanic, Production Operator..."
+        override val careerBrowseRolesAction = "Browse Roles"
+        override val careerRolePickerTitle = "Select Role / Specialty"
+        override val careerRoleSearchHint = "Search roles (Driller, HSE, Mechanic...)"
+        override val careerNoRolesFound = "No preset matched — you can type any specialty freely."
+        override val careerDeptDrilling = "Drilling & Rig Crew"
+        override val careerDeptElectrical = "Electrical & Automation"
+        override val careerDeptMechanical = "Mechanical & Maintenance"
+        override val careerDeptHse = "HSE & Safety"
+        override val careerDeptProduction = "Production & Reservoir"
+        override val careerDeptLogistics = "Logistics & Support"
+        override val careerExperienceLabel = "Years of Experience"
+        override val careerSkillsHeader = "Multi-Discipline Skills & Certifications"
+        override val careerSkillCatSafety = "General / Safety Certs"
+        override val careerSkillCatOperations = "Operations"
+        override val careerSkillCatTechnical = "Technical"
+        override val careerCustomSkillLabel = "Add custom skill"
+        override val careerCustomSkillHint = "e.g., CompEx, SAP PM, Well Testing..."
+        override val careerAddSkillAction = "Add"
+        override val careerRegionHeader = "Target Region"
+        override val careerRegionAlgeria = "Algeria"
+        override val careerRegionGulf = "Gulf"
+        override val careerRegionWorldwide = "Worldwide"
+        override val careerRegionAll = "All"
+        override val careerCvHeader = "Resume / CV"
+        override val careerUploadCvButton = "Upload CV (PDF / TXT)"
+        override val careerCvAttachedFormat = "Attached: %s"
+        override val careerCvPasteLabel = "Or paste your CV text"
+        override val careerCvPastePlaceholder = "Summary, rig HP ratings, electrical systems, certifications..."
+        override val careerNotesLabel = "Notes & AI Preferences"
+        override val careerNotesPlaceholder = "e.g., 28/28 rotation only, minimum salary, excluded countries..."
+        override val careerLaunchCta = "Launch AI Hunt"
+        override val careerSearchingLabel = "Scanning rigs & tailoring matches..."
+        override val careerValidationHint = "Add your email and specialty for sharper job matching."
+        override val careerResetProfileAction = "Reset Saved Profile"
+        override val careerProfileSavedToast = "Profile saved successfully"
+        override val careerEditProfileAction = "Edit Profile"
+        override val careerRefreshAction = "Refresh"
+        override val careerOfflinePreviewBadge = "Offline Preview Mode"
+        override val careerLiveServerBadge = "Live Server Connected"
+        override val careerLiveAutoUpdatedBadge = "Live · Auto-updated"
+        override val careerLastUpdatedPrefix = "Updated"
+        override val careerOpenJobLink = "Open Job"
+        override val careerServerFallbackNotice = "Network or server unreachable — showing local preview matches."
+        override val careerTabMatches = "Matches"
+        override val careerTabCvs = "Tailored CVs"
+        override val careerTabTracker = "Tracker"
+        override val careerMatchLabel = "Match"
+        override val careerViewCvAndApply = "View CV & Apply"
+        override val careerAppliedBadge = "Applied"
+        override val careerSourcePrefix = "Source"
+        override val careerTailoredBulletsHeader = "Tailored CV Bullets"
+        override val careerCoverLetterHeader = "English Cover Letter"
+        override val careerCopyAction = "Copy"
+        override val careerShareAction = "Share"
+        override val careerDownloadAction = "Download"
+        override val careerApplyNowAction = "Apply Now"
+        override val careerSendViaEmailAction = "Apply via Email (Outlook / Gmail)"
+        override val careerOpenAndApplyAction = "Copy Letter & Open Job"
+        override val careerMarkAsAppliedAction = "Mark as Applied"
+        override val careerCandidateHeaderLabel = "CV Contact Header"
+        override val careerCoverCopiedOpeningToast = "Cover letter copied! Opening job page..."
+        override val careerOpeningEmailToast = "Opening your email app..."
+        override val careerNoEmailAppToast = "No email app found — cover letter copied"
+        override val careerNoApplyTargetToast = "Cover letter copied to clipboard"
+        override val careerCvPdfHeader = "Saved CV PDF Attachment"
+        override val careerSelectCvPdfAction = "Select & Save CV (PDF)"
+        override val careerChangeCvPdfAction = "Change"
+        override val careerRemoveCvPdfAction = "Remove"
+        override val careerCvPdfSavedToast = "CV PDF saved for automatic Gmail applications"
+        override val careerCvPdfRemovedToast = "Saved CV PDF removed"
+        override val careerCvPdfRequiredToast = "Please select and save your CV PDF first"
+        override val careerRecipientEmailLabel = "Company / Recruiter Email"
+        override val careerRecipientEmailPlaceholder = "hr@company.com"
+        override val careerRecipientEmailRequiredToast = "Please enter or paste a valid company email"
+        override val careerSendAutoGmailAction = "Send Application with CV via Gmail"
+        override val careerSendingGmailLabel = "Sending via Gmail..."
+        override val careerGmailSentSuccessToast = "Application & CV sent via Gmail! Marked as Applied."
+        override val careerGmailSendFailedPrefix = "Gmail send failed"
+        override val careerGmailTokenExpiredToast = "Google session expired — please re-authorize"
+        override val careerCopiedMessage = "Copied to clipboard"
+        override val careerSavedMessage = "File saved successfully"
+        override val careerAppliedSuccessMessage = "Application logged in Tracker"
+        override val careerNoMatchesEmpty = "No jobs currently match your exact specialty and experience — updates automatically."
+        override val careerNoApplicationsEmpty = "No applications tracked yet. Apply to a matched role first."
+        override val careerStatusSent = "Sent"
+        override val careerStatusInReview = "In Review"
+        override val careerStatusInterview = "Interview"
+        override val careerReplyPreviewHeader = "Email Reply Preview"
+        override val careerAiSuggestionHeader = "AI Suggestion"
+        override val careerSentDatePrefix = "Sent"
+        override val careerLocalReplyPlaceholder = "Application submitted with your tailored CV and cover letter. Awaiting recruiter response."
+        override val careerLocalSuggestionPlaceholder = "Keep H2S, ATEX, and IWCF documents ready for quick 28/28 mobilization."
+        override val monthNames = listOf(
             "January", "February", "March", "April", "May", "June",
             "July", "August", "September", "October", "November", "December"
-        ),
-        hijriMonthNames = listOf(
+        )
+        override val hijriMonthNames = listOf(
             "Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani",
             "Jumada al-Ula", "Jumada al-Akhirah", "Rajab", "Sha'ban",
             "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"
-        ),
-        weekdayShort = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"),
-        weekdayLetter = listOf("M", "T", "W", "T", "F", "S", "S")
-    )
+        )
+        override val weekdayShort = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+        override val weekdayLetter = listOf("M", "T", "W", "T", "F", "S", "S")
+    }
 }

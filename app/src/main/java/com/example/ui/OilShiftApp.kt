@@ -42,6 +42,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
@@ -50,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.data.GmailAuthManager
 import com.example.i18n.OilShiftStrings
 import com.example.ui.components.OilShiftLogo
 import com.example.ui.components.RingingAlarmDialog
@@ -79,6 +81,12 @@ fun OilShiftApp(
     val careerState by careerViewModel.uiState.collectAsStateWithLifecycle()
     val strings = OilShiftStrings.forLanguage(state.profile.language)
     val layoutDirection = if (state.profile.language.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
+    val appContext = LocalContext.current
+
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        careerViewModel.refreshGmailAuthState(GmailAuthManager(appContext))
+        careerViewModel.refreshSavedCv(appContext)
+    }
 
     androidx.compose.runtime.LaunchedEffect(state.profile.isDarkTheme) {
         onThemeModeChanged(state.profile.isDarkTheme)
@@ -346,7 +354,10 @@ private fun TabContent(
                 onSetLanguage = viewModel::setLanguage,
                 onSetDarkTheme = viewModel::setDarkTheme,
                 onSetCalendarType = viewModel::setCalendarType,
-                onSetCareerServerUrl = viewModel::setCareerServerUrl
+                onSetCareerServerUrl = viewModel::setCareerServerUrl,
+                gmailAuthStatus = careerState.gmailAuthStatus,
+                onGmailAuthorized = careerViewModel::onGmailAuthorized,
+                onGmailDisconnect = careerViewModel::disconnectGmail
             )
         }
     }

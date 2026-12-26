@@ -1,13 +1,14 @@
 package com.example.ui.screens
 
+import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,10 +30,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AttachFile
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.LocationOn
@@ -55,6 +59,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
@@ -64,6 +69,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -76,10 +82,15 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.example.data.GmailAuthManager
+import com.example.data.GmailAuthOutcome
+import com.example.data.GmailUnauthorizedException
+import com.example.data.SavedCvPdf
 import com.example.i18n.AppStrings
 import com.example.model.ApplicationRecord
 import com.example.model.ApplicationStatus
@@ -93,6 +104,7 @@ import com.example.ui.CareerUiState
 import com.example.ui.CareerViewModel
 import com.example.ui.theme.LocalShiftColors
 import com.example.ui.theme.SolarAmber
+import kotlinx.coroutines.launch
 
 @Composable
 fun RigCareerCommandCenter(
@@ -104,7 +116,10 @@ fun RigCareerCommandCenter(
     val shiftColors = LocalShiftColors.current
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
+    val coroutineScope = rememberCoroutineScope()
+    val gmailAuthManager = remember(context) { GmailAuthManager(context) }
     var pendingDownloadContent by remember { mutableStateOf("") }
+    var pendingGmailSend by remember { mutableStateOf<PendingGmailSend?>(null) }
 
     val saveDocumentLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("text/plain")
@@ -116,6 +131,80 @@ fun RigCareerCommandCenter(
                 }
             }.onSuccess {
                 Toast.makeText(context, strings.careerSavedMessage, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    val cvPdfPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            viewModel.saveCvPdfFromUri(context, uri) { result ->
+                if (result.isSuccess) {
+                    Toast.makeText(context, strings.careerCvPdfSavedToast, Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(
+                        context,
+                        result.exceptionOrNull()?.message ?: strings.careerCvPdfRequiredToast,
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
+    }
+
+    fun executeGmailSend(accessToken: String, pending: PendingGmailSend) {
+        viewModel.sendApplicationViaGmail(
+            context = context,
+            authManager = gmailAuthManager,
+            accessToken = accessToken,
+            job = pending.job,
+            recipientEmail = pending.recipientEmail,
+            subject = pending.subject,
+            coverLetterBody = pending.body,
+            replyPlaceholder = strings.careerLocalReplyPlaceholder,
+            suggestionPlaceholder = strings.careerLocalSuggestionPlaceholder
+        ) { sendResult ->
+            when {
+                sendResult.isSuccess -> {
+                    Toast.makeText(context, strings.careerGmailSentSuccessToast, Toast.LENGTH_LONG).show()
+                }
+                sendResult.exceptionOrNull() is GmailUnauthorizedException -> {
+                    Toast.makeText(context, strings.careerGmailTokenExpiredToast, Toast.LENGTH_LONG).show()
+                }
+                else -> {
+                    val detail = sendResult.exceptionOrNull()?.message.orEmpty()
+                    Toast.makeText(
+                        context,
+                        "${strings.careerGmailSendFailedPrefix}: $detail",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
+    }
+
+    val gmailAuthLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartIntentSenderForResult()
+    ) { activityResult ->
+        val pending = pendingGmailSend
+        pendingGmailSend = null
+        if (activityResult.resultCode == Activity.RESULT_OK) {
+            when (val outcome = gmailAuthManager.parseAuthorizationResultFromIntent(activityResult.data)) {
+                is GmailAuthOutcome.Authorized -> {
+                    viewModel.onGmailAuthorized(gmailAuthManager, outcome.accessToken, outcome.grantedScopes)
+                    if (pending != null) {
+                        executeGmailSend(outcome.accessToken, pending)
+                    }
+                }
+                is GmailAuthOutcome.Failed -> {
+                    Toast.makeText(
+                        context,
+                        "${strings.gmailAuthFailedPrefix}: ${outcome.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+                is GmailAuthOutcome.NeedsResolution -> Unit
             }
         }
     }
@@ -316,8 +405,60 @@ fun RigCareerCommandCenter(
                     selectedJob = state.selectedJobForCv,
                     profile = state.profile,
                     appliedJobIds = state.appliedJobIds,
+                    savedCvPdf = state.savedCvPdf,
+                    isSendingGmail = state.isSendingGmail,
+                    jobEmailOverrides = state.jobEmailOverrides,
                     strings = strings,
                     onSelectJob = viewModel::selectJobForCv,
+                    onRecipientEmailChange = viewModel::updateJobRecipientEmail,
+                    onPickCvPdf = { cvPdfPickerLauncher.launch(arrayOf("application/pdf")) },
+                    onRemoveCvPdf = {
+                        viewModel.clearSavedCv(context)
+                        Toast.makeText(context, strings.careerCvPdfRemovedToast, Toast.LENGTH_SHORT).show()
+                    },
+                    onSendAutoGmail = { job, recipientEmail, subject, body ->
+                        val cleanedEmail = CareerTextFormatter.extractEmailAddress(recipientEmail)
+                        if (cleanedEmail.isBlank()) {
+                            Toast.makeText(context, strings.careerRecipientEmailRequiredToast, Toast.LENGTH_LONG).show()
+                            return@TailoredCvsTabContent
+                        }
+                        if (state.savedCvPdf == null) {
+                            Toast.makeText(context, strings.careerCvPdfRequiredToast, Toast.LENGTH_LONG).show()
+                            return@TailoredCvsTabContent
+                        }
+                        val pending = PendingGmailSend(job, cleanedEmail, subject, body)
+                        val cachedToken = gmailAuthManager.getCachedAccessToken()
+                        if (!cachedToken.isNullOrBlank()) {
+                            executeGmailSend(cachedToken, pending)
+                        } else {
+                            coroutineScope.launch {
+                                when (val outcome = gmailAuthManager.requestAuthorization()) {
+                                    is GmailAuthOutcome.Authorized -> {
+                                        viewModel.onGmailAuthorized(
+                                            gmailAuthManager,
+                                            outcome.accessToken,
+                                            outcome.grantedScopes
+                                        )
+                                        executeGmailSend(outcome.accessToken, pending)
+                                    }
+                                    is GmailAuthOutcome.NeedsResolution -> {
+                                        pendingGmailSend = pending
+                                        val senderRequest = IntentSenderRequest.Builder(
+                                            outcome.pendingIntent.intentSender
+                                        ).build()
+                                        gmailAuthLauncher.launch(senderRequest)
+                                    }
+                                    is GmailAuthOutcome.Failed -> {
+                                        Toast.makeText(
+                                            context,
+                                            "${strings.gmailAuthFailedPrefix}: ${outcome.message}",
+                                            Toast.LENGTH_LONG
+                                        ).show()
+                                    }
+                                }
+                            }
+                        }
+                    },
                     onCopy = { text ->
                         clipboard.setText(AnnotatedString(text))
                         Toast.makeText(context, strings.careerCopiedMessage, Toast.LENGTH_SHORT).show()
@@ -334,7 +475,7 @@ fun RigCareerCommandCenter(
                         pendingDownloadContent = text
                         saveDocumentLauncher.launch(filename)
                     },
-                    onApplyViaEmail = { job, recruiterEmail, subject, body ->
+                    onApplyViaEmail = { _, recruiterEmail, subject, body ->
                         val mailtoString = CareerTextFormatter.buildMailtoUriString(
                             recruiterEmail = recruiterEmail,
                             subject = subject,
@@ -376,8 +517,7 @@ fun RigCareerCommandCenter(
 
                 CareerInnerTab.TRACKER -> TrackerTabContent(
                     applications = state.applications,
-                    strings = strings,
-                    onMarkReplyRead = { appId -> viewModel.markReplyRead(appId) }
+                    strings = strings
                 )
             }
         }
@@ -415,12 +555,6 @@ private fun MatchesTabContent(
     ) {
         itemsIndexed(matches, key = { index, job -> "${job.id}_$index" }) { _, job ->
             val isApplied = job.id in appliedJobIds
-            val channel = remember(job) { CareerTextFormatter.resolveApplyChannel(job) }
-            val (channelLabel, channelBg, channelFg) = when (channel) {
-                "email" -> Triple("Email", shiftColors.leaveFill, shiftColors.leaveContent)
-                "linkedin" -> Triple("LinkedIn", shiftColors.workFill, shiftColors.workContent)
-                else -> Triple("Web", shiftColors.customFill, shiftColors.customBadge)
-            }
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = MaterialTheme.colorScheme.surfaceContainer,
@@ -489,12 +623,6 @@ private fun MatchesTabContent(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        CompactPill(
-                            text = channelLabel,
-                            bg = channelBg,
-                            fg = channelFg,
-                            icon = if (channel == "email") Icons.Outlined.Email else Icons.Filled.OpenInNew
-                        )
                         CompactPill(
                             text = job.rotation,
                             bg = shiftColors.leaveFill,
@@ -582,14 +710,28 @@ private fun MatchesTabContent(
     }
 }
 
+private data class PendingGmailSend(
+    val job: JobMatch,
+    val recipientEmail: String,
+    val subject: String,
+    val body: String
+)
+
 @Composable
 private fun TailoredCvsTabContent(
     matches: List<JobMatch>,
     selectedJob: JobMatch?,
     profile: CareerProfile,
     appliedJobIds: Set<String>,
+    savedCvPdf: SavedCvPdf?,
+    isSendingGmail: Boolean,
+    jobEmailOverrides: Map<String, String>,
     strings: AppStrings,
     onSelectJob: (String) -> Unit,
+    onRecipientEmailChange: (String, String) -> Unit,
+    onPickCvPdf: () -> Unit,
+    onRemoveCvPdf: () -> Unit,
+    onSendAutoGmail: (JobMatch, String, String, String) -> Unit,
     onCopy: (String) -> Unit,
     onShare: (String, String) -> Unit,
     onDownload: (String, String) -> Unit,
@@ -621,11 +763,19 @@ private fun TailoredCvsTabContent(
             linkedInUrl = profile.linkedInUrl
         )
     }
-    val recruiterEmail = remember(selectedJob) {
+    val detectedRecruiterEmail = remember(selectedJob) {
         CareerTextFormatter.resolveRecruiterEmail(selectedJob)
     }
-    val applyChannel = remember(selectedJob) {
-        CareerTextFormatter.resolveApplyChannel(selectedJob)
+    val recipientEmailDraft = jobEmailOverrides[selectedJob.id] ?: detectedRecruiterEmail
+    val validRecipientEmail = remember(recipientEmailDraft) {
+        CareerTextFormatter.extractEmailAddress(recipientEmailDraft)
+    }
+    val emailSubject = remember(selectedJob, candidateName) {
+        if (isJobBoardName(selectedJob.company)) {
+            "Application: ${selectedJob.title} - $candidateName"
+        } else {
+            "Application: ${selectedJob.title} at ${selectedJob.company} - $candidateName"
+        }
     }
     val validExternalUrl = remember(selectedJob.applyUrl) {
         selectedJob.applyUrl.trim().takeIf {
@@ -780,7 +930,152 @@ private fun TailoredCvsTabContent(
             }
         }
 
-        // Copy / Share / Download actions
+        // Gmail Auto-Apply Card: Saved CV PDF + editable Company Email + Auto Send Button
+        item {
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                border = BorderStroke(1.dp, shiftColors.subtleDivider),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text(
+                        text = strings.careerCvPdfHeader,
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    if (savedCvPdf != null) {
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = shiftColors.leaveFill,
+                            border = BorderStroke(1.dp, shiftColors.leaveBorder),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.AttachFile,
+                                    contentDescription = null,
+                                    tint = shiftColors.leaveAccent,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = savedCvPdf.fileName,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = shiftColors.leaveContent,
+                                        fontWeight = FontWeight.Bold,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                    Text(
+                                        text = savedCvPdf.formattedSize(),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = shiftColors.leaveContent.copy(alpha = 0.85f)
+                                    )
+                                }
+                                OutlinedButton(
+                                    onClick = onPickCvPdf,
+                                    shape = RoundedCornerShape(10.dp),
+                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                                    modifier = Modifier
+                                        .height(48.dp)
+                                        .testTag("career_change_cv_pdf_button")
+                                ) {
+                                    Text(strings.careerChangeCvPdfAction, style = MaterialTheme.typography.labelSmall)
+                                }
+                                IconButton(
+                                    onClick = onRemoveCvPdf,
+                                    modifier = Modifier.testTag("career_remove_cv_pdf_button")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Delete,
+                                        contentDescription = strings.careerRemoveCvPdfAction,
+                                        tint = MaterialTheme.colorScheme.error
+                                    )
+                                }
+                            }
+                        }
+                    } else {
+                        OutlinedButton(
+                            onClick = onPickCvPdf,
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp)
+                                .testTag("career_pick_cv_pdf_button")
+                        ) {
+                            Icon(Icons.Filled.AttachFile, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(strings.careerSelectCvPdfAction)
+                        }
+                    }
+
+                    OutlinedTextField(
+                        value = recipientEmailDraft,
+                        onValueChange = { onRecipientEmailChange(selectedJob.id, it) },
+                        label = { Text(strings.careerRecipientEmailLabel) },
+                        placeholder = { Text(strings.careerRecipientEmailPlaceholder) },
+                        leadingIcon = { Icon(Icons.Outlined.Email, contentDescription = null) },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("career_recipient_email_input")
+                    )
+
+                    Button(
+                        onClick = {
+                            onSendAutoGmail(selectedJob, recipientEmailDraft, emailSubject, finalCoverLetter)
+                        },
+                        enabled = !isSendingGmail,
+                        shape = RoundedCornerShape(14.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = shiftColors.leaveAccent,
+                            contentColor = Color(0xFF06281E)
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(52.dp)
+                            .testTag("career_send_auto_gmail_button")
+                    ) {
+                        if (isSendingGmail) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(18.dp),
+                                strokeWidth = 2.dp,
+                                color = Color(0xFF06281E)
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                text = strings.careerSendingGmailLabel,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                        } else {
+                            Icon(Icons.Filled.Send, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                text = strings.careerSendAutoGmailAction,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.ExtraBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        // Copy / Share / Download actions + External / Manual Apply + Mark as Applied
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -826,48 +1121,11 @@ private fun TailoredCvsTabContent(
                     Text(strings.careerDownloadAction, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
-            if (recruiterEmail.isNotBlank()) {
-                Spacer(Modifier.height(10.dp))
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = shiftColors.leaveFill,
-                    border = BorderStroke(1.dp, shiftColors.leaveBorder),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Email,
-                            contentDescription = null,
-                            tint = shiftColors.leaveAccent,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                            Text(
-                                text = recruiterEmail,
-                                style = MaterialTheme.typography.labelLarge,
-                                color = shiftColors.leaveContent,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                    }
-                }
-            }
             Spacer(Modifier.height(10.dp))
             Button(
                 onClick = {
-                    if (recruiterEmail.isNotBlank()) {
-                        val subject = if (isJobBoardName(selectedJob.company)) {
-                            "Application: ${selectedJob.title} - $candidateName"
-                        } else {
-                            "Application: ${selectedJob.title} at ${selectedJob.company} - $candidateName"
-                        }
-                        onApplyViaEmail(selectedJob, recruiterEmail, subject, finalCoverLetter)
+                    if (validRecipientEmail.isNotBlank()) {
+                        onApplyViaEmail(selectedJob, validRecipientEmail, emailSubject, finalCoverLetter)
                     } else if (validExternalUrl != null) {
                         onCopyAndOpenExternal(validExternalUrl, finalCoverLetter)
                     } else {
@@ -886,7 +1144,7 @@ private fun TailoredCvsTabContent(
             ) {
                 Icon(
                     imageVector = when {
-                        recruiterEmail.isNotBlank() -> Icons.Outlined.Email
+                        validRecipientEmail.isNotBlank() -> Icons.Outlined.Email
                         validExternalUrl != null -> Icons.Filled.OpenInNew
                         else -> Icons.Filled.ContentCopy
                     },
@@ -896,8 +1154,7 @@ private fun TailoredCvsTabContent(
                 Spacer(Modifier.width(8.dp))
                 Text(
                     text = when {
-                        recruiterEmail.isNotBlank() -> strings.careerSendViaEmailAction
-                        applyChannel == "linkedin" && validExternalUrl != null -> "${strings.careerOpenAndApplyAction} (LinkedIn)"
+                        validRecipientEmail.isNotBlank() -> strings.careerSendViaEmailAction
                         validExternalUrl != null -> strings.careerOpenAndApplyAction
                         else -> strings.careerCopyAction
                     },
@@ -965,8 +1222,7 @@ private fun TailoredCvsTabContent(
 @Composable
 private fun TrackerTabContent(
     applications: List<ApplicationRecord>,
-    strings: AppStrings,
-    onMarkReplyRead: (String) -> Unit
+    strings: AppStrings
 ) {
     val shiftColors = LocalShiftColors.current
 
@@ -1005,13 +1261,9 @@ private fun TrackerTabContent(
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = MaterialTheme.colorScheme.surfaceContainer,
-                border = BorderStroke(
-                    width = if (record.hasUnreadReply) 1.5.dp else 1.dp,
-                    color = if (record.hasUnreadReply) SolarAmber else shiftColors.subtleDivider
-                ),
+                border = BorderStroke(1.dp, shiftColors.subtleDivider),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(enabled = record.hasUnreadReply) { onMarkReplyRead(record.id) }
                     .testTag("career_tracker_card_${record.id}")
             ) {
                 Column(
@@ -1035,17 +1287,6 @@ private fun TrackerTabContent(
                                 color = shiftColors.workAccent,
                                 fontWeight = FontWeight.SemiBold
                             )
-                            if (record.applyEmail.isNotBlank()) {
-                                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                                    Text(
-                                        text = record.applyEmail,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = shiftColors.leaveAccent,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                            }
                             Text(
                                 text = "${strings.careerSentDatePrefix}: ${record.sentDate}",
                                 style = MaterialTheme.typography.labelSmall,
@@ -1053,37 +1294,18 @@ private fun TrackerTabContent(
                             )
                         }
                         Spacer(Modifier.width(8.dp))
-                        Column(
-                            horizontalAlignment = Alignment.End,
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        Surface(
+                            shape = RoundedCornerShape(999.dp),
+                            color = badgeBg,
+                            border = BorderStroke(1.dp, badgeBorder)
                         ) {
-                            Surface(
-                                shape = RoundedCornerShape(999.dp),
-                                color = badgeBg,
-                                border = BorderStroke(1.dp, badgeBorder)
-                            ) {
-                                Text(
-                                    text = badgeLabel,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = badgeFg,
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                                )
-                            }
-                            if (record.hasUnreadReply) {
-                                Surface(
-                                    shape = RoundedCornerShape(999.dp),
-                                    color = SolarAmber
-                                ) {
-                                    Text(
-                                        text = "● New Reply",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = Color(0xFF0B1120),
-                                        fontWeight = FontWeight.Bold,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
-                                    )
-                                }
-                            }
+                            Text(
+                                text = badgeLabel,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = badgeFg,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                            )
                         }
                     }
 

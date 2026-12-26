@@ -3,9 +3,11 @@ package com.example.ui.screens
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.app.Activity
 import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -31,6 +33,7 @@ import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.DateRange
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.Person
@@ -53,6 +56,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -61,6 +65,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import com.example.data.GmailAuthManager
+import com.example.data.GmailAuthOutcome
+import com.example.data.GmailAuthStatus
 import com.example.i18n.AppStrings
 import com.example.model.AppLanguage
 import com.example.model.CalendarType
@@ -73,6 +80,7 @@ import com.example.ui.components.CreditsFooterCard
 import com.example.ui.components.EditableRotationCard
 import com.example.ui.components.ShiftDatePickerModal
 import com.example.ui.theme.LocalShiftColors
+import kotlinx.coroutines.launch
 
 @Composable
 fun SettingsScreen(
@@ -83,14 +91,40 @@ fun SettingsScreen(
     onSetDarkTheme: (Boolean) -> Unit,
     onSetCalendarType: (CalendarType) -> Unit,
     onSetCareerServerUrl: (String) -> Unit = {},
+    gmailAuthStatus: GmailAuthStatus = GmailAuthStatus(),
+    onGmailAuthorized: (GmailAuthManager, String, List<String>) -> Unit = { _, _, _ -> },
+    onGmailDisconnect: (GmailAuthManager) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val shiftColors = LocalShiftColors.current
+    val coroutineScope = rememberCoroutineScope()
+    val gmailAuthManager = remember(context) { GmailAuthManager(context) }
     var showEditProfileDialog by remember { mutableStateOf(false) }
     var showScheduleDialog by remember { mutableStateOf(false) }
     var serverUrlDraft by remember(state.profile.careerServerUrl) {
         mutableStateOf(state.profile.careerServerUrl)
+    }
+
+    val gmailAuthLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartIntentSenderForResult()
+    ) { activityResult ->
+        if (activityResult.resultCode == Activity.RESULT_OK) {
+            when (val outcome = gmailAuthManager.parseAuthorizationResultFromIntent(activityResult.data)) {
+                is GmailAuthOutcome.Authorized -> {
+                    onGmailAuthorized(gmailAuthManager, outcome.accessToken, outcome.grantedScopes)
+                    Toast.makeText(context, strings.gmailConnectedToast, Toast.LENGTH_SHORT).show()
+                }
+                is GmailAuthOutcome.Failed -> {
+                    Toast.makeText(
+                        context,
+                        "${strings.gmailAuthFailedPrefix}: ${outcome.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+                is GmailAuthOutcome.NeedsResolution -> Unit
+            }
+        }
     }
 
     var hasNotifPerm by remember {
@@ -323,6 +357,138 @@ fun SettingsScreen(
                                 .testTag("settings_save_career_server_button")
                         ) {
                             Text(strings.careerServerSaveAction)
+                        }
+                    }
+                }
+            }
+
+            // 3d. Google / Gmail OAuth Sign-In (gmail.readonly + gmail.send)
+            item {
+                SettingsSectionCard(
+                    title = strings.gmailOAuthSection,
+                    icon = Icons.Outlined.Email
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Surface(
+                                shape = RoundedCornerShape(999.dp),
+                                color = if (gmailAuthStatus.isAuthorized) shiftColors.leaveFill else shiftColors.workFill,
+                                border = BorderStroke(
+                                    1.dp,
+                                    if (gmailAuthStatus.isAuthorized) shiftColors.leaveBorder else shiftColors.workBorder
+                                )
+                            ) {
+                                Text(
+                                    text = if (gmailAuthStatus.isAuthorized) {
+                                        strings.gmailConnectedBadge
+                                    } else {
+                                        strings.gmailNotConnectedBadge
+                                    },
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = if (gmailAuthStatus.isAuthorized) {
+                                        shiftColors.leaveContent
+                                    } else {
+                                        shiftColors.workContent
+                                    },
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                )
+                            }
+                            if (gmailAuthStatus.accountEmail.isNotBlank()) {
+                                Text(
+                                    text = gmailAuthStatus.accountEmail,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.padding(start = 8.dp)
+                                )
+                            }
+                        }
+
+                        Text(
+                            text = strings.gmailOAuthDesc,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+
+                        Text(
+                            text = strings.gmailScopesLabel,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.Bold
+                        )
+
+                        Button(
+                            onClick = {
+                                coroutineScope.launch {
+                                    when (val outcome = gmailAuthManager.requestAuthorization()) {
+                                        is GmailAuthOutcome.Authorized -> {
+                                            onGmailAuthorized(
+                                                gmailAuthManager,
+                                                outcome.accessToken,
+                                                outcome.grantedScopes
+                                            )
+                                            Toast.makeText(
+                                                context,
+                                                strings.gmailConnectedToast,
+                                                Toast.LENGTH_SHORT
+                                            ).show()
+                                        }
+                                        is GmailAuthOutcome.NeedsResolution -> {
+                                            val senderRequest = IntentSenderRequest.Builder(
+                                                outcome.pendingIntent.intentSender
+                                            ).build()
+                                            gmailAuthLauncher.launch(senderRequest)
+                                        }
+                                        is GmailAuthOutcome.Failed -> {
+                                            Toast.makeText(
+                                                context,
+                                                "${strings.gmailAuthFailedPrefix}: ${outcome.message}",
+                                                Toast.LENGTH_LONG
+                                            ).show()
+                                        }
+                                    }
+                                }
+                            },
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp)
+                                .testTag("settings_gmail_connect_button")
+                        ) {
+                            Icon(Icons.Outlined.Email, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                if (gmailAuthStatus.isAuthorized) {
+                                    strings.gmailReconnectAction
+                                } else {
+                                    strings.gmailConnectAction
+                                }
+                            )
+                        }
+
+                        if (gmailAuthStatus.isAuthorized) {
+                            OutlinedButton(
+                                onClick = {
+                                    onGmailDisconnect(gmailAuthManager)
+                                    Toast.makeText(
+                                        context,
+                                        strings.gmailDisconnectedToast,
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                },
+                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(48.dp)
+                                    .testTag("settings_gmail_disconnect_button")
+                            ) {
+                                Text(strings.gmailDisconnectAction)
+                            }
                         }
                     }
                 }

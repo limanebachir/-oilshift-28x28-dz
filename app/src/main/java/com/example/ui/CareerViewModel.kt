@@ -1,9 +1,17 @@
 package com.example.ui
 
+import android.content.Context
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.CareerApiClient
 import com.example.data.CareerProfileStore
+import com.example.data.CvAttachmentStore
+import com.example.data.GmailApiClient
+import com.example.data.GmailAuthManager
+import com.example.data.GmailAuthStatus
+import com.example.data.GmailUnauthorizedException
+import com.example.data.SavedCvPdf
 import com.example.model.ApplicationRecord
 import com.example.model.ApplicationStatus
 import com.example.model.CareerInnerTab
@@ -15,11 +23,13 @@ import com.example.model.JobMatch
 import com.example.model.LiveJobFeedProcessor
 import com.example.model.ShiftDate
 import com.example.model.TargetRegion
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class CareerUiState(
     val step: CareerStep = CareerStep.WELCOME,
@@ -36,7 +46,11 @@ data class CareerUiState(
     val selectedJobIdForCv: String? = null,
     val appliedJobIds: Set<String> = emptySet(),
     val lastSyncedWithServer: Boolean = false,
-    val isProfileSaved: Boolean = false
+    val isProfileSaved: Boolean = false,
+    val gmailAuthStatus: GmailAuthStatus = GmailAuthStatus(),
+    val savedCvPdf: SavedCvPdf? = null,
+    val isSendingGmail: Boolean = false,
+    val jobEmailOverrides: Map<String, String> = emptyMap()
 ) {
     val selectedJobForCv: JobMatch?
         get() = matches.firstOrNull { it.id == selectedJobIdForCv } ?: matches.firstOrNull()
@@ -337,16 +351,9 @@ class CareerViewModel : ViewModel() {
         }
     }
 
-    fun applyToJob(
-        job: JobMatch,
-        replyPlaceholder: String,
-        suggestionPlaceholder: String,
-        messageId: String = "",
-        threadId: String = ""
-    ) {
+    fun applyToJob(job: JobMatch, replyPlaceholder: String, suggestionPlaceholder: String) {
         var nextAppliedIds: Set<String>? = null
         var nextApplications: List<ApplicationRecord>? = null
-        val resolvedEmail = CareerTextFormatter.resolveRecruiterEmail(job)
         _uiState.update { state ->
             if (job.id in state.appliedJobIds) return@update state
             val newRecord = ApplicationRecord(
@@ -358,11 +365,7 @@ class CareerViewModel : ViewModel() {
                 sentDate = ShiftDate.today().toIsoString(),
                 status = ApplicationStatus.SENT,
                 replyPreview = replyPlaceholder,
-                aiSuggestion = suggestionPlaceholder,
-                applyEmail = resolvedEmail,
-                messageId = messageId,
-                threadId = threadId,
-                hasUnreadReply = false
+                aiSuggestion = suggestionPlaceholder
             )
             val updatedIds = state.appliedJobIds + job.id
             val updatedApps = listOf(newRecord) + state.applications
@@ -377,16 +380,116 @@ class CareerViewModel : ViewModel() {
         nextApplications?.let { profileStore?.saveApplications(it) }
     }
 
-    fun markReplyRead(applicationId: String) {
-        var nextApplications: List<ApplicationRecord>? = null
-        _uiState.update { state ->
-            val updated = state.applications.map { app ->
-                if (app.id == applicationId) app.copy(hasUnreadReply = false) else app
+    fun refreshGmailAuthState(authManager: GmailAuthManager) {
+        _uiState.update { it.copy(gmailAuthStatus = authManager.loadStatus()) }
+    }
+
+    fun onGmailAuthorized(
+        authManager: GmailAuthManager,
+        accessToken: String,
+        grantedScopes: List<String>
+    ) {
+        authManager.saveAuthorization(grantedScopes = grantedScopes, accessToken = accessToken)
+        _uiState.update { it.copy(gmailAuthStatus = authManager.loadStatus()) }
+        viewModelScope.launch {
+            val emailResult = GmailApiClient.fetchUserEmail(accessToken)
+            val fetchedEmail = emailResult.getOrNull().orEmpty()
+            if (fetchedEmail.isNotBlank()) {
+                authManager.saveAccountEmail(fetchedEmail)
+                _uiState.update { state ->
+                    state.copy(gmailAuthStatus = authManager.loadStatus())
+                }
             }
-            nextApplications = updated
-            state.copy(applications = updated)
         }
-        nextApplications?.let { profileStore?.saveApplications(it) }
+    }
+
+    fun disconnectGmail(authManager: GmailAuthManager) {
+        authManager.disconnect()
+        _uiState.update { it.copy(gmailAuthStatus = GmailAuthStatus()) }
+    }
+
+    fun refreshSavedCv(context: Context) {
+        val meta = CvAttachmentStore.loadMetadata(context)
+        _uiState.update { it.copy(savedCvPdf = meta) }
+    }
+
+    fun saveCvPdfFromUri(
+        context: Context,
+        uri: Uri,
+        onResult: (Result<SavedCvPdf>) -> Unit
+    ) {
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                CvAttachmentStore.savePdfFromUri(context, uri)
+            }
+            result.onSuccess { saved ->
+                _uiState.update { it.copy(savedCvPdf = saved) }
+            }
+            onResult(result)
+        }
+    }
+
+    fun clearSavedCv(context: Context) {
+        CvAttachmentStore.clear(context)
+        _uiState.update { it.copy(savedCvPdf = null) }
+    }
+
+    fun updateJobRecipientEmail(jobId: String, email: String) {
+        _uiState.update { state ->
+            state.copy(jobEmailOverrides = state.jobEmailOverrides + (jobId to email))
+        }
+    }
+
+    fun sendApplicationViaGmail(
+        context: Context,
+        authManager: GmailAuthManager,
+        accessToken: String,
+        job: JobMatch,
+        recipientEmail: String,
+        subject: String,
+        coverLetterBody: String,
+        replyPlaceholder: String,
+        suggestionPlaceholder: String,
+        onComplete: (Result<String>) -> Unit
+    ) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(isSendingGmail = true) }
+            val pdfMeta = CvAttachmentStore.loadMetadata(context)
+            val pdfBytes = withContext(Dispatchers.IO) {
+                CvAttachmentStore.readBytes(context)
+            }
+            if (pdfMeta == null || pdfBytes == null || pdfBytes.isEmpty()) {
+                _uiState.update { it.copy(isSendingGmail = false, savedCvPdf = null) }
+                onComplete(Result.failure(IllegalStateException("Missing saved CV PDF")))
+                return@launch
+            }
+
+            val senderEmail = authManager.loadStatus().accountEmail.ifBlank {
+                _uiState.value.profile.email.trim()
+            }
+
+            val sendResult = GmailApiClient.sendApplicationEmail(
+                accessToken = accessToken,
+                to = recipientEmail.trim(),
+                from = senderEmail,
+                subject = subject,
+                bodyText = coverLetterBody,
+                attachmentFileName = pdfMeta.fileName,
+                attachmentBytes = pdfBytes
+            )
+
+            _uiState.update { it.copy(isSendingGmail = false) }
+            if (sendResult.isSuccess) {
+                applyToJob(
+                    job = job,
+                    replyPlaceholder = replyPlaceholder,
+                    suggestionPlaceholder = suggestionPlaceholder
+                )
+            } else if (sendResult.exceptionOrNull() is GmailUnauthorizedException) {
+                authManager.invalidateToken()
+            }
+            onComplete(sendResult)
+        }
     }
 
     private fun personalizeLiveJobs(jobs: List<JobMatch>, profile: CareerProfile): List<JobMatch> {
