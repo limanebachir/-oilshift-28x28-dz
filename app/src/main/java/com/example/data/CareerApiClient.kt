@@ -250,11 +250,13 @@ object CareerApiClient {
                     .ifBlank { obj.optString("publishedAt", "") }
                     .trim()
                 val region = obj.optString("region", "").trim()
-                val rawEmail = obj.optString("recruiter_email")
+                val rawApplyEmail = obj.optString("apply_email")
+                    .ifBlank { obj.optString("applyEmail") }
+                    .ifBlank { obj.optString("recruiter_email") }
                     .ifBlank { obj.optString("recruiterEmail") }
                     .ifBlank { obj.optString("contact_email") }
                     .ifBlank { obj.optString("email", "") }
-                val recruiterEmail = CareerTextFormatter.extractEmailAddress(rawEmail)
+                val applyEmail = CareerTextFormatter.extractEmailAddress(rawApplyEmail)
                     .ifBlank {
                         if (applyUrl.startsWith("mailto:", ignoreCase = true)) {
                             CareerTextFormatter.extractEmailAddress(applyUrl)
@@ -263,6 +265,17 @@ object CareerApiClient {
                         }
                     }
                     .ifBlank { CareerTextFormatter.extractEmailAddress(summary) }
+
+                val rawChannel = obj.optString("apply_channel")
+                    .ifBlank { obj.optString("applyChannel", "") }
+                    .trim()
+                    .lowercase()
+                val applyChannel = when {
+                    applyEmail.isNotEmpty() -> "email"
+                    rawChannel == "email" || rawChannel == "linkedin" || rawChannel == "web" -> rawChannel
+                    applyUrl.contains("linkedin.com", ignoreCase = true) -> "linkedin"
+                    else -> "web"
+                }
 
                 add(
                     JobMatch(
@@ -283,7 +296,9 @@ object CareerApiClient {
                         applyUrl = applyUrl,
                         publishedAt = publishedAt,
                         region = region,
-                        recruiterEmail = recruiterEmail
+                        recruiterEmail = applyEmail,
+                        applyEmail = applyEmail,
+                        applyChannel = applyChannel
                     )
                 )
             }
@@ -322,7 +337,11 @@ object CareerApiClient {
                         replyPreview = obj.optString("reply_preview")
                             .ifBlank { obj.optString("reply", "") },
                         aiSuggestion = obj.optString("ai_suggestion")
-                            .ifBlank { obj.optString("suggestion", "") }
+                            .ifBlank { obj.optString("suggestion", "") },
+                        applyEmail = obj.optString("apply_email", obj.optString("applyEmail", "")).trim(),
+                        messageId = obj.optString("message_id", obj.optString("messageId", "")).trim(),
+                        threadId = obj.optString("thread_id", obj.optString("threadId", "")).trim(),
+                        hasUnreadReply = obj.optBoolean("has_unread_reply", obj.optBoolean("hasUnreadReply", false))
                     )
                 )
             }
