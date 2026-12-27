@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-27T18:44:17Z",
+  "updated_at": "2026-12-27T22:47:55Z",
   "source": "github-actions",
-  "count": 11,
+  "count": 10,
   "jobs": [
     {
       "id": "live_ed8749acc7",
@@ -171,31 +171,6 @@
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ],
       "published_at": "2026-12-21T01:01:29Z",
-      "first_seen": "2026-12-26"
-    },
-    {
-      "id": "live_584c194d1e",
-      "title": "🚨 WE ARE HIRING! | Electrical Supervisor 📍 Location: Saudi Arabia 🏭 Industry: Oil & Gas / Industrial Maintenance 💼 Experience: 8–10+ Years 🎓 Qualification & Experience Requirements",
-      "company": "Google News RSS",
-      "location": "Saudi Arabia",
-      "region": "Gulf",
-      "rotation": "Full-Time",
-      "source": "Google News RSS",
-      "match_score": 98,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical",
-        "Oil & Gas"
-      ],
-      "summary": "🚨 WE ARE HIRING! | Electrical Supervisor 📍 Location: Saudi Arabia 🏭 Industry: Oil & Gas / Industrial Maintenance 💼 Experience: 8–10+ Years 🎓 Qualification & Experience Requirements: High School: Minimum 10 years of experience in Oil & Gas M",
-      "description": "🚨 WE ARE HIRING! | Electrical Supervisor 📍 Location: Saudi Arabia 🏭 Industry: Oil & Gas / Industrial Maintenance 💼 Experience: 8–10+ Years 🎓 Qualification & Experience Requirements: High School: Minimum 10 years of experience in Oil & Gas Maintenanc LinkedIn",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQeExaRGVuanFyMUp2NUxmZ3FyeFB4RzE5YjNPMkNDeG03VG9JSDF4ZEJUUlNsMVhtclFCcGRkbWdBS2UtOElaWERIazlZVENmd3ZWb1JYUzRKbXhnckc5dk42eGU1b0ZSaHhJUVNTX29KVFB4LUEwZml3ZVIyR0ZDRUt1VU5Gb3VKa19iazk1RzFkUGpibDVTZTUtVXA5RndmOWc?oc=5",
-      "tailored_bullets": [
-        "Direct experience aligned with 🚨 WE ARE HIRING! | Electrical Supervisor 📍 Location: Saudi Arabia 🏭 Industry: Oil & Gas / Industrial Maintenance 💼 Experience: 8–10+ Years 🎓 Qualification & Experience Requirements",
-        "19+ years of onshore drilling rig electrical maintenance & supervision",
-        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
-      ],
-      "published_at": "2026-12-20T07:36:27Z",
       "first_seen": "2026-12-26"
     },
     {
