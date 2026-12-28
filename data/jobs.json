@@ -1,177 +1,589 @@
 {
-  "updated_at": "2026-12-27T22:47:55Z",
+  "updated_at": "2026-12-28T02:42:02Z",
   "source": "github-actions",
-  "count": 10,
+  "count": 27,
   "jobs": [
     {
-      "id": "live_ed8749acc7",
-      "title": "Chief Electrician - تنقيب عمان",
-      "company": "Google News RSS",
-      "location": "Oman",
-      "region": "Gulf",
+      "id": "live_e55685fd9f",
+      "title": "Offshore Industrial Rig Electrician",
+      "company": "Quality Companies",
+      "location": "San Francisco, CA",
+      "region": "Worldwide",
       "rotation": "Full-Time",
-      "source": "Google News RSS",
-      "match_score": 90,
+      "source": "Jooble",
+      "match_score": 98,
       "salary_range": "Competitive",
       "tags": [
-        "Electrical"
+        "Electrical",
+        "Drilling",
+        "Offshore"
       ],
-      "summary": "Chief Electrician تنقيب عمان",
-      "description": "Chief Electrician تنقيب عمان",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5CUTZhUDNXZ0o0ZlRlN19jM1E4bE45UUJ4M25veVdOcGhnTm1UWng3aFBHV04xQkhKaTVndS12TkNBcU9uVTBYRGRaWVdCU2pIeHo3MDJYckdrSkE0ODdFdXlhVmdPSzJ3ejl0aHl5MkpzWGpQdEsw?oc=5",
+      "summary": "...Offshore Industrial Rig ElectricianJob Title: Offshore Industrial Rig ElectricianLocation: Overseas, South AmericaSchedule: 28&28Zadok Technologies is accepting résumés for a Rig Electrician. The Electrician shall be knowledgeable and ha",
+      "description": "...Offshore Industrial Rig ElectricianJob Title: Offshore Industrial Rig ElectricianLocation: Overseas, South AmericaSchedule: 28&28Zadok Technologies is accepting résumés for a Rig Electrician. The Electrician shall be knowledgeable and have experience in installation,...",
+      "url": "https://jooble.org/away/2646917308093957528?p=1&pos=1&rgn=-1&cid=27318&ckey=Rig+Electrician&jobAge=20&brelb=10&scr=938.0316&bscr=938.0316&aq=1242321481983615019&elckey=254050888091420979",
       "tailored_bullets": [
-        "Direct experience aligned with Chief Electrician - تنقيب عمان",
+        "Direct experience aligned with Offshore Industrial Rig Electrician",
         "19+ years of onshore drilling rig electrical maintenance & supervision",
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ],
-      "published_at": "2026-12-27T14:49:54Z",
-      "first_seen": "2026-12-27"
+      "published_at": "2026-12-27T00:00:00Z",
+      "first_seen": "2026-12-28"
     },
     {
-      "id": "live_88d67f82cd",
-      "title": "Electrical Supervisor Jobs with NES Fircroft - Rigzone",
-      "company": "Google News RSS",
-      "location": "Worldwide",
+      "id": "live_8d41024b06",
+      "title": "Senior Rig Electrician",
+      "company": "Nordic-Calista Services",
+      "location": "Anchorage, AK",
       "region": "Worldwide",
       "rotation": "Full-Time",
-      "source": "Google News RSS",
+      "source": "Jooble",
       "match_score": 96,
       "salary_range": "Competitive",
       "tags": [
         "Electrical",
         "Drilling"
       ],
-      "summary": "Electrical Supervisor Jobs with NES Fircroft Rigzone",
-      "description": "Electrical Supervisor Jobs with NES Fircroft Rigzone",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE41S3NNRVNXYk1YSFFKaEFSbWpDU0lBdWJRVnVDMkNUN0lUOHIwX3JrUG82RHV4SmhpZW9WWlA5MzVUak02X0l5T1BFNkJaZVNTcUhubk95ZGpkdV9FTXBTcWpjMmwyTHRaOGVtdjBEQUpkdG4ybklZ?oc=5",
+      "summary": "...Senior Rig ElectricianNordic Calista, a recognized well-service provider in Alaska, is looking for an experienced Senior Rig Electrician. This position is responsible for installing, troubleshooting, repairing, maintaining, commissioning",
+      "description": "...Senior Rig ElectricianNordic Calista, a recognized well-service provider in Alaska, is looking for an experienced Senior Rig Electrician. This position is responsible for installing, troubleshooting, repairing, maintaining, commissioning, and testing of electrical equipment...",
+      "url": "https://jooble.org/away/4235415096672238293?p=1&pos=3&rgn=-1&cid=27318&ckey=Rig+Electrician&jobAge=20&brelb=10&scr=646.2202&bscr=646.2202&aq=1242321481983615019&elckey=254050888091420979",
       "tailored_bullets": [
-        "Direct experience aligned with Electrical Supervisor Jobs with NES Fircroft - Rigzone",
+        "Direct experience aligned with Senior Rig Electrician",
         "19+ years of onshore drilling rig electrical maintenance & supervision",
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ],
-      "published_at": "2026-12-26T19:42:28Z",
-      "first_seen": "2026-12-27"
+      "published_at": "2026-12-27T00:00:00Z",
+      "first_seen": "2026-12-28"
     },
     {
-      "id": "live_31c9236b44",
-      "title": "RIG Electrician Jobs in Saudi Arabia - 165 Vacancies Dec 2026 - Naukrigulf",
-      "company": "Google News RSS",
-      "location": "Saudi Arabia",
-      "region": "Gulf",
+      "id": "live_2f5d9673ce",
+      "title": "Chief Electrician",
+      "company": "American Crystal Sugar",
+      "location": "East Grand Forks, MN",
+      "region": "Worldwide",
       "rotation": "Full-Time",
-      "source": "Google News RSS",
+      "source": "Jooble",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "... Chief Electrician$ 45.33/HourRotating 12hr shift scheduleBenefits Day One: Medical, Free Dental, 401K Match plus a Pension and More!The Chief Electrician will be responsible for planning, assigning, and assisting in all factory, agricul",
+      "description": "... Chief Electrician$ 45.33/HourRotating 12hr shift scheduleBenefits Day One: Medical, Free Dental, 401K Match plus a Pension and More!The Chief Electrician will be responsible for planning, assigning, and assisting in all factory, agricultural, and operations maintenance...",
+      "url": "https://jooble.org/away/-5644147221115078259?p=1&pos=2&rgn=-1&cid=27318&ckey=Chief+Electrician&jobAge=20&brelb=10&scr=550.4366&bscr=550.4366&aq=-861756282260874224&elckey=9206043538688357316",
+      "tailored_bullets": [
+        "Direct experience aligned with Chief Electrician",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-27T00:00:00Z",
+      "first_seen": "2026-12-28"
+    },
+    {
+      "id": "live_63121204d6",
+      "title": "Electrical Supervisor",
+      "company": "North Texas Tollway Authority",
+      "location": "Plano, TX",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "... Electrical Supervisor The Electrical Supervisor supervises a team of electricians in maintaining the integrity of all agency-owned electrical systems and associated assets. This is accomplished by knowledge and use of a Computer Mainten",
+      "description": "... Electrical Supervisor The Electrical Supervisor supervises a team of electricians in maintaining the integrity of all agency-owned electrical systems and associated assets. This is accomplished by knowledge and use of a Computer Maintenance Management System (CMMS),...",
+      "url": "https://jooble.org/away/1768878373936511011?p=1&pos=7&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=20&brelb=10&scr=189.83766&bscr=189.83766&aq=-761317776899409314&elckey=1005607594272368623",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-27T00:00:00Z",
+      "first_seen": "2026-12-28"
+    },
+    {
+      "id": "live_1980edef59",
+      "title": "Electrical Supervisor",
+      "company": "DIHO Consulting USA",
+      "location": "Houston, TX",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "...About the job Electrical Supervisor Company Overview DIHO Consulting USA is a nationwide recruitment service and a growing staffing agency expanding operations across the US. We specialize in delivering high-quality recruitment solutions",
+      "description": "...About the job Electrical Supervisor Company Overview DIHO Consulting USA is a nationwide recruitment service and a growing staffing agency expanding operations across the US. We specialize in delivering high-quality recruitment solutions across various industries...",
+      "url": "https://jooble.org/away/9147744211162937860?p=1&pos=12&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=20&brelb=10&scr=189.41109&bscr=189.41109&aq=-761317776899409314&elckey=1005607594272368623",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-27T00:00:00Z",
+      "first_seen": "2026-12-28"
+    },
+    {
+      "id": "live_b61c8c1cc2",
+      "title": "Electrical Supervisor",
+      "company": "Amteck",
+      "location": "Lexington, KY",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "... Electrical Field Supervisor AMTECK is a leading provider of electrical services, specializing in commercial and industrial projects. With over 40 years of industry experience, we have established a reputation for delivering high-quality",
+      "description": "... Electrical Field Supervisor AMTECK is a leading provider of electrical services, specializing in commercial and industrial projects. With over 40 years of industry experience, we have established a reputation for delivering high-quality solutions to our clients, ensuring...",
+      "url": "https://jooble.org/away/-6507014211451079841?p=1&pos=19&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=20&brelb=10&scr=188.54128&bscr=188.54128&aq=-761317776899409314&elckey=1005607594272368623",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-27T00:00:00Z",
+      "first_seen": "2026-12-28"
+    },
+    {
+      "id": "live_980c4f4d3d",
+      "title": "Rig Electrician",
+      "company": "Helmerich & Payne",
+      "location": "Odessa, TX",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
       "match_score": 96,
       "salary_range": "Competitive",
       "tags": [
         "Electrical",
         "Drilling"
       ],
-      "summary": "RIG Electrician Jobs in Saudi Arabia - 165 Vacancies Dec 2026 Naukrigulf",
-      "description": "RIG Electrician Jobs in Saudi Arabia - 165 Vacancies Dec 2026 Naukrigulf",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9veGhuUGNleEo3aDBscVo3Y0QtdVIxVUhJZ0NNWFNueUhMX3FSLXVXUHg1U1VxMnpqSFFiYkxLR192bjB5WHZrNmkzLVNOU3kzU1RjRjJadUdRWWpZNndQUUVoS3VlRWxCUXE5RXZPdEU?oc=5",
+      "summary": "... Rig ElectricianAt H&P, our people are our strength. Since 1920, Helmerich and Payne has been the industry's most trusted partner... ...leaders about their unique journeys at Helmerich and Payne.The Rig Electrician is primarily responsib",
+      "description": "... Rig ElectricianAt H&P, our people are our strength. Since 1920, Helmerich and Payne has been the industry's most trusted partner... ...leaders about their unique journeys at Helmerich and Payne.The Rig Electrician is primarily responsible for planning layouts, installing, and...",
+      "url": "https://jooble.org/away/7260830398800318626?p=1&pos=2&rgn=-1&cid=27318&ckey=Rig+Electrician&jobAge=44&brelb=10&scr=796.6963&bscr=796.6963&aq=1242321481983615019&elckey=254050888091420979",
       "tailored_bullets": [
-        "Direct experience aligned with RIG Electrician Jobs in Saudi Arabia - 165 Vacancies Dec 2026 - Naukrigulf",
+        "Direct experience aligned with Rig Electrician",
         "19+ years of onshore drilling rig electrical maintenance & supervision",
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ],
-      "published_at": "2026-12-23T10:29:09Z",
-      "first_seen": "2026-12-27"
+      "published_at": "2026-12-26T00:00:00Z",
+      "first_seen": "2026-12-28"
     },
     {
-      "id": "live_5ff9d3e21e",
-      "title": "Electrical Supervisor - LinkedIn",
-      "company": "Google News RSS",
-      "location": "Worldwide",
+      "id": "live_b8d3648a0f",
+      "title": "Electrical Supervisor",
+      "company": "All American Facility Maintenance",
+      "location": "Sunrise, FL",
       "region": "Worldwide",
       "rotation": "Full-Time",
-      "source": "Google News RSS",
-      "match_score": 90,
+      "source": "Jooble",
+      "match_score": 96,
       "salary_range": "Competitive",
       "tags": [
-        "Electrical"
+        "Electrical",
+        "SCR/VFD"
       ],
-      "summary": "Electrical Supervisor LinkedIn",
-      "description": "Electrical Supervisor LinkedIn",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOeGNEZ3Fjb2lFSXpvTk9Yc29tVmRXbVJ6R0FxSk5VN3hvVkpDMnhrMlNTMkROWTRTQXl0djc0OEhCUjVlSENHZ1dMendoZzY3VWRHTGZyTVc3WVhnYzU1bmZaMkkyUkZDVWZBQ24wSENsWEswNzdnT2otWXExSEkybU1wSzdKNHRITHFjUVh5aVRobFRKbE14dF84ZWdKRVk5Qmc?oc=5",
+      "summary": "... Electrical Supervisor All American Facility Maintenance - Sunrise, FL 33325 Overview Salary Range $60,000.00 - $70,000.00 Salary Position Type Full Time Description The Electrical Supervisor manages and participates in the construction,",
+      "description": "... Electrical Supervisor All American Facility Maintenance - Sunrise, FL 33325 Overview Salary Range $60,000.00 - $70,000.00 Salary Position Type Full Time Description The Electrical Supervisor manages and participates in the construction, installation, modification...",
+      "url": "https://jooble.org/away/7080288384159153647?p=1&pos=3&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=44&brelb=10&scr=190.11078&bscr=190.11078&aq=-761317776899409314&elckey=1005607594272368623",
       "tailored_bullets": [
-        "Direct experience aligned with Electrical Supervisor - LinkedIn",
+        "Direct experience aligned with Electrical Supervisor",
         "19+ years of onshore drilling rig electrical maintenance & supervision",
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ],
-      "published_at": "2026-12-23T12:19:36Z",
-      "first_seen": "2026-12-26"
+      "published_at": "2026-12-26T00:00:00Z",
+      "first_seen": "2026-12-28"
     },
     {
-      "id": "live_7425832d90",
-      "title": "As an Electrical Supervisor, never focus only on starting the motor. Focus on safety, correct wiring, protection, testing and smooth commissioning. #ELECTROMECHANICAL #MEP #MECHANI",
-      "company": "Google News RSS",
-      "location": "Worldwide",
+      "id": "live_d45029b77d",
+      "title": "Electrical Supervisor",
+      "company": "Grady",
+      "location": "Atlanta, GA",
       "region": "Worldwide",
       "rotation": "Full-Time",
-      "source": "Google News RSS",
+      "source": "Jooble",
       "match_score": 90,
       "salary_range": "Competitive",
       "tags": [
         "Electrical"
       ],
-      "summary": "As an Electrical Supervisor, never focus only on starting the motor. Focus on safety, correct wiring, protection, testing and smooth commissioning. #ELECTROMECHANICAL #MEP #MECHANICAL #ELECTRICAL #CONSTRUCTION #INDUSTRIAL #GROWTH LinkedIn",
-      "description": "As an Electrical Supervisor, never focus only on starting the motor. Focus on safety, correct wiring, protection, testing and smooth commissioning. #ELECTROMECHANICAL #MEP #MECHANICAL #ELECTRICAL #CONSTRUCTION #INDUSTRIAL #GROWTH LinkedIn",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPYWtuUThWRjJQTGRMLU4xY05PaVZwYWdvMVdWWUNkRlNPSnRsdDlSc0kzTTBEdjlydGNKSFFUdExMcXg4enY2ZDVFTlVGbDU5MmxNYjNxdUNydkhnUERibS1DZVcxWGg3MTlCQUpxbGYydHVyU0loUXhiV2lsTTFQYk4tazV3V1BKaWdCVVZGSFl5VVR4UEJEWlZtOVh4dDA4ZTZFYnNCWHUyVld4eHg4YTJLcm92QmJ6bXc?oc=5",
+      "summary": "...Summary · Supervise, schedule, and coordinate the work of electricians and maintenance personnel. · Inspect, maintain, and repair electrical systems, including wiring, generator operation, transformers, circuit breakers, and hospital-gra",
+      "description": "...Summary · Supervise, schedule, and coordinate the work of electricians and maintenance personnel. · Inspect, maintain, and repair electrical systems, including wiring, generator operation, transformers, circuit breakers, and hospital-grade equipment. · Ensure...",
+      "url": "https://jooble.org/away/-8182822385007157302?p=1&pos=11&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=44&brelb=10&scr=189.83766&bscr=189.83766&aq=-761317776899409314&elckey=1005607594272368623",
       "tailored_bullets": [
-        "Direct experience aligned with As an Electrical Supervisor, never focus only on starting the motor. Focus on safety, correct wiring, protection, testing and smooth commissioning. #ELECTROMECHANICAL #MEP #MECHANI",
+        "Direct experience aligned with Electrical Supervisor",
         "19+ years of onshore drilling rig electrical maintenance & supervision",
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ],
-      "published_at": "2026-12-21T13:59:09Z",
-      "first_seen": "2026-12-26"
+      "published_at": "2026-12-26T00:00:00Z",
+      "first_seen": "2026-12-28"
     },
     {
-      "id": "live_738f1a4578",
-      "title": "Electrical Supervisor PV | Madinah Jobs | TanQeeb Jobs - تنقيب السعودية",
-      "company": "Google News RSS",
-      "location": "Saudi Arabia",
-      "region": "Gulf",
-      "rotation": "Full-Time",
-      "source": "Google News RSS",
-      "match_score": 90,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical"
-      ],
-      "summary": "Electrical Supervisor PV | Madinah Jobs | TanQeeb Jobs تنقيب السعودية",
-      "description": "Electrical Supervisor PV | Madinah Jobs | TanQeeb Jobs تنقيب السعودية",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1sdndoMGMwWjhmZXFtVTFLMkVaaTBnbDZoQ21tVVdpWFN4UFRjRG9BczVRcHA1eFlNNmc4OW0yOHdtSUtXcFdWejdqYkpKdWlwdVY5dFBJT3dsSUJ6SXdCT2RDRXp1Mmw1cGg3OXlSQklBM2pSeFU2Qw?oc=5",
-      "tailored_bullets": [
-        "Direct experience aligned with Electrical Supervisor PV | Madinah Jobs | TanQeeb Jobs - تنقيب السعودية",
-        "19+ years of onshore drilling rig electrical maintenance & supervision",
-        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
-      ],
-      "published_at": "2026-12-21T13:06:52Z",
-      "first_seen": "2026-12-26"
-    },
-    {
-      "id": "live_d38b6ef452",
-      "title": "Electrical Supervisor - تنقيب",
-      "company": "Google News RSS",
-      "location": "Worldwide",
+      "id": "live_5df7efa625",
+      "title": "Electrical Supervisor",
+      "company": "Garrett Mechanical Inc",
+      "location": "Marietta, GA",
       "region": "Worldwide",
       "rotation": "Full-Time",
-      "source": "Google News RSS",
+      "source": "Jooble",
       "match_score": 90,
       "salary_range": "Competitive",
       "tags": [
         "Electrical"
       ],
-      "summary": "Electrical Supervisor تنقيب",
-      "description": "Electrical Supervisor تنقيب",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0zby1rT0tHcFBjTVlJSWVTQVpKNjBGY2lMakFZTEdQU2VBa1dWN05vOEFVSnlIc1lWWUJXRjJxbkUtWTF0clN0UVJVMFUzNEZmM0dhdUFqRTVlU3ZoeXI4?oc=5",
+      "summary": "... Electrical Supervisor Our company culture sets us apart. At Garrett Mechanical in Marietta, GA, we're hiring a full-time Electrical Supervisor who believes in building more than just a career. The Culture You'll Join: Garrett Mechanical",
+      "description": "... Electrical Supervisor Our company culture sets us apart. At Garrett Mechanical in Marietta, GA, we're hiring a full-time Electrical Supervisor who believes in building more than just a career. The Culture You'll Join: Garrett Mechanical proudly serves the...",
+      "url": "https://jooble.org/away/-7344342168382659209?p=1&pos=10&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=68&brelb=10&scr=189.83766&bscr=189.83766&aq=-761317776899409314&elckey=1005607594272368623",
       "tailored_bullets": [
-        "Direct experience aligned with Electrical Supervisor - تنقيب",
+        "Direct experience aligned with Electrical Supervisor",
         "19+ years of onshore drilling rig electrical maintenance & supervision",
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ],
-      "published_at": "2026-12-21T01:01:29Z",
-      "first_seen": "2026-12-26"
+      "published_at": "2026-12-25T00:00:00Z",
+      "first_seen": "2026-12-28"
+    },
+    {
+      "id": "live_f852fca418",
+      "title": "Electrical Supervisor",
+      "company": "Atlas Roofing",
+      "location": "Hampton, GA",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "... Electrical Supervisor Atlas Roofing Shingle and Underlayment & Ventilation Division is seeking an Electrical Supervisor for the Hampton, Georgia facility. Electrical Supervisor Primary Responsibilities: Supervises the personnel and acti",
+      "description": "... Electrical Supervisor Atlas Roofing Shingle and Underlayment & Ventilation Division is seeking an Electrical Supervisor for the Hampton, Georgia facility. Electrical Supervisor Primary Responsibilities: Supervises the personnel and activities on shift to achieve...",
+      "url": "https://jooble.org/away/-3021123362351191708?p=1&pos=14&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=68&brelb=10&scr=188.67612&bscr=188.67612&aq=-761317776899409314&elckey=1005607594272368623",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-25T00:00:00Z",
+      "first_seen": "2026-12-28"
+    },
+    {
+      "id": "live_c5bcc88e91",
+      "title": "Lead Industrial Electrician / Electrical Supervisor",
+      "company": "ezHIRE",
+      "location": "Tampa, FL",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "...Lead Industrial Electrician / Electrical Supervisor Employment : Full-time, on-site Specialty : Industrial Electrical Maintenance Industry : Transportation & Logistics – Terminal/Port Operations Location : Tampa Bay, FL We are recruiting",
+      "description": "...Lead Industrial Electrician / Electrical Supervisor Employment : Full-time, on-site Specialty : Industrial Electrical Maintenance Industry : Transportation & Logistics – Terminal/Port Operations Location : Tampa Bay, FL We are recruiting a Lead Industrial...",
+      "url": "https://jooble.org/away/-4902584203902921405?p=1&pos=1&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=92&brelb=10&scr=206.16249&bscr=206.16249&aq=-761317776899409314&elckey=1005607594272368623",
+      "tailored_bullets": [
+        "Direct experience aligned with Lead Industrial Electrician / Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-24T00:00:00Z",
+      "first_seen": "2026-12-28"
+    },
+    {
+      "id": "live_5dd6378fd6",
+      "title": "Electrical Supervisor",
+      "company": "Yellowstone Local",
+      "location": "Mullan, ID",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "...Yellowstone Local is proud to represent Hecla Limited, a leader in underground mining operations. If you're an experienced electrical leader who can manage teams, maintain critical systems, and keep operations running safely and efficien",
+      "description": "...Yellowstone Local is proud to represent Hecla Limited, a leader in underground mining operations. If you're an experienced electrical leader who can manage teams, maintain critical systems, and keep operations running safely and efficiently, this is your opportunity...",
+      "url": "https://jooble.org/away/7564386592903983658?p=1&pos=2&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=92&brelb=10&scr=190.11078&bscr=190.11078&aq=-761317776899409314&elckey=1005607594272368623",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-24T00:00:00Z",
+      "first_seen": "2026-12-28"
+    },
+    {
+      "id": "live_6884e63a00",
+      "title": "Electrical Supervisor",
+      "company": "Precision Castparts Corp",
+      "location": "Houston, TX",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "... Electrical Supervisor Country United States of America State / County Texas City Houston Division Wyman Gordon Company Houston Function Engineering Workplace Type On-Site...",
+      "description": "... Electrical Supervisor Country United States of America State / County Texas City Houston Division Wyman Gordon Company Houston Function Engineering Workplace Type On-Site...",
+      "url": "https://jooble.org/away/-4280908400789771826?p=1&pos=6&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=92&brelb=10&scr=189.83766&bscr=189.83766&aq=-761317776899409314&elckey=1005607594272368623",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-24T00:00:00Z",
+      "first_seen": "2026-12-28"
+    },
+    {
+      "id": "live_2679bfd560",
+      "title": "Electrical Supervisor",
+      "company": "Atkinson Construction",
+      "location": "Fort Laramie, WY",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "...Journeyman Electrician License (Wyoming reciprocity eligible preferred). ~5+ years of experience in industrial or heavy civil electrical construction. ~ High Voltage: Proven experience terminating, splicing, and maintaining 15kV medium/h",
+      "description": "...Journeyman Electrician License (Wyoming reciprocity eligible preferred). ~5+ years of experience in industrial or heavy civil electrical construction. ~ High Voltage: Proven experience terminating, splicing, and maintaining 15kV medium/high voltage distribution systems...",
+      "url": "https://jooble.org/away/-1759719724847603019?p=1&pos=8&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=92&brelb=10&scr=189.83766&bscr=189.83766&aq=-761317776899409314&elckey=1005607594272368623",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-24T00:00:00Z",
+      "first_seen": "2026-12-28"
+    },
+    {
+      "id": "live_aefa2116db",
+      "title": "Electrical Supervisor",
+      "company": "Radius Recycling",
+      "location": "Mcminnville, OR",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "...00 Annually Job Duties Develop, manage, and monitor electrical maintenance procedures and preventative maintenance scheduling... ...Way Radio: Continually. To communicate with co-workers or supervisors to gather information or to give di",
+      "description": "...00 Annually Job Duties Develop, manage, and monitor electrical maintenance procedures and preventative maintenance scheduling... ...Way Radio: Continually. To communicate with co-workers or supervisors to gather information or to give direction. Hearing: Continually...",
+      "url": "https://jooble.org/away/4491442399417282297?p=1&pos=9&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=92&brelb=10&scr=189.83766&bscr=189.83766&aq=-761317776899409314&elckey=1005607594272368623",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-24T00:00:00Z",
+      "first_seen": "2026-12-28"
+    },
+    {
+      "id": "live_0264b69378",
+      "title": "Electrical Supervisor",
+      "company": "Sobha",
+      "location": "Plano, TX",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "...insurance Opportunity for advancement Paid time off Training & development Vision insurance About the Role: The Electrical Supervisor is responsible for overseeing and coordinating all electrical installation activities for luxury single",
+      "description": "...insurance Opportunity for advancement Paid time off Training & development Vision insurance About the Role: The Electrical Supervisor is responsible for overseeing and coordinating all electrical installation activities for luxury single-family home...",
+      "url": "https://jooble.org/away/-3357709772667749678?p=1&pos=17&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=92&brelb=10&scr=188.67612&bscr=188.67612&aq=-761317776899409314&elckey=1005607594272368623",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-24T00:00:00Z",
+      "first_seen": "2026-12-28"
+    },
+    {
+      "id": "live_7b670f9359",
+      "title": "Electrical Supervisor",
+      "company": "Talascend",
+      "location": "Troy, MI",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "... Electrical Supervisor Supervise electrical operations, ensure safety compliance, coordinate scheduling, manage personnel, and oversee project execution. Job #136770 Construction Thacker Pass, Nevada Apply Now Talascend is currently seek",
+      "description": "... Electrical Supervisor Supervise electrical operations, ensure safety compliance, coordinate scheduling, manage personnel, and oversee project execution. Job #136770 Construction Thacker Pass, Nevada Apply Now Talascend is currently seeking an Electrical...",
+      "url": "https://jooble.org/away/-4172599293891879363?p=1&pos=20&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=92&brelb=10&scr=187.67168&bscr=187.67168&aq=-761317776899409314&elckey=1005607594272368623",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-24T00:00:00Z",
+      "first_seen": "2026-12-28"
+    },
+    {
+      "id": "live_57c89d347e",
+      "title": "Chief Electrician",
+      "company": "City of Boynton Beach",
+      "location": "Boynton Beach, FL",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 96,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "...system upgrades; utilizes and modifies design blueprints.Oversees contracted electrical work; interacts and consults with contracted electricians and electrical engineers during proposal, planning, and installation phase of projects; app",
+      "description": "...system upgrades; utilizes and modifies design blueprints.Oversees contracted electrical work; interacts and consults with contracted electricians and electrical engineers during proposal, planning, and installation phase of projects; approves design blueprints; inspects new...",
+      "url": "https://jooble.org/away/423678200605290749?p=1&pos=1&rgn=-1&cid=27318&ckey=Chief+Electrician&jobAge=116&brelb=10&scr=562.3579&bscr=562.3579&aq=-861756282260874224&elckey=9206043538688357316",
+      "tailored_bullets": [
+        "Direct experience aligned with Chief Electrician",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-23T00:00:00Z",
+      "first_seen": "2026-12-28"
+    },
+    {
+      "id": "live_36e7b9e091",
+      "title": "Electrical Supervisor",
+      "company": "Staff Financial Group",
+      "location": "Gila Bend, AZ",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 96,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "SCR/VFD"
+      ],
+      "summary": "...Job Description Electrical Supervisor Position: Electrical Supervisor Location: Gila Bend, AZ Salary: $140k - $160k (including bonus, excluding profit sharing) Relocation Package: Available About Us: We are seeking a dedicated and experi",
+      "description": "...Job Description Electrical Supervisor Position: Electrical Supervisor Location: Gila Bend, AZ Salary: $140k - $160k (including bonus, excluding profit sharing) Relocation Package: Available About Us: We are seeking a dedicated and experienced Electrical...",
+      "url": "https://jooble.org/away/-4483516722191274723?p=1&pos=4&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=116&brelb=10&scr=190.11078&bscr=190.11078&aq=-761317776899409314&elckey=1005607594272368623",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-23T00:00:00Z",
+      "first_seen": "2026-12-28"
+    },
+    {
+      "id": "live_166028b06b",
+      "title": "Electrical Supervisor",
+      "company": "Cipla",
+      "location": "Fall River, MA",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "...assignment and/or for employees working outside of Cipla's U.S. Subsidiaries or Affiliates. Job Title : Project Lead - Electrical (Supervisor) FLSA Classification : Professional, Exempt Work Location : Fall River, MA Work Hours: General ",
+      "description": "...assignment and/or for employees working outside of Cipla's U.S. Subsidiaries or Affiliates. Job Title : Project Lead - Electrical (Supervisor) FLSA Classification : Professional, Exempt Work Location : Fall River, MA Work Hours: General Shift...",
+      "url": "https://jooble.org/away/1882435364911032673?p=1&pos=13&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=116&brelb=10&scr=189.41109&bscr=189.41109&aq=-761317776899409314&elckey=1005607594272368623",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-23T00:00:00Z",
+      "first_seen": "2026-12-28"
+    },
+    {
+      "id": "live_1062d419a7",
+      "title": "Electrical Supervisor",
+      "company": "Koch Industries",
+      "location": "Frisco City, AL",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "...Your Job Georgia-Pacific is seeking an Electrical Supervisor for our lumber mill in Frisco City, AL. The Electrical Supervisor will manage the plant electrical production function as completed by day-to-day activities by electrical techn",
+      "description": "...Your Job Georgia-Pacific is seeking an Electrical Supervisor for our lumber mill in Frisco City, AL. The Electrical Supervisor will manage the plant electrical production function as completed by day-to-day activities by electrical technicians throughout the facility...",
+      "url": "https://jooble.org/away/1829759309451265329?p=1&pos=15&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=116&brelb=10&scr=188.67612&bscr=188.67612&aq=-761317776899409314&elckey=1005607594272368623",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-23T00:00:00Z",
+      "first_seen": "2026-12-28"
+    },
+    {
+      "id": "live_20618e22b9",
+      "title": "Electrical Supervisor",
+      "company": "Arauco",
+      "location": "Grayling, MI",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "...rewarding career with a company that values people, growth, sustainability, and teamwork? Join our Grayling team as an Electrical Supervisor! This role is located onsite at our Grayling manufacturing site. What we are looking for: Minimu",
+      "description": "...rewarding career with a company that values people, growth, sustainability, and teamwork? Join our Grayling team as an Electrical Supervisor! This role is located onsite at our Grayling manufacturing site. What we are looking for: Minimum five years...",
+      "url": "https://jooble.org/away/8162100172933496848?p=1&pos=16&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=116&brelb=10&scr=188.67612&bscr=188.67612&aq=-761317776899409314&elckey=1005607594272368623",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-23T00:00:00Z",
+      "first_seen": "2026-12-28"
+    },
+    {
+      "id": "live_a26c9b53e5",
+      "title": "Electrical Supervisor",
+      "company": "Georgia Tech",
+      "location": "Atlanta, GA",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 90,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "...Information Armstrong Facility Operations Job Summary Lead, motivate, monitor, and oversee team of electricians and electrical foremen to ensure quality work across the University campus. Coordinate day-to-day operations of a group of em",
+      "description": "...Information Armstrong Facility Operations Job Summary Lead, motivate, monitor, and oversee team of electricians and electrical foremen to ensure quality work across the University campus. Coordinate day-to-day operations of a group of employees. Assign, monitor...",
+      "url": "https://jooble.org/away/-1131459420835327843?p=1&pos=18&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=116&brelb=10&scr=188.54128&bscr=188.54128&aq=-761317776899409314&elckey=1005607594272368623",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-23T00:00:00Z",
+      "first_seen": "2026-12-28"
     },
     {
       "id": "live_6e0654706c",
