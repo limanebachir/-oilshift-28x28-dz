@@ -1,8 +1,157 @@
 {
-  "updated_at": "2026-12-31T23:49:52Z",
+  "updated_at": "2027-01-01T05:43:56Z",
   "source": "github-actions",
-  "count": 12,
+  "count": 18,
   "jobs": [
+    {
+      "id": "live_fa8270b2c1",
+      "title": "Electrical Supervisor",
+      "company": "R&T Electric",
+      "location": "Pell City, AL",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 96,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "SCR/VFD"
+      ],
+      "summary": "...Job Description Job Description Position Summary We are seeking an experienced Electrical Supervisor to oversee commercial electrical projects. This position is responsible for leading electricians and electrical crews in the field, coor",
+      "description": "...Job Description Job Description Position Summary We are seeking an experienced Electrical Supervisor to oversee commercial electrical projects. This position is responsible for leading electricians and electrical crews in the field, coordinating daily work activities...",
+      "url": "https://jooble.org/away/-1093797293676677631?p=1&pos=4&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=47&brelb=110&scr=241.364&bscr=241.364&aq=-535149707296622114&elckey=2072261321590024957",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-30T00:00:00Z",
+      "first_seen": "2027-01-01"
+    },
+    {
+      "id": "live_1f179e7b7f",
+      "title": "Electrical Supervisor",
+      "company": "Synerfac Technical Staffing",
+      "location": "Virginia Beach, VA",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 96,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "SCR/VFD"
+      ],
+      "summary": "...Job Description Job Description Electrical Supervisor Location: Virginia Beach, VA Shift: (day shift) Monday - Friday; 8am - 4:30pm OR (night shift) Monday - Thursday; 5pm - 3:30am Type: Direct Hire About the company: Our client provides",
+      "description": "...Job Description Job Description Electrical Supervisor Location: Virginia Beach, VA Shift: (day shift) Monday - Friday; 8am - 4:30pm OR (night shift) Monday - Thursday; 5pm - 3:30am Type: Direct Hire About the company: Our client provides...",
+      "url": "https://jooble.org/away/400157061619208325?p=1&pos=5&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=47&brelb=110&scr=235.61896&bscr=235.61896&aq=-535149707296622114&elckey=2072261321590024957",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-30T00:00:00Z",
+      "first_seen": "2027-01-01"
+    },
+    {
+      "id": "live_1b5837d5b0",
+      "title": "Lead Industrial Electrician / Electrical Supervisor",
+      "company": "ezHIRE",
+      "location": "Tampa, FL",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 96,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "SCR/VFD"
+      ],
+      "summary": "...Job Description Job Description Lead Industrial Electrician / Electrical Supervisor Employment: Full-time, on-site Specialty: Industrial Electrical Maintenance Industry: Transportation & Logistics – Terminal/Port Operations Location: Tam",
+      "description": "...Job Description Job Description Lead Industrial Electrician / Electrical Supervisor Employment: Full-time, on-site Specialty: Industrial Electrical Maintenance Industry: Transportation & Logistics – Terminal/Port Operations Location: Tampa Bay, FL...",
+      "url": "https://jooble.org/away/4292639381329682217?p=1&pos=9&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=119&brelb=110&scr=216.19742&bscr=216.19742&aq=-535149707296622114&elckey=2072261321590024957",
+      "tailored_bullets": [
+        "Direct experience aligned with Lead Industrial Electrician / Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-27T00:00:00Z",
+      "first_seen": "2027-01-01"
+    },
+    {
+      "id": "live_efd08f73cf",
+      "title": "Chief Electrician",
+      "company": "City of Boynton Beach, FL",
+      "location": "Florida",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 96,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical"
+      ],
+      "summary": "...upgrades; utilizes and modifies design blueprints. Oversees contracted electrical work; interacts and consults with contracted electricians and electrical engineers during proposal, planning, and installation phase of projects; approves ",
+      "description": "...upgrades; utilizes and modifies design blueprints. Oversees contracted electrical work; interacts and consults with contracted electricians and electrical engineers during proposal, planning, and installation phase of projects; approves design blueprints; inspects new...",
+      "url": "https://jooble.org/desc/8072269173048884877?ckey=Chief+Electrician&rgn=-1&pos=12&groupId=-1288171270&elckey=-7514421393240237726&p=1&aq=-4727094156572764731&cid=27318&jobAge=215&brelb=100&bscr=191.65508&scr=191.65508",
+      "tailored_bullets": [
+        "Direct experience aligned with Chief Electrician",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-23T00:00:00Z",
+      "first_seen": "2027-01-01"
+    },
+    {
+      "id": "live_b6ae3bdaa5",
+      "title": "Electrical Supervisor",
+      "company": "Garrett Mechanical",
+      "location": "Marietta, GA",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 96,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "SCR/VFD"
+      ],
+      "summary": "...Description Job Description Our company culture sets us apart. At Garrett Mechanical in Marietta, GA, we're hiring a full-time Electrical Supervisor who believes in building more than just a career. The Culture You'll Join: Garrett Mecha",
+      "description": "...Description Job Description Our company culture sets us apart. At Garrett Mechanical in Marietta, GA, we're hiring a full-time Electrical Supervisor who believes in building more than just a career. The Culture You'll Join: Garrett Mechanical proudly serves the...",
+      "url": "https://jooble.org/away/-1471851019122987269?p=1&pos=18&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=263&brelb=110&scr=190.26384&bscr=190.26384&aq=-535149707296622114&elckey=2072261321590024957",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-21T00:00:00Z",
+      "first_seen": "2027-01-01"
+    },
+    {
+      "id": "live_345767b44b",
+      "title": "Electrical Supervisor",
+      "company": "SOBHA LLC",
+      "location": "Plano, TX",
+      "region": "Worldwide",
+      "rotation": "Full-Time",
+      "source": "Jooble",
+      "match_score": 96,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "SCR/VFD"
+      ],
+      "summary": "...Job Description Job Description About the Role: The Electrical Supervisor is responsible for overseeing and coordinating all electrical installation activities for luxury single-family home construction projects. This role ensures that e",
+      "description": "...Job Description Job Description About the Role: The Electrical Supervisor is responsible for overseeing and coordinating all electrical installation activities for luxury single-family home construction projects. This role ensures that electrical systems are installed...",
+      "url": "https://jooble.org/away/-3901554211285915395?p=1&pos=8&rgn=-1&cid=27318&ckey=Electrical+Supervisor&jobAge=311&brelb=110&scr=218.28394&bscr=218.28394&aq=-535149707296622114&elckey=2072261321590024957",
+      "tailored_bullets": [
+        "Direct experience aligned with Electrical Supervisor",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-19T00:00:00Z",
+      "first_seen": "2027-01-01"
+    },
     {
       "id": "live_6eb2207118",
       "title": "Electrical Supervisor (Commissioning) jobs in Wood in Abu Dhabi - United Arab Emirates - Naukrigulf",
@@ -25,7 +174,7 @@
         "19+ years of onshore drilling rig electrical maintenance & supervision",
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ],
-      "published_at": "2026-12-31T08:31:01Z",
+      "published_at": "2027-01-01T03:07:58Z",
       "first_seen": "2026-12-31"
     },
     {
@@ -51,32 +200,6 @@
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ],
       "published_at": "2026-12-30T23:20:38Z",
-      "first_seen": "2026-12-31"
-    },
-    {
-      "id": "live_1a94cf3337",
-      "title": "Hiring: Electrical Supervisor, Civil Supervisor & Instrumentation Engineer | KOC Anton SCADA Project - LinkedIn الكويت",
-      "company": "Google News RSS",
-      "location": "Kuwait",
-      "region": "Gulf",
-      "rotation": "Full-Time",
-      "source": "Google News RSS",
-      "match_score": 98,
-      "salary_range": "Competitive",
-      "tags": [
-        "Electrical",
-        "E&I",
-        "PLC"
-      ],
-      "summary": "Hiring: Electrical Supervisor, Civil Supervisor & Instrumentation Engineer | KOC Anton SCADA Project LinkedIn الكويت",
-      "description": "Hiring: Electrical Supervisor, Civil Supervisor & Instrumentation Engineer | KOC Anton SCADA Project LinkedIn الكويت",
-      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPdHo4VHpodTg3YWc0cjFwNThVRWs2UFk2c3JMQnM0a3ZBazdKdnhqZzBaNDBDVVJQblk0RUJSdm5zczhXWE5vdDlfakF6dEJVeGh3TjdnRVpFUDRQdkluSF9zYVpWUmNPNUFYVzNvVE9KSG4ta0hZVjV2bXc5NjRfT0ZMb25QUXBJTWttVHdJWkZKQ05HQXdoa1hrek9jNURsejlWZmN0NDBCVmN3eUtLbTNaUnY0NGxMQ1JTSTZ0bXpuUTM1al9FT3gzcmxvc0hHUFFkd0ZyWlI4U3BoTGtMRmFJTjNVODR0X1pZT0s5M1Y?oc=5",
-      "tailored_bullets": [
-        "Direct experience aligned with Hiring: Electrical Supervisor, Civil Supervisor & Instrumentation Engineer | KOC Anton SCADA Project - LinkedIn الكويت",
-        "19+ years of onshore drilling rig electrical maintenance & supervision",
-        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
-      ],
-      "published_at": "2026-12-30T12:18:50Z",
       "first_seen": "2026-12-31"
     },
     {
@@ -126,6 +249,32 @@
         "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
       ],
       "published_at": "2026-12-30T00:46:37Z",
+      "first_seen": "2026-12-31"
+    },
+    {
+      "id": "live_1a94cf3337",
+      "title": "Hiring: Electrical Supervisor, Civil Supervisor & Instrumentation Engineer | KOC Anton SCADA Project - LinkedIn الكويت",
+      "company": "Google News RSS",
+      "location": "Kuwait",
+      "region": "Gulf",
+      "rotation": "Full-Time",
+      "source": "Google News RSS",
+      "match_score": 98,
+      "salary_range": "Competitive",
+      "tags": [
+        "Electrical",
+        "E&I",
+        "PLC"
+      ],
+      "summary": "Hiring: Electrical Supervisor, Civil Supervisor & Instrumentation Engineer | KOC Anton SCADA Project LinkedIn الكويت",
+      "description": "Hiring: Electrical Supervisor, Civil Supervisor & Instrumentation Engineer | KOC Anton SCADA Project LinkedIn الكويت",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPdHo4VHpodTg3YWc0cjFwNThVRWs2UFk2c3JMQnM0a3ZBazdKdnhqZzBaNDBDVVJQblk0RUJSdm5zczhXWE5vdDlfakF6dEJVeGh3TjdnRVpFUDRQdkluSF9zYVpWUmNPNUFYVzNvVE9KSG4ta0hZVjV2bXc5NjRfT0ZMb25QUXBJTWttVHdJWkZKQ05HQXdoa1hrek9jNURsejlWZmN0NDBCVmN3eUtLbTNaUnY0NGxMQ1JTSTZ0bXpuUTM1al9FT3gzcmxvc0hHUFFkd0ZyWlI4U3BoTGtMRmFJTjNVODR0X1pZT0s5M1Y?oc=5",
+      "tailored_bullets": [
+        "Direct experience aligned with Hiring: Electrical Supervisor, Civil Supervisor & Instrumentation Engineer | KOC Anton SCADA Project - LinkedIn الكويت",
+        "19+ years of onshore drilling rig electrical maintenance & supervision",
+        "Certified Ism-ATEX Level 2 (INERIS), SCR/VFD & High/Low Voltage Habilitation"
+      ],
+      "published_at": "2026-12-30T00:20:56Z",
       "first_seen": "2026-12-31"
     },
     {
